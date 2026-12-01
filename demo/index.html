@@ -208,15 +208,57 @@ main { max-width:1240px; margin:0 auto; padding:24px 20px 80px; }
 .add-nota { display:flex; margin-top:10px; }
 .nota.salvando { opacity:.6; }
 
-/* ---------- Plano (quadro de 5 colunas) ---------- */
-.csd.quadro5 { grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; }
-.quadro5 .coluna { background:color-mix(in srgb, var(--cc) 9%, var(--card)); border-color:color-mix(in srgb, var(--cc) 18%, var(--borda)); padding:0 10px 10px; }
-.quadro5 .coluna-head { margin:0 -10px 12px; text-align:center; }
-.quadro5 .coluna-head h3 { font-size:15px; letter-spacing:.3px; text-transform:none; justify-content:center; gap:8px; }
-.quadro5 .coluna-head h3 span { font-size:12px; background:rgba(255,255,255,.25); border-radius:99px; padding:1px 8px; align-self:center; }
-.quadro5 .nota { font-size:19px; }
-.quadro5 .add-nota input { min-width:0; width:100%; padding:10px 12px; background:color-mix(in srgb, var(--card) 70%, transparent); }
-@media (max-width: 1100px) { .csd.quadro5 { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+/* ---------- Plano de Ação (tabela: uma linha por ação) ---------- */
+.plano-tab { --pl-cols: 40px minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,1fr) 150px minmax(0,1fr) 96px;
+  border:1px solid var(--borda); border-radius:16px; background:var(--card); box-shadow:var(--sombra); overflow:hidden; }
+.pl-cab, .pl-linha { display:grid; grid-template-columns:var(--pl-cols); align-items:stretch; }
+.pl-cab { background:var(--card-2); border-bottom:1px solid var(--borda); }
+.pl-cab > span { padding:10px 10px 8px; border-top:4px solid var(--pc, transparent); display:flex; flex-direction:column; justify-content:flex-end; font-size:12px; color:var(--muted); }
+.pl-cab > span:first-child { align-items:center; }
+.pl-cab b { font-size:14px; color:var(--texto); }
+.pl-cab small { font-size:11px; }
+.pl-linha { border-bottom:1px solid var(--borda); background:var(--card); }
+.pl-linha:nth-child(even) { background:color-mix(in srgb, var(--card-2) 55%, var(--card)); }
+.pl-linha.salvando { opacity:.6; }
+.pl-linha > * { border-right:1px solid var(--borda); min-width:0; }
+.pl-linha > :last-child { border-right:0; }
+.pl-n { display:grid; place-items:center; font-weight:800; font-size:13px; color:var(--muted); }
+.plano-tab:not(.ro) #pl-linhas .pl-n { cursor:grab; }
+.plano-tab:not(.ro) #pl-linhas .pl-n:hover { color:var(--azul); background:color-mix(in srgb,var(--azul) 8%,transparent); }
+.pl-c { display:flex; }
+.pl-c textarea, .pl-c input { width:100%; min-height:0; border:0; border-radius:0; background:transparent; color:var(--texto); font:inherit; font-size:14px; line-height:1.35; padding:10px; resize:none; overflow:hidden; align-self:flex-start; }
+.pl-c:focus-within { background:color-mix(in srgb,var(--azul) 7%,var(--card)); box-shadow:inset 0 0 0 2px var(--azul); }
+.pl-c textarea:focus, .pl-c input:focus { outline:0; }
+.pl-c input[type="date"] { cursor:pointer; }
+.pl-txt { padding:10px; font-size:14px; line-height:1.35; white-space:pre-wrap; overflow-wrap:anywhere; }
+.pl-txt.vazio { color:var(--muted); }
+.pl-acao { display:flex; align-items:center; justify-content:center; gap:4px; padding:0 6px; position:relative; }
+.pl-acao .x { position:static; opacity:0; }
+.pl-linha:hover .pl-acao .x, .pl-acao .x:focus { opacity:1; }
+.pl-nova { background:color-mix(in srgb,var(--azul) 4%,var(--card)) !important; border-bottom:0; }
+.pl-nova .pl-n { color:var(--azul); font-size:18px; }
+.pl-nova input::placeholder { color:var(--muted); opacity:.8; }
+.pl-nova .pl-acao { padding:6px; }
+.pl-vazio { padding:18px; text-align:center; border-bottom:1px solid var(--borda); }
+@media (max-width: 900px) {
+  .pl-cab { display:none; }
+  .pl-linha { grid-template-columns:1fr; position:relative; padding:8px 8px 8px 40px; }
+  .pl-linha > * { border-right:0; }
+  .pl-n { position:absolute; left:0; top:0; bottom:0; width:36px; border-right:1px solid var(--borda); }
+  .pl-c { flex-direction:column; }
+  .pl-c::before { content:attr(data-rot); font-size:11px; font-weight:700; color:var(--muted); padding:4px 10px 0; text-transform:uppercase; letter-spacing:.5px; }
+  .pl-acao { justify-content:flex-end; }
+  .pl-acao .x { opacity:1; }
+}
+.slide .pl-slide { width:100%; border-collapse:separate; border-spacing:0 .8vh; margin-top:1.5vh; font-size:clamp(11px,1.3vw,17px); text-align:left; }
+.slide .pl-slide th { font-size:.8em; text-transform:uppercase; letter-spacing:1px; padding:0 .8vw .4vh; border-bottom:4px solid var(--pc); opacity:.95; }
+.slide .pl-slide td { background:rgba(255,255,255,.08); padding:1vh .8vw; vertical-align:top; overflow-wrap:anywhere; }
+.slide .pl-slide td:first-child { border-radius:10px 0 0 10px; font-weight:700; }
+.slide .pl-slide td:last-child { border-radius:0 10px 10px 0; }
+.slide .ab-pl { padding:1.4vh 1vw; }
+.slide .ab-pl table { width:100%; border-collapse:collapse; font-size:.82em; }
+.slide .ab-pl th { text-align:left; font-size:.78em; text-transform:uppercase; letter-spacing:.5px; padding:.5vh .4vw; border-bottom:3px solid var(--pc); }
+.slide .ab-pl td { padding:.8vh .4vw; border-bottom:1px solid #e3e6f0; vertical-align:top; }
 
 /* ---------- Brainstorm ---------- */
 .bs-modo { display:inline-flex; padding:4px; background:var(--card-2); border:1px solid var(--borda); border-radius:12px; }
@@ -1219,10 +1261,12 @@ var PIVDEMO = (() => {
     GutItens: ["id", "timeId", "texto", "g", "u", "t", "autor", "criadoEm", "atualizadoEm"],
     // coluna: certeza | suposicao | duvida; plano: (descontinuado) era '1' quando ia para o Plano de Ação
     CsdCards: ["id", "timeId", "coluna", "texto", "plano", "ordem", "autor", "criadoEm", "atualizadoEm"],
-    // Plano de Ação em post-its livres; coluna: oque | como | onde | quando | quem
+    // (descontinuado) Plano de Ação em post-its livres por coluna: convertido em PlanoLinhas na 1ª abertura do time
     PlanoCards: ["id", "timeId", "coluna", "texto", "ordem", "autor", "criadoEm", "atualizadoEm"],
-    // formato antigo (uma linha 5W por ação): convertido em PlanoCards na 1ª abertura do time
+    // (descontinuado) 1º formato do plano, uma linha 5W por ação: convertido em PlanoLinhas na 1ª abertura do time
     PlanoAcoes: ["id", "timeId", "csdCardId", "oQue", "como", "onde", "quando", "quem", "autor", "criadoEm", "atualizadoEm"],
+    // Plano de Ação em tabela: uma linha por ação; quando = "yyyy-MM-dd" (ou texto livre vindo dos formatos antigos)
+    PlanoLinhas: ["id", "timeId", "oque", "como", "onde", "quando", "quem", "ordem", "autor", "criadoEm", "atualizadoEm"],
     Ideias: ["id", "timeId", "titulo", "descricao", "ordem", "autor", "criadoEm", "atualizadoEm"],
     IdeiaApoios: ["id", "timeId", "ideiaId", "texto", "autor", "criadoEm"],
     Auditoria: ["id", "timestamp", "ator", "acao", "desafioId", "timeId", "detalhes"],
@@ -2297,7 +2341,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     });
   }
   function temConteudo(timeId) {
-    return ["GutItens", "CsdCards", "PlanoCards", "PlanoAcoes", "Ideias"].some((t) => where(t, (r) => r.timeId === timeId).length > 0);
+    return ["GutItens", "CsdCards", "PlanoLinhas", "PlanoCards", "PlanoAcoes", "Ideias"].some((t) => where(t, (r) => r.timeId === timeId).length > 0);
   }
   function avisoDe(d, email, mensagem, remetente) {
     const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
@@ -2899,7 +2943,8 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     return {
       gut: where("GutItens", (r) => r.timeId === timeId).length,
       csd: where("CsdCards", (r) => r.timeId === timeId).length,
-      acoes: where("PlanoCards", (r) => r.timeId === timeId).length,
+      // linhas do plano; time ainda não aberto desde a mudança: conta pelos post-its antigos (a maior coluna)
+      acoes: where("PlanoLinhas", (r) => r.timeId === timeId).length || Math.max(0, ...["oque", "como", "onde", "quando", "quem"].map((c) => where("PlanoCards", (r) => r.timeId === timeId && r.coluna === c).length)),
       ideias: where("Ideias", (r) => r.timeId === timeId).length
     };
   }
@@ -3184,7 +3229,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       membros: membros.map((e) => ({ email: e, nome: nome(e), departamento: usuarios.get(e)?.departamento || "", online: on.has(e) })),
       gut: where("GutItens", (r) => r.timeId === timeId).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm)).map((r) => ({ id: r.id, texto: r.texto, g: +r.g || 0, u: +r.u || 0, t: +r.t || 0, grau: grau(+r.g || 0, +r.u || 0, +r.t || 0), ...autor(r) })).sort((a, b) => b.grau - a.grau),
       csd: postits("CsdCards"),
-      plano: postits("PlanoCards"),
+      plano: where("PlanoLinhas", (r) => r.timeId === timeId).sort((a, b) => Number(a.ordem) - Number(b.ordem) || a.criadoEm.localeCompare(b.criadoEm)).map((r) => ({ id: r.id, oque: r.oque, como: r.como, onde: r.onde, quando: r.quando, quem: r.quem, ...autor(r) })),
       ideias: ideias.map((r) => ({
         id: r.id,
         titulo: r.titulo,
@@ -3194,30 +3239,36 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       }))
     };
   }
+  var CAMPOS_PLANO = ["oque", "como", "onde", "quando", "quem"];
   function migrarPlanoAntigo(timeId) {
-    const antigas = where("PlanoAcoes", (r) => r.timeId === timeId).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm));
-    if (!antigas.length)
+    const tem = () => where("PlanoAcoes", (r) => r.timeId === timeId).length + where("PlanoCards", (r) => r.timeId === timeId).length > 0;
+    if (!tem())
       return;
     withLock(() => {
-      const ainda = where("PlanoAcoes", (r) => r.timeId === timeId).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm));
-      if (!ainda.length)
+      if (!tem())
         return;
-      const novos = [];
-      for (const [campo, coluna] of [["oQue", "oque"], ["como", "como"], ["onde", "onde"], ["quando", "quando"], ["quem", "quem"]]) {
-        let ordem = where("PlanoCards", (r) => r.timeId === timeId && r.coluna === coluna).length;
-        for (const a of ainda) {
-          let texto = String(a[campo] || "").trim();
-          if (!texto)
-            continue;
-          if (campo === "quando" && /^\d{4}-\d{2}-\d{2}$/.test(texto))
-            texto = texto.slice(8, 10) + "/" + texto.slice(5, 7) + "/" + texto.slice(0, 4);
-          const quando2 = a.criadoEm || nowIso();
-          novos.push({ id: uuid(), timeId, coluna, texto: texto.slice(0, 300), ordem: String(ordem++), autor: a.autor, criadoEm: quando2, atualizadoEm: a.atualizadoEm || quando2 });
-        }
+      const agora = nowIso();
+      let ordem = where("PlanoLinhas", (r) => r.timeId === timeId).length;
+      const novas = [];
+      for (const a of where("PlanoAcoes", (r) => r.timeId === timeId).sort((x, y) => x.criadoEm.localeCompare(y.criadoEm))) {
+        novas.push({ id: uuid(), timeId, oque: a.oQue, como: a.como, onde: a.onde, quando: a.quando, quem: a.quem, ordem: String(ordem++), autor: a.autor, criadoEm: a.criadoEm || agora, atualizadoEm: a.atualizadoEm || a.criadoEm || agora });
       }
-      if (novos.length)
-        insert("PlanoCards", novos);
+      const cards = where("PlanoCards", (r) => r.timeId === timeId);
+      const porColuna = CAMPOS_PLANO.map((c) => cards.filter((r) => r.coluna === c).sort((x, y) => Number(x.ordem) - Number(y.ordem) || x.criadoEm.localeCompare(y.criadoEm)));
+      const n = Math.max(0, ...porColuna.map((l) => l.length));
+      for (let i = 0; i < n; i++) {
+        const linha = { id: uuid(), timeId, ordem: String(ordem++) };
+        const daLinha = porColuna.map((l) => l[i]).filter(Boolean);
+        CAMPOS_PLANO.forEach((c, k) => linha[c] = porColuna[k][i]?.texto || "");
+        linha.autor = daLinha[0].autor;
+        linha.criadoEm = daLinha.map((r) => r.criadoEm).sort()[0] || agora;
+        linha.atualizadoEm = daLinha.map((r) => r.atualizadoEm || r.criadoEm).sort().pop() || agora;
+        novas.push(linha);
+      }
+      if (novas.length)
+        insert("PlanoLinhas", novas);
       remove("PlanoAcoes", (r) => r.timeId === timeId);
+      remove("PlanoCards", (r) => r.timeId === timeId);
     });
   }
   function api_time(timeId) {
@@ -3235,10 +3286,11 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     const membros = where("Participacoes", (x) => x.timeId === timeId).map((x) => x.email);
     return { mudou: false, online: online(timeId, membros) };
   }
-  var QUADROS = {
-    csd: { tabela: "CsdCards", colunas: ["certeza", "suposicao", "duvida"] },
-    plano: { tabela: "PlanoCards", colunas: ["oque", "como", "onde", "quando", "quem"] }
-  };
+  var COLUNAS_CSD = ["certeza", "suposicao", "duvida"];
+  function campoPlano(campo, v) {
+    const s = txt(v, campo === "quando" ? 60 : 300);
+    return campo === "quando" && /^\d{4}-\d{2}-\d{2}$/.test(s) && isNaN(Date.parse(s)) ? "" : s;
+  }
   function etapaDaAcao(acao, dados) {
     if (acao === "etapa.concluir")
       return dados.etapa;
@@ -3294,44 +3346,70 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
           update("Times", timeId, { microproblemaId: dados.id });
           break;
         }
-        case "csd.salvar":
-        case "plano.salvar": {
-          const { tabela, colunas } = QUADROS[etapa];
+        case "csd.salvar": {
           const texto = txt(dados.texto, 300);
           if (!texto)
             throw new Error("Escreva o post-it.");
           if (dados.id) {
-            meu(tabela, dados.id);
-            update(tabela, dados.id, { texto, atualizadoEm: agora });
+            meu("CsdCards", dados.id);
+            update("CsdCards", dados.id, { texto, atualizadoEm: agora });
           } else {
-            const coluna = colunas.includes(dados.coluna) ? dados.coluna : colunas[0];
-            const ordem = where(tabela, (r) => r.timeId === timeId && r.coluna === coluna).length;
-            insert(tabela, [{ id: uuid(), timeId, coluna, texto, ordem: String(ordem), autor: p.email, criadoEm: agora, atualizadoEm: agora }]);
+            const coluna = COLUNAS_CSD.includes(dados.coluna) ? dados.coluna : COLUNAS_CSD[0];
+            const ordem = where("CsdCards", (r) => r.timeId === timeId && r.coluna === coluna).length;
+            insert("CsdCards", [{ id: uuid(), timeId, coluna, texto, ordem: String(ordem), autor: p.email, criadoEm: agora, atualizadoEm: agora }]);
           }
           detalhe = texto;
           break;
         }
-        case "csd.mover":
-        case "plano.mover": {
-          const { tabela, colunas } = QUADROS[etapa];
-          const cards = new Map(where(tabela, (r) => r.timeId === timeId).map((r) => [r.id, r]));
-          for (const col of colunas) {
+        case "csd.mover": {
+          const cards = new Map(where("CsdCards", (r) => r.timeId === timeId).map((r) => [r.id, r]));
+          for (const col of COLUNAS_CSD) {
             (dados.colunas?.[col] || []).forEach((id, i) => {
               const c = cards.get(id);
               if (!c || c.coluna === col && c.ordem === String(i))
                 return;
-              update(tabela, id, { coluna: col, ordem: String(i) });
+              update("CsdCards", id, { coluna: col, ordem: String(i) });
             });
           }
           break;
         }
         case "csd.remover":
-        case "plano.remover": {
-          const { tabela } = QUADROS[etapa];
-          meu(tabela, dados.id);
-          remove(tabela, (r) => r.id === dados.id);
+          meu("CsdCards", dados.id);
+          remove("CsdCards", (r) => r.id === dados.id);
+          break;
+        case "plano.salvar": {
+          const campos = {};
+          for (const c of CAMPOS_PLANO)
+            if (c in dados)
+              campos[c] = campoPlano(c, dados[c]);
+          if (dados.id) {
+            const r = meu("PlanoLinhas", dados.id);
+            if ("oque" in campos && !campos.oque)
+              throw new Error('Diga o que vai ser feito (coluna "O que?").');
+            update("PlanoLinhas", dados.id, { ...campos, atualizadoEm: agora });
+            detalhe = campos.oque || r.oque;
+          } else {
+            if (!campos.oque)
+              throw new Error('Diga o que vai ser feito (coluna "O que?").');
+            const ordem = where("PlanoLinhas", (r) => r.timeId === timeId).length;
+            insert("PlanoLinhas", [{ id: uuid(), timeId, oque: "", como: "", onde: "", quando: "", quem: "", ...campos, ordem: String(ordem), autor: p.email, criadoEm: agora, atualizadoEm: agora }]);
+            detalhe = campos.oque;
+          }
           break;
         }
+        case "plano.mover": {
+          const linhas = new Map(where("PlanoLinhas", (r) => r.timeId === timeId).map((r) => [r.id, r]));
+          (dados.ids || []).forEach((id, i) => {
+            const l = linhas.get(id);
+            if (l && l.ordem !== String(i))
+              update("PlanoLinhas", id, { ordem: String(i) });
+          });
+          break;
+        }
+        case "plano.remover":
+          meu("PlanoLinhas", dados.id);
+          remove("PlanoLinhas", (r) => r.id === dados.id);
+          break;
         case "ideia.salvar": {
           const campos = { titulo: txt(dados.titulo, 160), descricao: txt(dados.descricao, 600), atualizadoEm: agora };
           if (!campos.titulo)
@@ -3383,7 +3461,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
           remove("IdeiaApoios", (r) => r.id === dados.id);
           break;
         case "etapa.concluir": {
-          const tabela = { gut: "GutItens", csd: "CsdCards", plano: "PlanoCards", ideias: "Ideias" }[etapa];
+          const tabela = { gut: "GutItens", csd: "CsdCards", plano: "PlanoLinhas", ideias: "Ideias" }[etapa];
           if (!where(tabela, (r) => r.timeId === timeId).length)
             throw new Error("Preencha a etapa antes de concluir.");
           if (etapa === "gut" && !mustGet("Times", timeId).microproblemaId)
@@ -3461,8 +3539,7 @@ function semearDemo(S, mock) {
     acaoComo(m[0], t.id, 'etapa.concluir', { etapa: 'gut' });
     s = acaoComo(m[2], t.id, 'csd.salvar', { coluna: 'duvida', texto: duvida });
     acaoComo(m[2], t.id, 'etapa.concluir', { etapa: 'csd' });
-    acaoComo(m[3], t.id, 'plano.salvar', { coluna: 'oque', texto: acaoTxt });
-    acaoComo(m[3], t.id, 'plano.salvar', { coluna: 'quem', texto: 'RH' });
+    acaoComo(m[3], t.id, 'plano.salvar', { oque: acaoTxt, quem: 'RH' });
     acaoComo(m[3], t.id, 'etapa.concluir', { etapa: 'plano' });
     ideias.forEach((ti, i) => acaoComo(m[i % m.length], t.id, 'ideia.salvar', { titulo: ti, descricao: '' }));
     acaoComo(m[0], t.id, 'etapa.concluir', { etapa: 'ideias' });
@@ -3518,14 +3595,12 @@ function semearDemo(S, mock) {
     ['suposicao', 'Um template padrão de importação reduziria metade do retrabalho', 0], ['suposicao', 'Clientes topariam validar os dados antes do go-live', 4], ['suposicao', 'Dá para automatizar 80% dos campos', 1],
     ['duvida', 'Quais sistemas de origem são mais comuns?', 3], ['duvida', 'Quanto custa um importador automático?', 4]].forEach(([coluna, texto, i]) => (s = acaoComo(A[i], aur.id, 'csd.salvar', { coluna, texto })));
   acaoComo(A[3], aur.id, 'etapa.concluir', { etapa: 'csd' });
-  const ddmm = (d) => dia(d).slice(8, 10) + '/' + dia(d).slice(5, 7);
-  // Plano de Ação: post-its livres nas 5 colunas
-  [['oque', 'Criar template piloto de importação', 1], ['oque', 'Medir quantos campos dá para automatizar', 4], ['oque', 'Levantar os sistemas de origem dos clientes', 3],
-    ['como', 'Mapear as 3 últimas implantações e unificar os campos', 1], ['como', 'Consulta no CRM + 10 entrevistas rápidas', 3],
-    ['onde', 'Drive da Implantação', 1], ['onde', 'Ambiente de homologação', 4],
-    ['quando', `Piloto até ${ddmm(5)}`, 2], ['quando', `Entrevistas até ${ddmm(3)}`, 3],
-    ['quem', 'Elisa Prado (template)', 1], ['quem', 'Carla Mendes + Desenvolvimento', 4], ['quem', 'Ana Souza (CRM)', 0]]
-    .forEach(([coluna, texto, i]) => acaoComo(A[i], aur.id, 'plano.salvar', { coluna, texto }));
+  // Plano de Ação: uma linha por ação
+  [['Levantar os sistemas de origem dos clientes', 'Consulta no CRM + 10 entrevistas rápidas', 'CRM e chamadas por vídeo', dia(3), 'Ana Souza', 3],
+    ['Criar template piloto de importação', 'Mapear as 3 últimas implantações e unificar os campos', 'Drive da Implantação', dia(5), 'Elisa Prado', 1],
+    ['Medir quantos campos dá para automatizar', 'Rodar o template com os dados de 2 clientes', 'Ambiente de homologação', dia(7), 'Carla Mendes + Desenvolvimento', 4],
+    ['Apresentar o resultado do piloto à liderança', 'Resumo de 1 página com antes e depois', 'Reunião mensal de Implantação', dia(9), 'Bruno Lima', 2]]
+    .forEach(([oque, como, onde, quando, quem, i]) => acaoComo(A[i], aur.id, 'plano.salvar', { oque, como, onde, quando, quem }));
   acaoComo(A[2], aur.id, 'etapa.concluir', { etapa: 'plano' });
   [['Portal de autoatendimento para importação', 'O cliente sobe a planilha, o sistema valida e aponta os erros na hora.', 1, ['Validação automática dos campos', 'Barra de progresso para o cliente']],
     ['Templates de importação por segmento', 'Kit pronto por tipo de cliente, enviado já junto com o contrato.', 0, ['Vídeo curto explicando cada template']],
@@ -3591,8 +3666,8 @@ function criarSimulador(S, mock, dados) {
       ['certeza', 'Implantações com checklist atrasam menos'], ['duvida', 'Qual etapa concentra mais retrabalho?'],
     ],
     plano: [
-      ['oque', 'Montar checklist de kickoff'], ['como', 'Oficina de 1h com a Implantação'], ['onde', 'Sala de reuniões'], ['quem', 'Coordenação'],
-      ['oque', 'Pesquisa rápida com 5 clientes'], ['como', 'Formulário de 3 perguntas'], ['quando', 'Na próxima sprint'], ['quem', 'Comercial'],
+      { oque: 'Montar checklist de kickoff', como: 'Oficina de 1h com a Implantação', onde: 'Sala de reuniões', quem: 'Coordenação' },
+      { oque: 'Pesquisa rápida com 5 clientes', como: 'Formulário de 3 perguntas', onde: 'E-mail', quem: 'Comercial' },
     ],
     ideias: [['Mapa da jornada do cliente na implantação', 'Linha do tempo visual compartilhada com o cliente.'], ['Padrinho de implantação', 'Um veterano acompanha cada consultor novo.']],
     apoios: ['Começar com um piloto de 2 clientes', 'Medir o tempo antes e depois', 'Usar o que já existe no CRM', 'Pedir feedback no 1º mês', 'Integrar com o portal do cliente', 'Envolver o suporte desde o início'],
@@ -3630,8 +3705,7 @@ function criarSimulador(S, mock, dados) {
         const [coluna, texto] = proximo(k + 'csd', FRASES.csd);
         S.api_timeAcao(t.id, 'csd.salvar', { coluna, texto });
       } else if (etapa === 'plano') {
-        const [coluna, texto] = proximo(k + 'pl', FRASES.plano);
-        S.api_timeAcao(t.id, 'plano.salvar', { coluna, texto });
+        S.api_timeAcao(t.id, 'plano.salvar', proximo(k + 'pl', FRASES.plano));
       } else {
         const [titulo, descricao] = proximo(k + 'id', FRASES.ideias);
         S.api_timeAcao(t.id, 'ideia.salvar', { titulo, descricao });
@@ -3734,7 +3808,7 @@ function __demoIniciarUI() {
     ['fac', () => `/desafio/${d().desafio2}/andamento`, 'Acompanhamento e prazos', 'Cada etapa tem prazo. Quando vence, fica só leitura, e o facilitador pode reabrir para um time. Na véspera, sai um lembrete por e-mail.'],
     ['part', () => `/time/${d().aurora}/gut`, 'Matriz GUT', 'O time lista os microproblemas e dá notas de Gravidade, Urgência e Tendência. O 🔥 marca automaticamente o mais crítico, e o time escolhe 👑 o problema que vai trabalhar nos próximos instrumentos.'],
     ['part', () => `/time/${d().aurora}/csd`, 'Matriz CSD', 'Post-its de Certezas, Suposições e Dúvidas sobre o microproblema. Dá para arrastar entre as colunas; o que precisa ser validado vai para o Plano.'],
-    ['part', () => `/time/${d().aurora}/plano`, 'Plano de Ação', 'Quadro livre em 5 colunas, como a CSD: o time escolhe o que leva para o plano — o que, como, onde, quando e quem.'],
+    ['part', () => `/time/${d().aurora}/plano`, 'Plano de Ação', 'Uma tabela em que cada linha é uma ação: o que será feito, como, onde, quando e por quem. Cada célula se edita com um clique.'],
     ['part', () => `/time/${d().aurora}/priorizar`, 'Brainstorm round-robin', 'Cada pessoa dá uma ideia principal e os colegas reforçam com ideias de apoio. Depois o time arrasta para definir a ordem de importância.'],
     ['fac', () => `/painel/${d().desafio2}`, 'Painel ao vivo', 'No telão, o facilitador vê todos os times avançando em tempo real. Repare nos colegas trabalhando agora mesmo.'],
     ['fac', () => `/apresentar/${d().aurora}`, 'Pitch', 'Os slides do time são montados automaticamente para a apresentação ao vivo. Use as setas ← → ou clique no slide.'],
@@ -4257,7 +4331,7 @@ const ESC_GUT = {
   t: ['Não vai mudar nada', 'Piora em longo prazo', 'Piora em médio prazo', 'Piora em curto prazo', 'Piora rapidamente'],
 };
 const COLS_CSD = [['certeza', 'Certezas', 'o que já sabemos'], ['suposicao', 'Suposições', 'o que supomos, mas precisamos confirmar'], ['duvida', 'Dúvidas', 'o que precisamos descobrir']];
-const COLS_PLANO = [['oque', 'O que?', 'o que vamos fazer'], ['como', 'Como?', 'de que forma'], ['onde', 'Onde?', 'local, sistema ou área'], ['quando', 'Quando?', 'prazo ou momento'], ['quem', 'Quem?', 'responsáveis']];
+const COLS_PLANO = [['oque', 'O que?', 'o que vamos fazer'], ['como', 'Como?', 'de que forma'], ['onde', 'Onde?', 'local, sistema ou área'], ['quando', 'Quando?', 'data'], ['quem', 'Quem?', 'responsáveis']];
 const QC = ['#ffb000', '#3b9ff0', '#5520c4', '#41c463', '#ec2f8f', '#103C9B', '#0d9488', '#ea580c'];
 const CONQ = { gut: ['🎯', 'Problema na mira!', 'Matriz GUT concluída'], csd: ['🔍', 'Detetives da verdade', 'Matriz CSD concluída'], plano: ['🗺️', 'Rota traçada', 'Plano de Ação concluído'], ideias: ['💡', 'Fábrica de ideias', 'Brainstorm concluído'] };
 const grauCor = (v) => (v >= 100 ? 'var(--g5)' : v >= 48 ? 'var(--g4)' : v >= 18 ? 'var(--g3)' : v >= 6 ? 'var(--g2)' : 'var(--g1)');
@@ -4315,8 +4389,10 @@ function aplicar(estado) {
 }
 // Campos de "novo item" (+ Novo post-it, + Novo microproblema): vazios, não seguram o redesenho —
 // depois do Enter o cursor fica neles, e o item novo precisa aparecer na hora.
-const CAMPO_NOVO = '.add-nota input, #gut-form input';
+const CAMPO_NOVO = '.add-nota input, #gut-form input, #plano-nova input';
 function editando() {
+  // linha nova do Plano com algo digitado: não redesenha (perderia o que já foi escrito)
+  if (T && $$('#plano-nova input', T.el).some((i) => i.value.trim())) return true;
   const a = document.activeElement;
   if (!a || !T || !T.el.contains(a)) return false;
   if (a.matches(CAMPO_NOVO) && !a.value.trim()) return false;
@@ -4325,9 +4401,11 @@ function editando() {
 /** Redesenha e devolve o cursor ao campo de "novo item" em que a pessoa estava. */
 function redesenhar() {
   const a = document.activeElement;
-  const col = a && T.el.contains(a) && a.matches(CAMPO_NOVO) ? (a.closest('.add-nota')?.dataset.col || 'gut') : null;
+  const sel = !a || !T.el.contains(a) || !a.matches(CAMPO_NOVO) ? null
+    : a.closest('.add-nota') ? `.add-nota[data-col="${a.closest('.add-nota').dataset.col}"] input`
+    : a.closest('#plano-nova') ? `#plano-nova [name="${a.name}"]` : '#gut-form input';
   desenharTudo();
-  if (col) $(col === 'gut' ? '#gut-form input' : `.add-nota[data-col="${col}"] input`, T.el)?.focus({ preventScroll: true });
+  if (sel) $(sel, T.el)?.focus({ preventScroll: true });
 }
 document.addEventListener('focusout', () => setTimeout(() => { if (T && T.adiado && !editando()) { T.adiado = false; redesenhar(); } }, 50));
 
@@ -4633,9 +4711,8 @@ function desenharMapa() {
   svg.innerHTML = s;
 }
 
-/* ---------------------------- QUADROS DE POST-ITS (CSD e Plano) ---------------------------- */
-// Os dois instrumentos funcionam igual: colunas coloridas, post-its livres, arrastar entre colunas,
-// dois cliques para editar. Muda só a etapa (csd | plano), as colunas e os textos.
+/* ---------------------------- QUADRO DE POST-ITS (CSD) ---------------------------- */
+// Colunas coloridas, post-its livres, arrastar entre colunas, dois cliques para editar.
 function desenharQuadro(el, aviso, etapa, { titulo, ajuda, cols, classe }) {
   const ed = T.s.etapas[etapa].editavel;
   const micro = T.s.gut.find((g) => g.id === T.s.time.microproblemaId);
@@ -4696,11 +4773,94 @@ function desenharCSD(el, aviso) {
 }
 
 /* ---------------------------- PLANO ---------------------------- */
+// Tabela: cada linha é uma ação, lida da esquerda para a direita (o que, como, onde, quando, quem).
+// Cada célula salva sozinha ao sair dela; a última linha é para incluir uma ação nova.
+const dataBR = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4) : v || '');
+const ehData = (v) => !v || /^\d{4}-\d{2}-\d{2}$/.test(v);
+
 function desenharPlano(el, aviso) {
-  desenharQuadro(el, aviso, 'plano', {
-    titulo: 'Plano de Ação', cols: COLS_PLANO, classe: 'quadro5',
-    ajuda: 'Coloquem nas colunas o que o time quer levar para o plano. Arraste entre as colunas; dois cliques para editar.',
+  const ed = T.s.etapas.plano.editavel;
+  const micro = T.s.gut.find((g) => g.id === T.s.time.microproblemaId);
+  el.innerHTML = `${aviso}
+    <div class="inst-head"><h2>Plano de Ação</h2><span class="chip">Definir</span><span class="muted">${ed ? 'Uma linha por ação: o que será feito, como, onde, quando e por quem. Clique numa célula para editar; arraste pelo número para reordenar.' : ''}</span></div>
+    ${micro ? `<div class="foco"><span style="font-size:24px">👑</span><div><div class="k">Problema escolhido pelo time</div><b>${esc(micro.texto)}</b></div></div>` : ''}
+    <div class="plano-tab ${ed ? '' : 'ro'}">
+      <div class="pl-cab"><span>#</span>${COLS_PLANO.map(([k, t, sub]) => `<span style="--pc:var(--p-${k})"><b>${t}</b><small>${sub}</small></span>`).join('')}<span></span></div>
+      <div id="pl-linhas"></div>
+      ${ed ? `<form class="pl-linha pl-nova" id="plano-nova">
+        <span class="pl-n">+</span>
+        ${COLS_PLANO.map(([k, t, sub]) => `<div class="pl-c" data-rot="${t}"><input name="${k}" ${k === 'quando' ? 'type="date"' : `maxlength="300" ${k === 'quem' ? 'list="pl-membros"' : ''}`} placeholder="${k === 'oque' ? 'Nova ação: o que vamos fazer?' : sub[0].toUpperCase() + sub.slice(1)}"></div>`).join('')}
+        <div class="pl-acao"><button class="btn peq" title="Adicionar a ação (Enter)">Adicionar</button></div>
+      </form>
+      <datalist id="pl-membros">${T.s.membros.map((m) => `<option value="${esc(m.nome)}">`).join('')}</datalist>` : ''}
+    </div>
+    ${rodapeEtapa('plano')}`;
+  linhasPlano();
+  if (!ed) return;
+  const corpo = $('#pl-linhas', el);
+  Sortable.create(corpo, {
+    handle: '.pl-n', animation: 200, ghostClass: 'sortable-ghost',
+    onEnd: () => {
+      const ids = $$('.pl-linha', corpo).map((l) => l.dataset.id);
+      T.s.plano.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+      linhasPlano();
+      enviar('plano.mover', { ids });
+    },
   });
+  // cada célula salva ao sair dela (só o campo que mudou)
+  corpo.addEventListener('change', (ev) => {
+    const f = ev.target.closest('[data-campo]');
+    const linha = f && T.s.plano.find((x) => x.id === f.closest('.pl-linha').dataset.id);
+    if (!linha || linha.salvando) return;
+    const campo = f.dataset.campo, valor = f.value.trim();
+    if (valor === (linha[campo] || '')) return;
+    if (campo === 'oque' && !valor) { f.value = linha.oque; ajustarAltura(f); return toast('A coluna "O que?" não pode ficar vazia.', true); }
+    linha[campo] = valor;
+    enviar('plano.salvar', { id: linha.id, [campo]: valor });
+  });
+  corpo.addEventListener('input', (ev) => ev.target.matches('textarea') && ajustarAltura(ev.target));
+  // Enter confirma a célula (Shift+Enter quebra a linha)
+  corpo.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && !ev.shiftKey && ev.target.matches('textarea')) { ev.preventDefault(); ev.target.blur(); } });
+  corpo.addEventListener('click', (ev) => {
+    if (!ev.target.closest('.x')) return;
+    const linha = T.s.plano.find((x) => x.id === ev.target.closest('.pl-linha').dataset.id);
+    if (linha) dialogo({ titulo: 'Remover esta ação?', texto: linha.oque, ok: 'Remover', perigo: true }).then((ok) => ok && enviar('plano.remover', { id: linha.id }));
+  });
+  $('#plano-nova', el).onsubmit = (ev) => {
+    ev.preventDefault();
+    const f = ev.target, dados = {};
+    COLS_PLANO.forEach(([k]) => (dados[k] = f.elements[k].value.trim()));
+    if (!dados.oque) { f.elements.oque.focus(); return toast('Comece pela coluna "O que?": o que vai ser feito.', true); }
+    f.reset();
+    // aparece na hora; o servidor confirma em seguida
+    T.s.plano.push({ id: 'novo-' + Date.now(), ...dados, autor: ME.email, autorNome: ME.nome, salvando: true });
+    linhasPlano();
+    f.elements.oque.focus({ preventScroll: true });
+    enviar('plano.salvar', dados).then((s) => s && toast('✅ Ação adicionada ao plano'));
+  };
+}
+
+function ajustarAltura(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
+
+function linhasPlano() {
+  const corpo = $('#pl-linhas');
+  if (!corpo) return;
+  const ed = T.s.etapas.plano.editavel;
+  corpo.innerHTML = T.s.plano.map((l, i) => {
+    const pode = ed && !l.salvando;
+    const celula = (k, t) => {
+      const v = l[k] || '';
+      if (!pode) return `<div class="pl-c" data-rot="${t}"><div class="pl-txt ${v ? '' : 'vazio'}">${v ? esc(k === 'quando' ? dataBR(v) : v) : '—'}</div></div>`;
+      if (k === 'quando' && ehData(v)) return `<div class="pl-c" data-rot="${t}"><input type="date" data-campo="quando" value="${esc(v)}"></div>`;
+      return `<div class="pl-c" data-rot="${t}"><textarea rows="1" data-campo="${k}" maxlength="${k === 'quando' ? 60 : 300}" placeholder="—">${esc(v)}</textarea></div>`;
+    };
+    return `<div class="pl-linha ${l.salvando ? 'salvando' : ''}" data-id="${esc(l.id)}">
+      <span class="pl-n" title="${ed ? 'Arraste para mudar a ordem' : ''}">${i + 1}</span>
+      ${COLS_PLANO.map(([k, t]) => celula(k, t)).join('')}
+      <div class="pl-acao">${av(l.autorNome, 'mini')}${pode ? '<button type="button" class="x" title="Remover a ação">×</button>' : ''}</div>
+    </div>`;
+  }).join('') || '<div class="pl-vazio muted">Nenhuma ação ainda. Escreva a primeira na linha abaixo.</div>';
+  $$('textarea', corpo).forEach(ajustarAltura);
 }
 
 /* ---------------------------- BRAINSTORM ---------------------------- */
@@ -5407,7 +5567,7 @@ ROTAS.usuarios = async (el) => {
 const ACAO_TXT = {
   'gut.salvar': 'avaliou um microproblema na GUT', 'gut.remover': 'removeu um microproblema', 'gut.escolher': 'escolheu o microproblema 👑',
   'csd.salvar': 'escreveu um post-it na CSD', 'csd.mover': 'reorganizou a Matriz CSD', 'csd.remover': 'removeu um post-it',
-  'plano.salvar': 'escreveu um post-it no Plano', 'plano.mover': 'reorganizou o Plano de Ação', 'plano.remover': 'removeu um post-it do Plano',
+  'plano.salvar': 'escreveu no Plano de Ação', 'plano.mover': 'reordenou o Plano de Ação', 'plano.remover': 'removeu uma ação do Plano',
   'ideia.salvar': 'deu uma ideia principal 💡', 'ideia.remover': 'removeu uma ideia', 'ideia.ordenar': 'reordenou as ideias 🏆',
   'apoio.salvar': 'escreveu uma ideia de apoio', 'apoio.mover': 'moveu uma ideia de apoio', 'apoio.remover': 'removeu uma ideia de apoio',
   cobranca_enviada: 'cobrou as etapas pendentes do time ⏰',
@@ -5490,6 +5650,7 @@ ROTAS.apresentar = async (el, timeId) => {
   const rot = { certeza: 'Certezas', suposicao: 'Suposições', duvida: 'Dúvidas' };
   const micro = s.gut.find((g) => g.id === s.time.microproblemaId);
   const colsPlano = [['oque', 'O que?'], ['como', 'Como?'], ['onde', 'Onde?'], ['quando', 'Quando?'], ['quem', 'Quem?']];
+  const dataPl = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v.slice(8, 10) + '/' + v.slice(5, 7) : v || '—');
   const usa = etapasDe(s.desafio);
   const S = [
     `<div class="k">Pivotando · Desafio #${esc(s.desafio.numero)} · Time ${esc(s.time.nome)}</div><h2>${esc(s.desafio.titulo)}</h2>${s.desafio.problema ? `<p>${esc(resumoTexto(s.desafio.problema))}</p>` : ''}
@@ -5497,7 +5658,8 @@ ROTAS.apresentar = async (el, timeId) => {
     usa.includes('gut') && `<div class="k">Matriz GUT · microproblemas</div><h2>O que mais dói</h2><div class="lista">${s.gut.filter((it) => it.grau).slice(0, 5).map((it) => `<div><b class="n">${it.grau}</b>${it.id === s.time.microproblemaId ? '👑 ' : ''}${esc(it.texto)}</div>`).join('') || '<div>—</div>'}</div>`,
     usa.includes('gut') && `<div class="k">Problema escolhido pelo time 👑</div><h2>${esc(micro ? micro.texto : '—')}</h2>${micro ? `<p>Gravidade ${micro.g} × Urgência ${micro.u} × Tendência ${micro.t} = <b>${micro.grau}</b> de 125</p>` : ''}`,
     usa.includes('csd') && `<div class="k">Matriz CSD</div><h2>O que sabemos e o que não sabemos</h2><div class="cols3">${['certeza', 'suposicao', 'duvida'].map((k) => `<div style="border-top:4px solid var(--c-${k})"><h5>${rot[k]}</h5>${s.csd.filter((c) => c.coluna === k).slice(0, 5).map((c) => `<p>• ${esc(c.texto)}</p>`).join('') || '<p>—</p>'}</div>`).join('')}</div>`,
-    usa.includes('plano') && `<div class="k">Plano de Ação</div><h2>Próximos passos</h2><div class="cols3 c5">${colsPlano.map(([k, t]) => `<div style="border-top:4px solid var(--p-${k})"><h5>${t}</h5>${s.plano.filter((c) => c.coluna === k).slice(0, 4).map((c) => `<p>• ${esc(c.texto)}</p>`).join('') || '<p>—</p>'}</div>`).join('')}</div>`,
+    usa.includes('plano') && `<div class="k">Plano de Ação</div><h2>Próximos passos</h2><table class="pl-slide"><thead><tr>${colsPlano.map(([k, t]) => `<th style="--pc:var(--p-${k})">${t}</th>`).join('')}</tr></thead>
+      <tbody>${s.plano.slice(0, 6).map((l) => `<tr>${colsPlano.map(([k]) => `<td>${esc(k === 'quando' ? dataPl(l.quando) : l[k] || '—')}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="5">—</td></tr>'}</tbody></table>`,
     usa.includes('ideias') && `<div class="k">Brainstorm · ranking do time</div><h2>Nossas ideias</h2><div class="lista">${s.ideias.slice(0, 6).map((it, i) => `<div><b class="n">${['🥇', '🥈', '🥉'][i] || i + 1}</b><span>${esc(it.titulo)}${it.apoios.length ? `<span style="opacity:.7"> · ${it.apoios.length} apoio(s)</span>` : ''}</span></div>`).join('') || '<div>—</div>'}</div>`,
     usa.includes('ideias') && s.ideias[0] ? `<div class="k">Nossa proposta</div><h2>💡 ${esc(s.ideias[0].titulo)}</h2>${s.ideias[0].descricao ? `<p>${esc(s.ideias[0].descricao)}</p>` : ''}
       ${s.ideias[0].apoios.length ? `<div class="lista">${s.ideias[0].apoios.slice(0, 4).map((a) => `<div>✦ ${esc(a.texto)}</div>`).join('')}</div>` : ''}<p style="margin-top:3vh;opacity:.7">Obrigado! · Time ${esc(s.time.nome)}</p>`
@@ -5553,15 +5715,16 @@ const ABERTURA_INSTR = {
     objetivo: 'Transformar o que o time aprendeu em <b>ações concretas</b>: o quê, como, onde, quando e quem.',
     resultado: 'Um plano claro de próximos passos, pronto para virar proposta.',
     passos: [
-      'Escrevam <b>post-its</b> nas cinco colunas: O quê, Como, Onde, Quando e Quem.',
+      'Cada <b>linha é uma ação</b>: o que será feito, como, onde, quando (data) e por quem.',
       'Levem para o plano as <b>suposições e dúvidas</b> da CSD que precisam ser validadas.',
-      '<b>Arrastem</b> entre as colunas e editem com dois cliques.',
+      'Cliquem numa célula para <b>editar</b> e arrastem pelo número para mudar a ordem.',
       'Plano pronto: o time conclui a etapa.',
     ],
-    exemplo: () => `<div class="ab-cols c5">${[
-      ['oque', 'O quê?', 'Criar checklist único'], ['como', 'Como?', 'Planilha modelo'], ['onde', 'Onde?', 'No sistema'],
-      ['quando', 'Quando?', 'Até dia 30'], ['quem', 'Quem?', 'Ana e Rui'],
-    ].map(([k, t, p]) => `<div><h6 style="border-color:var(--p-${k})">${t}</h6><span class="ab-pi" style="--pc:var(--p-${k})">${p}</span></div>`).join('')}</div>`,
+    exemplo: () => `<div class="ab-pl"><table><thead><tr>${[['oque', 'O quê?'], ['como', 'Como?'], ['onde', 'Onde?'], ['quando', 'Quando?'], ['quem', 'Quem?']]
+      .map(([k, t]) => `<th style="--pc:var(--p-${k})">${t}</th>`).join('')}</tr></thead><tbody>${[
+      ['Criar checklist único', 'Planilha modelo', 'No sistema', '30/06', 'Ana e Rui'],
+      ['Ouvir 5 clientes', 'Entrevista de 15 min', 'Por vídeo', '15/06', 'Carla'],
+    ].map((l) => `<tr>${l.map((v) => `<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
   },
   ideias: {
     objetivo: 'Gerar <b>ideias</b> para resolver o problema, com todo mundo contribuindo (round-robin).',
