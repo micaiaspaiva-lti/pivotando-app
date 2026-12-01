@@ -628,6 +628,11 @@ textarea { resize:vertical; min-height:72px; }
 .x:hover { background:var(--erro); color:#fff; }
 .gut-item .x { top:10px; right:auto; left:auto; position:absolute; right:10px; }
 .gut-item .grau { margin-right:22px; }
+.gut-item.sem-nota { border-style:dashed; }
+.gut-item.sem-nota .rank { background:var(--muted); }
+.gut-item.salvando { opacity:.65; }
+.grau b.sem-nota { color:var(--muted); }
+.grau .pill-sem-nota { background:color-mix(in srgb,var(--muted) 18%,transparent); color:var(--muted); }
 .nova-ideia { border:2px dashed var(--borda); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:8px; justify-content:center; }
 .nova-ideia input, .nova-ideia textarea { width:100%; padding:10px 12px; border-radius:12px; border:1.5px solid var(--borda); background:var(--card); color:var(--texto); font:inherit; }
 .quadro .x { top:10px; right:10px; }
@@ -1102,6 +1107,8 @@ var PIVDEMO = (() => {
     api_banca: () => api_banca,
     api_bancaDefinir: () => api_bancaDefinir,
     api_boot: () => api_boot,
+    api_cobrancaEnviar: () => api_cobrancaEnviar,
+    api_cobrancaPrevia: () => api_cobrancaPrevia,
     api_conviteBancaEnviar: () => api_conviteBancaEnviar,
     api_conviteBancaPrevia: () => api_conviteBancaPrevia,
     api_conviteEnviar: () => api_conviteEnviar,
@@ -1374,7 +1381,7 @@ var PIVDEMO = (() => {
   }
   function nivel(v) {
     const n = Math.round(Number(v));
-    return String(n >= 1 && n <= 5 ? n : 3);
+    return n >= 1 && n <= 5 ? String(n) : "";
   }
   function withLock(fn) {
     const lock = LockService.getScriptLock();
@@ -1508,7 +1515,7 @@ var PIVDEMO = (() => {
     ["F\xEAnix", "#65a30d"]
   ];
   function grau(g, u, t) {
-    return g * u * t;
+    return g > 0 && u > 0 && t > 0 ? g * u * t : 0;
   }
   function fimDoPrazo(data2) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(data2 || ""))
@@ -1651,6 +1658,7 @@ var PIVDEMO = (() => {
       `\u23F0 Amanh\xE3 termina o prazo da ${ETAPA_NOME[p.etapa]} \u2014 Time ${p.timeNome}`,
       `<p>Ol\xE1, ${escapeHtml(p.nome)}!</p>
      <p>O prazo da <b>${ETAPA_NOME[p.etapa]}</b> do <b>Time ${escapeHtml(p.timeNome)}</b> termina amanh\xE3 (${fmtDia(p.prazo)}), e a etapa ainda n\xE3o foi conclu\xEDda.</p>
+     ${blocoPitch(p.desafio)}
      ${botao(p.link, "Continuar com o time")}`
     );
   }
@@ -1729,7 +1737,8 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
         <td align="right" style="padding:11px 14px;font-size:14px;white-space:nowrap">${prazo ? `<div style="font-size:11px;color:${COR.muted}">prazo</div><b style="color:${COR.azul}">${fmtDia(prazo)}</b>
           <div style="font-size:11px;color:${COR.muted};margin-top:2px">${(diaPorExtenso(prazo) || { semana: "" }).semana}</div>` : `<b style="color:${COR.azul}">${fmtDia(dt)}</b><div style="font-size:11px;color:${COR.muted};margin-top:2px">${hr ? "\xE0s " + hr : (diaPorExtenso(dt) || { semana: "" }).semana}</div>`}</td></tr>`).join("")}
     </table>
-    ${temPrazo ? `<p style="font-size:12px;color:${COR.muted};margin:8px 0 0">Cada entrega fica aberta at\xE9 as 23h59 do dia do prazo. Na v\xE9spera, quem ainda n\xE3o concluiu recebe um lembrete.</p>` : ""}`;
+    ${temPrazo ? `<p style="font-size:12px;color:${COR.muted};margin:8px 0 0">Cada entrega fica aberta at\xE9 as 23h59 do dia do prazo. Na v\xE9spera, quem ainda n\xE3o concluiu recebe um lembrete.
+      <b style="color:#b42318">Para o pitch, todos os instrumentos precisam estar preenchidos antes do hor\xE1rio da apresenta\xE7\xE3o.</b></p>` : ""}`;
   }
   function botaoCentral(url, texto, nota) {
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0 8px"><tr><td align="center">
@@ -1823,6 +1832,52 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
 
     <p style="text-align:center;font-size:15px;color:${COR.escuro};font-weight:bold;margin:22px 0 0">Juntos, viramos o jogo. \u{1F499}</p>`;
     return { assunto: `\u{1F389} Pivotando: voc\xEA est\xE1 no Time ${p.time.nome}! \xB7 Desafio #${d.numero}`, corpo };
+  }
+  function situacaoPrazo(prazo, hoje2) {
+    if (!prazo)
+      return { txt: "sem prazo", cor: COR.muted };
+    const dias = Math.round((Date.parse(prazo) - Date.parse(hoje2)) / 864e5);
+    if (dias < 0)
+      return { txt: `venceu h\xE1 ${-dias} dia${dias === -1 ? "" : "s"}`, cor: "#d92d20" };
+    if (dias === 0)
+      return { txt: "vence hoje", cor: "#d92d20" };
+    if (dias === 1)
+      return { txt: "vence amanh\xE3", cor: "#b54708" };
+    return { txt: `faltam ${dias} dias`, cor: COR.azul };
+  }
+  function blocoPitch(d) {
+    const pitch = d.dataApresentacao ? quando(d.dataApresentacao, d.horaApresentacao) : "";
+    return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:18px 0 0"><tr><td style="background:#fef3f2;border-left:4px solid #d92d20;border-radius:8px;padding:14px 16px;line-height:1.55;color:#55160c;font-size:14px">
+      <b>\u{1F3A4} Pitch${pitch ? `: ${pitch}` : ""}</b><br>
+      Para apresentar, <b>todos os instrumentos precisam estar preenchidos antes do hor\xE1rio do pitch</b>.</td></tr></table>`;
+  }
+  function conteudoCobranca(p) {
+    const d = p.desafio;
+    const cor = /^#[0-9a-f]{6}$/i.test(p.time.cor) ? p.time.cor : COR.azul;
+    const pend = p.etapas.filter((e) => !e.concluida);
+    const nomes = listaNatural(pend.map((e) => `<b>${ETAPA_NOME[e.id]}</b>`));
+    const corpo = `
+    <p style="font-size:17px;margin:0 0 10px">Ol\xE1, <b>${escapeHtml(p.nome)}</b>! \u{1F44B}</p>
+    <p style="margin:0;line-height:1.6;color:#333">${pend.length ? `O <b>Time ${escapeHtml(p.time.nome)}</b> ainda tem ${pend.length === 1 ? "uma entrega" : `${pend.length} entregas`} em aberto no <b>Desafio #${escapeHtml(d.numero)}</b>: ${nomes}. Bora concluir? \u{1F4AA}` : `O <b>Time ${escapeHtml(p.time.nome)}</b> j\xE1 concluiu todas as etapas do <b>Desafio #${escapeHtml(d.numero)}</b>. Agora \xE9 preparar o pitch! \u{1F3A4}`}</p>
+
+    ${blocoMensagem((p.mensagem || "").trim(), p.remetente)}
+
+    ${secao("\u{1F4CB}", `Entregas do Time ${escapeHtml(p.time.nome)}`)}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${COR.borda};border-left:4px solid ${cor};border-radius:10px;border-collapse:separate;overflow:hidden">
+      ${p.etapas.map((e, i) => {
+      const s = e.concluida ? { txt: "conclu\xEDda", cor: "#067647" } : situacaoPrazo(e.prazo, p.hoje);
+      return `<tr style="background:${i % 2 ? "#ffffff" : COR.fundo}">
+        <td style="padding:11px 14px;font-size:14px">${e.concluida ? "\u2705" : "\u23F3"}&nbsp; <b style="color:${e.concluida ? COR.muted : COR.texto}">${ETAPA_NOME[e.id]}</b></td>
+        <td align="right" style="padding:11px 14px;font-size:13px;white-space:nowrap">${e.prazo && !e.concluida ? `<span style="color:${COR.muted}">prazo ${fmtDia(e.prazo)} \xB7 </span>` : ""}<b style="color:${s.cor}">${s.txt}</b></td></tr>`;
+    }).join("")}
+    </table>
+    ${blocoPitch(d)}
+
+    ${botaoCentral(p.link, `Continuar com o Time ${p.time.nome} \u2192`, "Entre com a sua conta Google <b>@lti.net.br</b>.")}
+
+    <p style="text-align:center;font-size:15px;color:${COR.escuro};font-weight:bold;margin:22px 0 0">Juntos, viramos o jogo. \u{1F499}</p>`;
+    const assunto = pend.length ? `\u23F0 Time ${p.time.nome}: ${pend.length === 1 ? "falta 1 etapa" : `faltam ${pend.length} etapas`} no Pivotando \xB7 Desafio #${d.numero}` : `\u{1F3A4} Time ${p.time.nome}: rumo ao pitch \xB7 Desafio #${d.numero}`;
+    return { assunto, corpo };
   }
   function tabelaCriterios(criterios) {
     const total = criterios.reduce((s, c) => s + c.peso, 0) || 1;
@@ -2400,6 +2455,59 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       exemplo: usuarioPorEmail(comTime[0].email)?.nome || comTime[0].email
     };
   }
+  function cobrancaDe(d, t, email, mensagem, remetente) {
+    const u = usuarioPorEmail(email);
+    const concl = lista(t.concluidas);
+    const etapas2 = etapasDo(d).map((e) => ({ id: e, concluida: concl.includes(e), prazo: d[PRAZO_CAMPO[e]] || "" }));
+    return conteudoCobranca({
+      nome: (u?.nome || email).split(" ")[0],
+      desafio: d,
+      time: { nome: t.nome, cor: t.cor },
+      etapas: etapas2,
+      hoje: hoje(),
+      mensagem: txt(mensagem, 1500),
+      remetente,
+      link: linkTime(t.id)
+    });
+  }
+  function membrosDoTime(t) {
+    return where("Participacoes", (x) => x.timeId === t.id).map((x) => x.email);
+  }
+  function api_cobrancaPrevia(timeId, mensagem) {
+    const p = requireFacilitador();
+    const t = mustGet("Times", timeId, "Time");
+    const d = mustGet("Desafios", t.desafioId, "Desafio");
+    const emails = membrosDoTime(t);
+    if (!emails.length)
+      throw new Error("Este time n\xE3o tem participantes.");
+    const c = cobrancaDe(d, t, emails[0], mensagem, p.nome);
+    return { assunto: c.assunto, html: previaEmail(c), total: emails.length, pendentes: emails.length, exemplo: usuarioPorEmail(emails[0])?.nome || emails[0] };
+  }
+  function api_cobrancaEnviar(timeId, mensagem) {
+    const p = requireFacilitador();
+    return withLock(() => {
+      const t = mustGet("Times", timeId, "Time");
+      const d = mustGet("Desafios", t.desafioId, "Desafio");
+      if (d.status !== "em_andamento")
+        throw new Error("A cobran\xE7a s\xF3 vale com o desafio em andamento.");
+      const concl = lista(t.concluidas);
+      if (etapasDo(d).every((e) => concl.includes(e)))
+        throw new Error(`O Time ${t.nome} j\xE1 concluiu todas as etapas.`);
+      let enviados = 0;
+      const falhas = [];
+      for (const email of membrosDoTime(t)) {
+        try {
+          mailConvitePivotando(email, cobrancaDe(d, t, email, mensagem, p.nome));
+          enviados++;
+        } catch (e) {
+          falhas.push(email);
+          audit("sistema", "erro_email", d.id, t.id, { email, erro: String(e) });
+        }
+      }
+      audit(p.email, "cobranca_enviada", d.id, t.id, { enviados, falhas: falhas.length });
+      return { enviados, falhas };
+    });
+  }
   function api_avisoTimesEnviar(desafioId, mensagem, apenasPendentes) {
     const p = requireFacilitador();
     return withLock(() => {
@@ -2495,7 +2603,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     return {
       desafio: desafioPublico(d),
       eu: { email: p.email, jurado, facilita: p.facilita, meuTime },
-      podeAvaliar: jurado && d.status === "apresentacao" && !revelado,
+      podeAvaliar: jurado && d.status !== "rascunho" && !revelado,
       criteriosTravados: avs.length > 0,
       criteriosPadrao: CRITERIOS_PADRAO,
       times,
@@ -2571,8 +2679,8 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
         throw new Error("Apenas jurados da banca d\xE3o notas.");
       if (d.resultadoEm)
         throw new Error("O resultado j\xE1 foi revelado: as notas est\xE3o fechadas.");
-      if (d.status !== "apresentacao")
-        throw new Error("As notas abrem quando o desafio entra em apresenta\xE7\xE3o.");
+      if (d.status === "rascunho")
+        throw new Error("As notas abrem quando o desafio come\xE7ar.");
       const t = mustGet("Times", timeId, "Time");
       if (t.desafioId !== desafioId)
         throw new Error("Time de outro desafio.");
@@ -2939,7 +3047,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
             continue;
           for (const x of where("Participacoes", (pp) => pp.timeId === t.id)) {
             try {
-              mailLembrete({ email: x.email, nome: usuarios.get(x.email)?.nome || x.email, timeNome: t.nome, etapa: e, prazo: amanha, link: linkTime(t.id) });
+              mailLembrete({ email: x.email, nome: usuarios.get(x.email)?.nome || x.email, timeNome: t.nome, etapa: e, prazo: amanha, link: linkTime(t.id), desafio: d });
             } catch (err) {
               audit("sistema", "erro_email", d.id, t.id, { email: x.email, erro: String(err) });
             }
@@ -3074,7 +3182,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       time: { id: t.id, nome: t.nome, cor: t.cor, microproblemaId: t.microproblemaId },
       etapas: etapas(d, t, p, membro),
       membros: membros.map((e) => ({ email: e, nome: nome(e), departamento: usuarios.get(e)?.departamento || "", online: on.has(e) })),
-      gut: where("GutItens", (r) => r.timeId === timeId).map((r) => ({ id: r.id, texto: r.texto, g: +r.g, u: +r.u, t: +r.t, grau: grau(+r.g, +r.u, +r.t), ...autor(r) })).sort((a, b) => b.grau - a.grau),
+      gut: where("GutItens", (r) => r.timeId === timeId).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm)).map((r) => ({ id: r.id, texto: r.texto, g: +r.g || 0, u: +r.u || 0, t: +r.t || 0, grau: grau(+r.g || 0, +r.u || 0, +r.t || 0), ...autor(r) })).sort((a, b) => b.grau - a.grau),
       csd: postits("CsdCards"),
       plano: postits("PlanoCards"),
       ideias: ideias.map((r) => ({
@@ -3178,10 +3286,14 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
           if (t.microproblemaId === dados.id)
             update("Times", timeId, { microproblemaId: "" });
           break;
-        case "gut.escolher":
-          detalhe = meu("GutItens", dados.id).texto;
+        case "gut.escolher": {
+          const r = meu("GutItens", dados.id);
+          if (!grau(+r.g || 0, +r.u || 0, +r.t || 0))
+            throw new Error("D\xEA as tr\xEAs notas (G, U e T) antes de escolher este problema.");
+          detalhe = r.texto;
           update("Times", timeId, { microproblemaId: dados.id });
           break;
+        }
         case "csd.salvar":
         case "plano.salvar": {
           const { tabela, colunas } = QUADROS[etapa];
@@ -4396,7 +4508,11 @@ function desenharGUT(el, aviso) {
     const texto = i.value.trim();
     if (!texto) return;
     i.value = '';
-    enviar('gut.salvar', { texto, g: 3, u: 3, t: 3 }).then((s) => s && toast('✅ Microproblema adicionado'));
+    // aparece na hora, sem nota; o servidor confirma em seguida (enquanto isso as notas ficam travadas)
+    T.s.gut.push({ id: 'novo-' + Date.now(), texto, g: 0, u: 0, t: 0, grau: 0, autor: ME.email, autorNome: ME.nome, salvando: true });
+    listaGUT(false);
+    $('.gut-grid .vazio', T.el)?.remove();
+    enviar('gut.salvar', { texto, g: 0, u: 0, t: 0 }).then((s) => s && toast('✅ Microproblema adicionado · agora dê as notas G, U e T'));
   };
   const lista = $('#gut-lista');
   lista.onclick = (ev) => {
@@ -4404,15 +4520,28 @@ function desenharGUT(el, aviso) {
     const b = ev.target.closest('button');
     if (!b) return;
     const it = T.s.gut.find((x) => x.id === b.dataset.id);
-    if (!it) return;
+    if (!it || it.salvando) return;
     if (b.dataset.coroa) { T.s.time.microproblemaId = it.id; listaGUT(false); enviar('gut.escolher', { id: it.id }).then((s) => s && toast('👑 Problema escolhido pelo time')); return; }
     if (b.classList.contains('x')) {
       dialogo({ titulo: 'Remover microproblema?', texto: it.texto, ok: 'Remover', perigo: true }).then((ok) => ok && enviar('gut.remover', { id: it.id }));
       return;
     }
+    const antes = posicaoGUT(it);
     it[b.dataset.k] = +b.dataset.v;
-    it.grau = it.g * it.u * it.t;
+    it.grau = it.g && it.u && it.t ? it.g * it.u * it.t : 0;
     listaGUT(true);
+    const depois = posicaoGUT(it);
+    if (depois && depois !== antes) {
+      // acompanha para onde o microproblema foi na lista
+      const card = $(`.gut-item[data-id="${it.id}"]`);
+      if (card) {
+        card.classList.remove('destaque'); void card.offsetWidth; card.classList.add('destaque');
+        setTimeout(() => card.classList.remove('destaque'), 2200);
+        setTimeout(() => card.isConnected && card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 520);
+      }
+      const n = T.s.gut.filter((x) => x.grau).length;
+      toast(!antes ? `📍 Entrou na ${depois}ª posição de ${n}` : depois < antes ? `⬆️ Subiu para a ${depois}ª posição` : `⬇️ Desceu para a ${depois}ª posição`);
+    }
     enviar('gut.salvar', { id: it.id, texto: it.texto, g: it.g, u: it.u, t: it.t });
   };
   lista.addEventListener('focusout', (ev) => {
@@ -4420,7 +4549,7 @@ function desenharGUT(el, aviso) {
     if (!tx) return;
     const it = T.s.gut.find((x) => x.id === tx.dataset.texto);
     const novo = tx.textContent.trim();
-    if (!it || !novo || novo === it.texto) { if (it) tx.textContent = it.texto; return; }
+    if (!it || it.salvando || !novo || novo === it.texto) { if (it) tx.textContent = it.texto; return; }
     it.texto = novo;
     enviar('gut.salvar', { id: it.id, texto: novo, g: it.g, u: it.u, t: it.t });
   });
@@ -4436,27 +4565,34 @@ function desenharGUT(el, aviso) {
   };
 }
 
+/** Posição na lista (1 = mais crítico) ou 0 enquanto faltar nota. Empate fica na ordem atual da lista. */
+const posicaoGUT = (it) => (it.grau ? T.s.gut.filter((x) => x.grau).sort((a, b) => b.grau - a.grau).indexOf(it) + 1 : 0);
+
 function listaGUT(animar) {
   const lista = $('#gut-lista');
   if (!lista) return;
   const ed = T.s.etapas.gut.editavel;
   const esc1 = T.s.time.microproblemaId;
-  T.s.gut.sort((a, b) => b.grau - a.grau);
+  T.s.gut.sort((a, b) => b.grau - a.grau); // estável: os sem nota (grau 0) ficam no fim, na ordem em que entraram
   const max = T.s.gut.length ? T.s.gut[0].grau : 0;
   const antes = {};
   lista.querySelectorAll('.gut-item').forEach((e) => (antes[e.dataset.id] = e.getBoundingClientRect().top));
   lista.innerHTML = T.s.gut.map((it, i) => {
     const escala = (k, rotulo) => `<div class="escala"><div class="rot">${rotulo}</div><div class="chips">${[1, 2, 3, 4, 5].map((v) =>
-      `<button type="button" data-id="${it.id}" data-k="${k}" data-v="${v}" data-tip="${v} · ${ESC_GUT[k][v - 1]}" class="${it[k] === v ? 'on' : ''}" style="${it[k] === v ? `background:var(--g${v})` : ''}" ${ed ? '' : 'disabled'}>${v}</button>`).join('')}</div></div>`;
+      `<button type="button" data-id="${it.id}" data-k="${k}" data-v="${v}" data-tip="${v} · ${ESC_GUT[k][v - 1]}" class="${it[k] === v ? 'on' : ''}" style="${it[k] === v ? `background:var(--g${v})` : ''}" ${ed && !it.salvando ? '' : 'disabled'}>${v}</button>`).join('')}</div></div>`;
     const g = it.grau, eh = esc1 === it.id, critico = max > 0 && g === max;
-    return `<div class="gut-item ${eh ? 'escolhido' : ''}" data-id="${it.id}">
-      <span class="rank">${i + 1}</span>
+    const falta = ['g', 'u', 't'].filter((k) => !it[k]).length;
+    const grauHtml = g
+      ? `<b>${g}</b><span>grau crítico</span><div class="pill" style="background:${grauCor(g)};color:${g >= 100 ? '#fff' : '#1b1e2e'}">${grauNome(g)}</div>${critico ? '<div class="selo-critico" title="Maior grau crítico da lista">🔥 Mais crítico</div>' : ''}`
+      : `<b class="sem-nota">—</b><span>grau crítico</span><div class="pill pill-sem-nota">${it.salvando ? 'Salvando…' : falta === 3 ? 'Sem nota' : `Falta${falta > 1 ? 'm' : ''} ${falta} nota${falta > 1 ? 's' : ''}`}</div>`;
+    return `<div class="gut-item ${eh ? 'escolhido' : ''} ${g ? '' : 'sem-nota'} ${it.salvando ? 'salvando' : ''}" data-id="${it.id}">
+      <span class="rank">${g ? i + 1 : '•'}</span>
       <div><div class="txt">${eh ? '👑 ' : ''}<span data-texto="${it.id}" ${ed ? 'contenteditable="true" class="editavel"' : ''}>${esc(it.texto)}</span></div>
         <div class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:4px">${av(it.autorNome, 'mini')} ${esc(primeiro(it.autorNome))}</div></div>
-      <div class="grau"><b>${g}</b><span>grau crítico</span><div class="pill" style="background:${grauCor(g)};color:${g >= 100 ? '#fff' : '#1b1e2e'}">${grauNome(g)}</div>${critico ? '<div class="selo-critico" title="Maior grau crítico da lista">🔥 Mais crítico</div>' : ''}</div>
+      <div class="grau">${grauHtml}</div>
       <div class="gut-escalas">${escala('g', 'Gravidade')}${escala('u', 'Urgência')}${escala('t', 'Tendência')}</div>
-      ${ed ? `<button type="button" class="btn ${eh ? '' : 'sec'} peq coroa-btn" data-id="${it.id}" data-coroa="1">${eh ? '👑 Problema escolhido pelo time' : '👑 Escolher este problema'}</button>
-        <button type="button" class="x" data-id="${it.id}" title="Remover">×</button>` : eh ? '<span class="coroa-btn small" style="font-weight:700;color:#b45309">👑 Problema escolhido pelo time</span>' : ''}
+      ${ed ? `${g ? `<button type="button" class="btn ${eh ? '' : 'sec'} peq coroa-btn" data-id="${it.id}" data-coroa="1">${eh ? '👑 Problema escolhido pelo time' : '👑 Escolher este problema'}</button>` : `<span class="coroa-btn small muted">${it.salvando ? 'Salvando…' : 'Dê as três notas para ele entrar no ranking'}</span>`}
+        ${it.salvando ? '' : `<button type="button" class="x" data-id="${it.id}" title="Remover">×</button>`}` : eh ? '<span class="coroa-btn small" style="font-weight:700;color:#b45309">👑 Problema escolhido pelo time</span>' : ''}
     </div>`;
   }).join('');
   if (animar) lista.querySelectorAll('.gut-item').forEach((e) => {
@@ -4484,7 +4620,7 @@ function desenharMapa() {
   const pos = {};
   const esc1 = T.s.time.microproblemaId;
   const max = Math.max(0, ...T.s.gut.map((it) => it.grau));
-  [...T.s.gut].sort((a, b) => a.grau - b.grau).forEach((it) => {
+  T.s.gut.filter((it) => it.grau).sort((a, b) => a.grau - b.grau).forEach((it) => {
     const k = it.g + '-' + it.u;
     pos[k] = (pos[k] || 0) + 1;
     const off = (pos[k] - 1) * 9, g = it.grau, r = 8 + Math.sqrt(g) * 2.2, cx = x(it.g) + off, cy = y(it.u) - off;
@@ -4982,7 +5118,13 @@ async function modalEmail(o) {
       $('#cv-exemplo', m.el).textContent = `· como ${r.exemplo} vai receber`;
       if (o.extra) $('#cv-extra', m.el).innerHTML = o.extra(r, quem());
       ultima = r;
-    } catch (e) { toast(e, true); }
+    } catch (e) {
+      toast(e, true);
+      // o erro fica visível na própria prévia (o aviso some sozinho)
+      if (meu !== pedido || !m.el.isConnected) return;
+      $('#cv-assunto', m.el).textContent = '—';
+      $('#cv-previa', m.el).srcdoc = `<p style="font:14px sans-serif;color:#b42318;padding:16px">⚠️ Não foi possível montar a prévia: ${esc(msgErro(e))}</p>`;
+    }
   };
   let espera;
   msg.oninput = () => { clearTimeout(espera); espera = setTimeout(atualizar, 600); };
@@ -5268,6 +5410,7 @@ const ACAO_TXT = {
   'plano.salvar': 'escreveu um post-it no Plano', 'plano.mover': 'reorganizou o Plano de Ação', 'plano.remover': 'removeu um post-it do Plano',
   'ideia.salvar': 'deu uma ideia principal 💡', 'ideia.remover': 'removeu uma ideia', 'ideia.ordenar': 'reordenou as ideias 🏆',
   'apoio.salvar': 'escreveu uma ideia de apoio', 'apoio.mover': 'moveu uma ideia de apoio', 'apoio.remover': 'removeu uma ideia de apoio',
+  cobranca_enviada: 'cobrou as etapas pendentes do time ⏰',
   'etapa.concluir': 'concluiu uma etapa ⭐', etapa_reaberta: 'reabriu uma etapa para o time 🔓', etapa_fechada: 'fechou de novo uma etapa 🔒',
 };
 
@@ -5278,6 +5421,7 @@ ROTAS.painel = async (el, id) => {
   try { p = await gs('api_painel', id); } catch (e) { return el.isConnected && falha(el, e); }
   if (!el.isConnected) return; // o usuário já foi para outra tela
   let ultimo = {};
+  let ultimosTimes = [];
   const desenhar = (dados, primeira) => {
     const d = dados.desafio;
     if (primeira) {
@@ -5288,6 +5432,24 @@ ROTAS.painel = async (el, id) => {
           <span class="muted small">Atualiza sozinho · ideal para o telão</span><button class="btn sec peq" id="tela-cheia">⛶ Tela cheia</button></div>
         <div class="painel"><div class="painel-times" id="painel-times"></div>
           <div class="card"><b>Atividade recente</b><div class="feed" id="feed" style="margin-top:12px"></div></div></div>`;
+      // cobrança: prévia do e-mail das etapas pendentes e envio para o time (delegado: os cards são redesenhados)
+      $('#painel-times').onclick = (ev) => {
+        const b = ev.target.closest('[data-cobrar]');
+        const t = b && ultimosTimes.find((x) => x.id === b.dataset.cobrar);
+        if (!t) return;
+        const n = t.membros.length;
+        modalEmail({
+          titulo: `⏰ Cobrar o Time ${esc(t.nome)}`,
+          exemploMsg: 'Ex.: Pessoal, falta pouco! Reservem 30 minutos esta semana para fechar a etapa. Conto com vocês! 💪',
+          pend: n, total: n, semEscolha: true,
+          rotulo: (k) => `⏰ Enviar para ${k} pessoa${k === 1 ? '' : 's'} do time`,
+          nota: 'Todos do time recebem o e-mail com as etapas pendentes, os prazos e o link da sala.',
+          previa: (msg) => gs('api_cobrancaPrevia', t.id, msg),
+          enviar: (msg) => gs('api_cobrancaEnviar', t.id, msg),
+          feito: (r) => conquista('⏰', `Time ${t.nome} cobrado!`, `${r.enviados} pessoa(s) receberam o e-mail${r.falhas.length ? ` · ${r.falhas.length} falha(s)` : ''}`),
+          aplicar: () => {}, // o painel se atualiza sozinho
+        });
+      };
       $('#tela-cheia').onclick = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen && document.documentElement.requestFullscreen());
     }
     // andamento da banca (as notas em si ficam sigilosas até a cerimônia)
@@ -5304,9 +5466,10 @@ ROTAS.painel = async (el, id) => {
         <div class="mini-trilha">${etapasDe(dados.desafio).map((e) => FASE[e]).map((f) => `<span style="--fc:${f.cor}"><i style="--p:${t.concluidas.includes(f.id) ? 100 : f.id === t.etapaAtual ? 35 : 0}%"></i></span>`).join('')}</div>
         ${t.microproblema ? `<div class="small" style="margin:8px 0"><b>👑</b> ${esc(t.microproblema)}</div>` : ''}
         <div class="contadores"><div><b class="${pulo('csd')}">${c.gut + c.csd}</b><span>post-its</span></div><div><b class="${pulo('acoes')}">${c.acoes}</b><span>ações</span></div><div><b class="${pulo('ideias')}">${c.ideias}</b><span>ideias</span></div></div>
-        <div class="acoes-time" style="padding:10px 0 0"><a class="btn sec peq" data-go="/time/${esc(t.id)}">Ver sala</a><a class="btn sec peq" data-go="/apresentar/${esc(t.id)}">🎤 Slides</a></div></div>`;
+        <div class="acoes-time" style="padding:10px 0 0"><a class="btn sec peq" data-go="/time/${esc(t.id)}">Ver sala</a><a class="btn sec peq" data-go="/apresentar/${esc(t.id)}">🎤 Slides</a>${ME.facilita && d.status === 'em_andamento' && t.etapaAtual !== 'pitch' && t.membros.length ? `<button class="btn sec peq" data-cobrar="${esc(t.id)}" title="Prévia e envio de um e-mail cobrando as etapas pendentes">⏰ Cobrar</button>` : ''}</div></div>`;
     }).join('') || '<div class="card vazio">Nenhum time formado.</div>';
     ultimo = Object.fromEntries(dados.times.map((t) => [t.id, t.contagem]));
+    ultimosTimes = dados.times;
     $('#feed').innerHTML = dados.feed.map((f) => `<div class="ev">${av(f.ator, 'mini')}<div><b>${esc(primeiro(f.ator))}</b> <span style="color:${esc(f.cor)};font-weight:600">(Time ${esc(f.time)})</span> ${esc(ACAO_TXT[f.acao] || f.acao)}
       ${f.texto ? `<div class="small muted">“${esc(f.texto)}”</div>` : ''}<time>${fmtHora(f.quando)}</time></div></div>`).join('') || '<div class="muted small">Nada por aqui ainda.</div>';
   };
@@ -5331,7 +5494,7 @@ ROTAS.apresentar = async (el, timeId) => {
   const S = [
     `<div class="k">Pivotando · Desafio #${esc(s.desafio.numero)} · Time ${esc(s.time.nome)}</div><h2>${esc(s.desafio.titulo)}</h2>${s.desafio.problema ? `<p>${esc(resumoTexto(s.desafio.problema))}</p>` : ''}
       <div class="avs" style="margin-top:3vh">${s.membros.map((m) => av(m.nome)).join('')}</div><p style="margin-top:1vh;opacity:.75;font-size:clamp(11px,1.2vw,15px)">${s.membros.map((m) => esc(m.nome)).join(' · ')}</p>`,
-    usa.includes('gut') && `<div class="k">Matriz GUT · microproblemas</div><h2>O que mais dói</h2><div class="lista">${s.gut.slice(0, 5).map((it) => `<div><b class="n">${it.grau}</b>${it.id === s.time.microproblemaId ? '👑 ' : ''}${esc(it.texto)}</div>`).join('') || '<div>—</div>'}</div>`,
+    usa.includes('gut') && `<div class="k">Matriz GUT · microproblemas</div><h2>O que mais dói</h2><div class="lista">${s.gut.filter((it) => it.grau).slice(0, 5).map((it) => `<div><b class="n">${it.grau}</b>${it.id === s.time.microproblemaId ? '👑 ' : ''}${esc(it.texto)}</div>`).join('') || '<div>—</div>'}</div>`,
     usa.includes('gut') && `<div class="k">Problema escolhido pelo time 👑</div><h2>${esc(micro ? micro.texto : '—')}</h2>${micro ? `<p>Gravidade ${micro.g} × Urgência ${micro.u} × Tendência ${micro.t} = <b>${micro.grau}</b> de 125</p>` : ''}`,
     usa.includes('csd') && `<div class="k">Matriz CSD</div><h2>O que sabemos e o que não sabemos</h2><div class="cols3">${['certeza', 'suposicao', 'duvida'].map((k) => `<div style="border-top:4px solid var(--c-${k})"><h5>${rot[k]}</h5>${s.csd.filter((c) => c.coluna === k).slice(0, 5).map((c) => `<p>• ${esc(c.texto)}</p>`).join('') || '<p>—</p>'}</div>`).join('')}</div>`,
     usa.includes('plano') && `<div class="k">Plano de Ação</div><h2>Próximos passos</h2><div class="cols3 c5">${colsPlano.map(([k, t]) => `<div style="border-top:4px solid var(--p-${k})"><h5>${t}</h5>${s.plano.filter((c) => c.coluna === k).slice(0, 4).map((c) => `<p>• ${esc(c.texto)}</p>`).join('') || '<p>—</p>'}</div>`).join('')}</div>`,
@@ -5824,7 +5987,7 @@ ROTAS.avaliar = async (el, id) => {
       <div class="card hero bk-hero"><div><div class="kicker">Banca avaliadora · Desafio #${esc(b.desafio.numero)}</div><h1>${esc(b.desafio.titulo)}</h1>
         <div class="problema">${revelado ? '🏆 O resultado já foi revelado. Obrigado pela avaliação!'
           : b.podeAvaliar ? 'Dê uma nota de 1 a 5 em cada critério para o pitch de cada time. Suas notas ficam sigilosas até a cerimônia.'
-            : 'As notas abrem quando o facilitador abrir as apresentações.'}</div>
+            : 'As notas abrem quando o desafio começar.'}</div>
         <div class="progresso"><div class="barra"><i style="width:${total ? (100 * feitos) / total : 0}%"></i></div><div class="small" style="margin-top:6px;opacity:.9">Você avaliou <b>${feitos}</b> de <b>${total}</b> time(s)</div></div></div>
         <div class="hero-dir">${revelado ? `<a class="btn grad" data-go="/resultado/${esc(id)}">🏆 Ver resultado</a>` : ''}</div></div>
       <div class="av-times">${b.times.map((t) => {
@@ -5853,6 +6016,7 @@ ROTAS.avaliar = async (el, id) => {
         ${t.microproblema ? `<div class="av-micro"><span>👑 Problema escolhido</span>${esc(t.microproblema)}</div>` : ''}
         <div class="av-membros">${t.membros.map((n) => av(n, 'mini')).join('')}<span>${t.membros.map((n) => esc(primeiro(n))).join(', ')}</span></div>
         <a class="btn sec peq" data-go="/apresentar/${esc(t.id)}" style="margin-top:12px">🎤 Ver slides do time</a></div>
+      ${ro ? `<div class="card" style="border-color:#e6a700">🔒 <b>${b.desafio.resultadoEm ? 'O resultado já foi revelado: as notas estão fechadas.' : 'As notas ainda não estão abertas para este desafio.'}</b></div>` : ''}
       <div class="av-crits">${crit.map((c) => `<div class="card av-crit" data-c="${esc(c.id)}">
           <div class="av-crit-cab"><b>${esc(c.nome)}</b><span class="peso-tag">peso ${c.peso}</span></div>
           <div class="small muted">${esc(c.descricao)}</div>
