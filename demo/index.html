@@ -207,6 +207,14 @@ main { max-width:1240px; margin:0 auto; padding:24px 20px 80px; }
 .sortable-ghost { opacity:.35; } .sortable-chosen { cursor:grabbing; }
 .add-nota { display:flex; margin-top:10px; }
 .nota.salvando { opacity:.6; }
+/* item sendo excluído: apagado, sem cliques, com o aviso por cima até o servidor confirmar */
+.excluindo { position:relative; pointer-events:none; animation:none; }
+.excluindo > * { opacity:.3; filter:grayscale(.7); transition:opacity .2s; }
+.nota.excluindo { color:color-mix(in srgb, var(--texto) 30%, transparent); }
+.excluindo::after { content:'Excluindo…'; position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; gap:8px;
+  font:700 13px Inter, sans-serif; color:var(--erro); background:repeating-linear-gradient(-45deg, transparent 0 10px, color-mix(in srgb,var(--erro) 6%,transparent) 10px 20px);
+  border-radius:inherit; animation:pisca 1.1s ease-in-out infinite; }
+@keyframes pisca { 50% { opacity:.55; } }
 
 /* ---------- Plano de Ação (tabela: uma linha por ação) ---------- */
 .plano-tab { --pl-cols: 40px minmax(0,1.6fr) minmax(0,1.4fr) minmax(0,1fr) 150px minmax(0,1fr) 96px;
@@ -4598,10 +4606,15 @@ function desenharGUT(el, aviso) {
     const b = ev.target.closest('button');
     if (!b) return;
     const it = T.s.gut.find((x) => x.id === b.dataset.id);
-    if (!it || it.salvando) return;
+    if (!it || it.salvando || it.excluindo) return;
     if (b.dataset.coroa) { T.s.time.microproblemaId = it.id; listaGUT(false); enviar('gut.escolher', { id: it.id }).then((s) => s && toast('👑 Problema escolhido pelo time')); return; }
     if (b.classList.contains('x')) {
-      dialogo({ titulo: 'Remover microproblema?', texto: it.texto, ok: 'Remover', perigo: true }).then((ok) => ok && enviar('gut.remover', { id: it.id }));
+      dialogo({ titulo: 'Remover microproblema?', texto: it.texto, ok: 'Remover', perigo: true }).then((ok) => {
+        if (!ok) return;
+        it.excluindo = true; // fica marcado como "Excluindo…" até o servidor confirmar
+        listaGUT(false);
+        enviar('gut.remover', { id: it.id }).then((s) => s && toast('🗑️ Microproblema excluído'));
+      });
       return;
     }
     const antes = posicaoGUT(it);
@@ -4663,7 +4676,7 @@ function listaGUT(animar) {
     const grauHtml = g
       ? `<b>${g}</b><span>grau crítico</span><div class="pill" style="background:${grauCor(g)};color:${g >= 100 ? '#fff' : '#1b1e2e'}">${grauNome(g)}</div>${critico ? '<div class="selo-critico" title="Maior grau crítico da lista">🔥 Mais crítico</div>' : ''}`
       : `<b class="sem-nota">—</b><span>grau crítico</span><div class="pill pill-sem-nota">${it.salvando ? 'Salvando…' : falta === 3 ? 'Sem nota' : `Falta${falta > 1 ? 'm' : ''} ${falta} nota${falta > 1 ? 's' : ''}`}</div>`;
-    return `<div class="gut-item ${eh ? 'escolhido' : ''} ${g ? '' : 'sem-nota'} ${it.salvando ? 'salvando' : ''}" data-id="${it.id}">
+    return `<div class="gut-item ${eh ? 'escolhido' : ''} ${g ? '' : 'sem-nota'} ${it.salvando ? 'salvando' : ''} ${it.excluindo ? 'excluindo' : ''}" data-id="${it.id}">
       <span class="rank">${g ? i + 1 : '•'}</span>
       <div><div class="txt">${eh ? '👑 ' : ''}<span data-texto="${it.id}" ${ed ? 'contenteditable="true" class="editavel"' : ''}>${esc(it.texto)}</span></div>
         <div class="small muted" style="display:flex;align-items:center;gap:6px;margin-top:4px">${av(it.autorNome, 'mini')} ${esc(primeiro(it.autorNome))}</div></div>
@@ -4751,7 +4764,12 @@ function desenharQuadro(el, aviso, etapa, { titulo, ajuda, cols, classe }) {
     if (!ed || !ev.target.closest('.x')) return;
     const n = ev.target.closest('.nota');
     const c = n && T.s[etapa].find((x) => x.id === n.dataset.id);
-    if (c) dialogo({ titulo: 'Remover post-it?', texto: c.texto, ok: 'Remover', perigo: true }).then((ok) => ok && enviar(etapa + '.remover', { id: c.id }));
+    if (c) dialogo({ titulo: 'Remover post-it?', texto: c.texto, ok: 'Remover', perigo: true }).then((ok) => {
+      if (!ok) return;
+      c.excluindo = true;
+      n.classList.add('excluindo');
+      enviar(etapa + '.remover', { id: c.id });
+    });
   };
   quadro.ondblclick = async (ev) => {
     if (!ed) return;
@@ -4763,7 +4781,7 @@ function desenharQuadro(el, aviso, etapa, { titulo, ajuda, cols, classe }) {
   };
 }
 function notaQuadro(c, ed) {
-  return `<div class="nota" data-id="${c.id}" style="--nc:var(--n-${c.coluna});--rot:${rot()}">${esc(c.texto)}
+  return `<div class="nota ${c.excluindo ? 'excluindo' : ''}" data-id="${c.id}" style="--nc:var(--n-${c.coluna});--rot:${rot()}">${esc(c.texto)}
     <div class="rodape"><span style="display:flex;gap:6px;align-items:center">${av(c.autorNome, 'mini')}${esc(primeiro(c.autorNome))}</span></div>
     ${ed ? '<button class="x" type="button" title="Remover">×</button>' : ''}</div>`;
 }
@@ -4824,7 +4842,12 @@ function desenharPlano(el, aviso) {
   corpo.addEventListener('click', (ev) => {
     if (!ev.target.closest('.x')) return;
     const linha = T.s.plano.find((x) => x.id === ev.target.closest('.pl-linha').dataset.id);
-    if (linha) dialogo({ titulo: 'Remover esta ação?', texto: linha.oque, ok: 'Remover', perigo: true }).then((ok) => ok && enviar('plano.remover', { id: linha.id }));
+    if (linha) dialogo({ titulo: 'Remover esta ação?', texto: linha.oque, ok: 'Remover', perigo: true }).then((ok) => {
+      if (!ok) return;
+      linha.excluindo = true;
+      linhasPlano();
+      enviar('plano.remover', { id: linha.id }).then((s) => s && toast('🗑️ Ação excluída do plano'));
+    });
   });
   $('#plano-nova', el).onsubmit = (ev) => {
     ev.preventDefault();
@@ -4847,14 +4870,14 @@ function linhasPlano() {
   if (!corpo) return;
   const ed = T.s.etapas.plano.editavel;
   corpo.innerHTML = T.s.plano.map((l, i) => {
-    const pode = ed && !l.salvando;
+    const pode = ed && !l.salvando && !l.excluindo;
     const celula = (k, t) => {
       const v = l[k] || '';
       if (!pode) return `<div class="pl-c" data-rot="${t}"><div class="pl-txt ${v ? '' : 'vazio'}">${v ? esc(k === 'quando' ? dataBR(v) : v) : '—'}</div></div>`;
       if (k === 'quando' && ehData(v)) return `<div class="pl-c" data-rot="${t}"><input type="date" data-campo="quando" value="${esc(v)}"></div>`;
       return `<div class="pl-c" data-rot="${t}"><textarea rows="1" data-campo="${k}" maxlength="${k === 'quando' ? 60 : 300}" placeholder="—">${esc(v)}</textarea></div>`;
     };
-    return `<div class="pl-linha ${l.salvando ? 'salvando' : ''}" data-id="${esc(l.id)}">
+    return `<div class="pl-linha ${l.salvando ? 'salvando' : ''} ${l.excluindo ? 'excluindo' : ''}" data-id="${esc(l.id)}">
       <span class="pl-n" title="${ed ? 'Arraste para mudar a ordem' : ''}">${i + 1}</span>
       ${COLS_PLANO.map(([k, t]) => celula(k, t)).join('')}
       <div class="pl-acao">${av(l.autorNome, 'mini')}${pode ? '<button type="button" class="x" title="Remover a ação">×</button>' : ''}</div>
@@ -4917,10 +4940,13 @@ function desenharIdeias(el, aviso) {
   };
   el.onclick = async (ev) => {
     const x = ev.target.closest('.x');
-    if (x && x.closest('[data-apoio]')) { enviar('apoio.remover', { id: x.closest('[data-apoio]').dataset.apoio }); return; }
+    if (x && x.closest('[data-apoio]')) { x.closest('[data-apoio]').classList.add('excluindo'); enviar('apoio.remover', { id: x.closest('[data-apoio]').dataset.apoio }); return; }
     if (x && x.hasAttribute('data-rem-ideia')) {
       const q = x.closest('.quadro');
-      if (await dialogo({ titulo: 'Remover esta ideia e os apoios dela?', ok: 'Remover', perigo: true })) enviar('ideia.remover', { id: q.dataset.id });
+      if (await dialogo({ titulo: 'Remover esta ideia e os apoios dela?', ok: 'Remover', perigo: true })) {
+        q.classList.add('excluindo');
+        enviar('ideia.remover', { id: q.dataset.id }).then((s) => s && toast('🗑️ Ideia excluída'));
+      }
     }
   };
   el.ondblclick = async (ev) => {
