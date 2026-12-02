@@ -954,6 +954,58 @@ button.av.eu:hover { transform:scale(1.06); box-shadow:0 0 0 3px color-mix(in sr
   .traj { gap:12px; padding:16px; }
 }
 @media (prefers-reduced-motion: reduce) { .vit-item { animation:none; } }
+/* ---------- Projetos (depois do Acervo) ---------- */
+:root { --kb-afazer:#e3e8ff; --kb-fazendo:#fff1c9; --kb-feito:#d5f5dc; }
+:root[data-theme="dark"] { --kb-afazer:#23294d; --kb-fazendo:#4a3b17; --kb-feito:#1d4224; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --kb-afazer:#23294d; --kb-fazendo:#4a3b17; --kb-feito:#1d4224; } }
+.pj-hero h1 { font-size:28px; }
+.pj-origem { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.pj-time { display:inline-flex; align-items:center; gap:6px; padding:5px 12px; border-radius:99px; font-size:12px; font-weight:600; background:rgba(255,255,255,.14); }
+.pj-time i { width:10px; height:10px; border-radius:50%; background:var(--dc); box-shadow:0 0 0 2px rgba(255,255,255,.5); }
+.pj-grupos { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px; }
+.pj-grupo { border:1px solid var(--borda); border-top:4px solid var(--tc); border-radius:14px; padding:10px 12px; background:var(--card-2); }
+.pj-grupo-h { display:flex; flex-direction:column; margin-bottom:6px; }
+.pj-membro { display:flex; align-items:center; gap:10px; padding:7px 6px; border-radius:10px; }
+.pj-membro:hover { background:var(--card); }
+.pj-membro.resp { background:color-mix(in srgb,#ffd54a 16%, var(--card)); }
+.pj-membro .icon-btn { width:30px; height:30px; flex:none; }
+.pj-resp { font-size:11px; font-weight:700; color:#b45309; }
+.pj-entrega { display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:start; padding:10px 0; border-top:1px dashed var(--borda); }
+.pj-entrega:first-child { border-top:0; padding-top:0; }
+.pj-entrega .pj-ent-n { margin-top:9px; } .pj-entrega .e-tirar { width:32px; height:32px; margin-top:4px; }
+.pj-ent-campos { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.pj-ent-linha { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.pj-ent-linha label { display:flex; align-items:center; gap:6px; } .pj-ent-linha .e-prazo { width:160px; } .pj-ent-linha .e-resp { width:auto; flex:1; min-width:150px; }
+.pj-ent-n { width:22px; height:22px; border-radius:50%; background:var(--azul); color:#fff; font-size:11px; font-weight:800; display:grid; place-items:center; }
+.pj-ent-ro { padding:10px 0; border-top:1px solid var(--borda); } .pj-ent-ro:first-of-type { border-top:0; }
+.pj-cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:0 12px; }
+.pj-selo { display:inline-flex; margin-top:8px; padding:4px 10px; border-radius:99px; font-size:11px; font-weight:700; text-decoration:none;
+  background:color-mix(in srgb,var(--f-definir) 12%, var(--card)); color:var(--f-definir); cursor:pointer; }
+.hist-check { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--azul); margin-bottom:6px; cursor:pointer; }
+.hist-check input { width:18px; height:18px; accent-color:var(--azul); }
+.hist-time.sel { background:color-mix(in srgb,var(--azul) 7%, transparent); border-radius:12px; box-shadow:0 0 0 2px color-mix(in srgb,var(--azul) 35%, transparent); }
+.barra-sel { position:fixed; left:50%; bottom:18px; transform:translate(-50%, 140%); z-index:30; width:min(860px, calc(100% - 32px)); display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:12px 16px; border-radius:16px; background:var(--card); border:1px solid var(--borda); box-shadow:var(--sombra-forte); transition:transform .3s cubic-bezier(.2,.8,.2,1); }
+.barra-sel.on { transform:translate(-50%, 0); }
+.kb-barra-jira { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; border-radius:14px; background:var(--card); border:1px solid var(--borda); margin-bottom:14px; }
+.kb-jira-logo { font-weight:800; color:#0052cc; white-space:nowrap; } .kb-jira-logo.off { color:var(--muted); }
+.kanban .coluna { min-height:360px; }
+.kb-card { font-family:Inter, sans-serif; font-size:14px; line-height:1.35; cursor:pointer; }
+.kb-card .kb-tit { font-family:Caveat, Inter, cursive; font-size:21px; line-height:1.1; }
+.kb-card .kb-desc { font-size:12px; color:var(--muted); margin-top:4px; }
+.kb-rod { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.kb-entrega { display:inline-block; font-size:10px; font-weight:800; letter-spacing:.5px; text-transform:uppercase; color:var(--f-definir); margin-bottom:4px; }
+.kb-prazo { font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; background:color-mix(in srgb,var(--card) 70%, transparent); white-space:nowrap; }
+.kb-prazo.perto { color:#b54708; } .kb-prazo.venc { color:#fff; background:var(--erro); } .kb-prazo.ok { color:var(--ok); }
+.kb-jira-chip { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#0052cc; color:#fff; text-decoration:none; white-space:nowrap; }
+.kb-jira-chip:hover { background:#0747a6; }
+.kb-card.no-jira { box-shadow:inset 3px 0 0 #0052cc, 0 6px 14px rgba(0,0,0,.08); }
+.kb-aviso { padding:10px 14px; border-radius:12px; background:color-mix(in srgb,var(--erro) 10%, var(--card)); border:1px solid color-mix(in srgb,var(--erro) 30%, var(--borda)); }
+.kb-aviso.ok { background:color-mix(in srgb,var(--azul) 8%, var(--card)); border-color:color-mix(in srgb,var(--azul) 30%, var(--borda)); }
+@media (max-width: 900px) {
+  .kanban { grid-template-columns:1fr; }
+  .pj-cols4 { grid-template-columns:1fr 1fr; }
+}
 </style>
 
 </head>
@@ -1078,6 +1130,54 @@ button.av.eu:hover { transform:scale(1.06); box-shadow:0 0 0 3px color-mix(in sr
         getSheets: () => [...abas.values()], deleteSheet(s) { abas.delete(s.getName()); },
       };
     }
+    // Jira simulado (quadro com as mesmas colunas do SISGRCLOUD): testes e demonstração, sem rede
+    const ST = [
+      ['10026', 'Backlog', 'new'], ['10025', 'Tarefas pendentes', 'new'], ['4', 'Reaberto', 'new'], ['3', 'Em andamento', 'indeterminate'],
+      ['10017', 'To Code Review', 'new'], ['10018', 'In Code Review', 'indeterminate'], ['10019', 'To Test', 'new'], ['10020', 'In Test', 'indeterminate'],
+      ['10029', 'Waiting For Release', 'done'], ['10028', 'Concluído', 'done'],
+    ];
+    const COLS = [['Lista de pendências', '10026'], ['To Do', '10025'], ['Reopen', '4'], ['In Progress', '3'], ['Code Review', '10017'], ['In Code Review', '10018'], ['Test', '10019'], ['Testing', '10020'], ['Ready for deploy', '10029'], ['Done', '10028']];
+    const jira = { issues: new Map(), seq: 100, chamadas: [] };
+    estado.jira = jira;
+    const statusJ = (id) => { const s = ST.find((x) => x[0] === id); return { id: s[0], name: s[1], statusCategory: { key: s[2] } }; };
+    function jiraFetch(url, o) {
+      const semHost = String(url).replace(/^https?:\/\/[^/]+/, '');
+      const caminho = semHost.split('?')[0];
+      const consulta = (k) => { const m = new RegExp('[?&]' + k + '=([^&]*)').exec(semHost); return m ? decodeURIComponent(m[1]) : ''; };
+      const metodo = (o && o.method) || 'get';
+      const corpo = o && o.payload ? JSON.parse(o.payload) : null;
+      jira.chamadas.push({ metodo, caminho, corpo });
+      const ok = (obj, code = 200) => ({ getResponseCode: () => code, getContentText: () => (obj == null ? '' : JSON.stringify(obj)) });
+      let m;
+      if (caminho === '/rest/api/2/status') return ok(ST.map((x) => statusJ(x[0])));
+      if ((m = /^\/rest\/agile\/1.0\/board\/(\d+)\/configuration$/.exec(caminho))) return ok({ columnConfig: { columns: COLS.map(([name, id]) => ({ name, statuses: [{ id }] })) } });
+      if (/^\/rest\/agile\/1.0\/board\/\d+$/.test(caminho)) return ok({ name: 'Sprint Geral' });
+      if (caminho === '/rest/api/2/myself') return ok({ displayName: 'Conta de serviço' });
+      if ((m = /^\/rest\/api\/2\/project\/(.+)$/.exec(caminho))) return ok({ key: m[1], name: 'SISGR', issueTypes: [{ id: '10017', name: 'Tarefa' }] });
+      if (caminho === '/rest/api/2/user/search') return ok([]);
+      if (caminho === '/rest/api/2/issue' && metodo === 'post') {
+        if (!corpo.fields.summary) return ok({ errors: { summary: 'obrigatório' } }, 400);
+        const key = 'SISGRCLOUD-' + ++jira.seq;
+        jira.issues.set(key, { key, status: '10026', summary: corpo.fields.summary, duedate: corpo.fields.duedate || null, fields: corpo.fields });
+        return ok({ key }, 201);
+      }
+      if ((m = /^\/rest\/api\/2\/issue\/([^/]+)\/transitions$/.exec(caminho))) {
+        const is = jira.issues.get(m[1]);
+        if (!is) return ok({ errorMessages: ['Issue não existe'] }, 404);
+        if (metodo === 'post') { is.status = corpo.transition.id; return ok(null, 204); }
+        return ok({ transitions: ST.filter((x) => x[0] !== is.status).map((x) => ({ id: x[0], to: statusJ(x[0]) })) });
+      }
+      if ((m = /^\/rest\/api\/2\/issue\/([^/]+)$/.exec(caminho))) {
+        const is = jira.issues.get(m[1]);
+        return is ? ok({ key: is.key, fields: { status: statusJ(is.status) } }) : ok({ errorMessages: ['Issue não existe'] }, 404);
+      }
+      if (caminho === '/rest/api/3/search/jql') {
+        const keys = (/key in \(([^)]*)\)/.exec(consulta('jql')) || ['', ''])[1].split(',').filter(Boolean);
+        return ok({ issues: keys.map((k) => jira.issues.get(k)).filter(Boolean).map((is) => ({ key: is.key, fields: { status: statusJ(is.status), summary: is.summary, duedate: is.duedate } })) });
+      }
+      return ok({ errorMessages: ['Rota não simulada: ' + caminho] }, 404);
+    }
+
     const vence = new Map();
     const cacheVivo = (k) => { const t = vence.get(k); if (t && t < Date.now()) { estado.cache.delete(k); vence.delete(k); } return estado.cache.has(k) ? estado.cache.get(k) : null; };
 
@@ -1093,6 +1193,7 @@ button.av.eu:hover { transform:scale(1.06); box-shadow:0 0 0 3px color-mix(in sr
       }) },
       LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
       MailApp: { sendEmail: (m) => estado.outbox.push(m) },
+      UrlFetchApp: { fetch: jiraFetch },
       Logger: { log() {} },
       ScriptApp: {
         getService: () => ({ getUrl: () => 'https:\/\/script.google.com/macros/s/TESTE/exec' }),
@@ -1112,6 +1213,7 @@ button.av.eu:hover { transform:scale(1.06); box-shadow:0 0 0 3px color-mix(in sr
         getUuid: uuid,
         formatDate(d, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); },
         base64Decode: (s) => s,
+        base64Encode: (s) => (typeof btoa === 'function' ? btoa(unescape(encodeURIComponent(s))) : (typeof Buffer !== 'undefined' ? Buffer.from(s).toString('base64') : s)),
         newBlob: (b, t, n) => ({ bytes: b, type: t, name: n }),
       },
       HtmlService: {
@@ -1170,9 +1272,22 @@ var PIVDEMO = (() => {
     api_etapaReabrir: () => api_etapaReabrir,
     api_historico: () => api_historico,
     api_inicio: () => api_inicio,
+    api_jiraConfig: () => api_jiraConfig,
+    api_jiraConfigSalvar: () => api_jiraConfigSalvar,
+    api_jiraTestar: () => api_jiraTestar,
+    api_kanbanAcao: () => api_kanbanAcao,
     api_painel: () => api_painel,
     api_participantesDefinir: () => api_participantesDefinir,
     api_perfil: () => api_perfil,
+    api_projeto: () => api_projeto,
+    api_projetoAvisoEnviar: () => api_projetoAvisoEnviar,
+    api_projetoAvisoPrevia: () => api_projetoAvisoPrevia,
+    api_projetoCriar: () => api_projetoCriar,
+    api_projetoExcluir: () => api_projetoExcluir,
+    api_projetoPoll: () => api_projetoPoll,
+    api_projetoSalvar: () => api_projetoSalvar,
+    api_projetoStatus: () => api_projetoStatus,
+    api_projetos: () => api_projetos,
     api_resultadoRevelar: () => api_resultadoRevelar,
     api_slidesOrdenar: () => api_slidesOrdenar,
     api_sortear: () => api_sortear,
@@ -1284,7 +1399,15 @@ var PIVDEMO = (() => {
     // ordem: posição do jurado na lista (vazio = ordem em que entrou)
     Banca: ["id", "desafioId", "email", "criadoEm", "convidadoEm", "notasAbertasEm", "ordem"],
     // nota de um jurado para o pitch de um time; notas: JSON { criterioId: 1..5 }
-    Avaliacoes: ["id", "desafioId", "timeId", "avaliador", "notas", "comentario", "criadoEm", "atualizadoEm"]
+    Avaliacoes: ["id", "desafioId", "timeId", "avaliador", "notas", "comentario", "criadoEm", "atualizadoEm"],
+    // depois do Acervo: um ou mais times com o mesmo objetivo viram um Projeto, com e-mail de próximos passos e Kanban
+    // times: ids dos times de origem (vírgula); status: montagem | ativo | concluido
+    Projetos: ["id", "numero", "nome", "objetivo", "times", "responsavel", "status", "proximosPassos", "jiraProjeto", "criadoPor", "criadoEm", "iniciadoEm", "concluidoEm", "versao"],
+    // timeId: time de origem da pessoa (vazio = incluída à mão); avisoEm: quando recebeu o e-mail de próximos passos
+    ProjetoMembros: ["id", "projetoId", "email", "timeId", "avisoEm"],
+    // coluna: afazer | fazendo | feito; entrega: '1' = entrega com deadline (vai no e-mail); prazo "yyyy-MM-dd"
+    // jiraKey: issue criada no Jira (depois disso a coluna segue o Jira); jiraStatus: coluna/status lá
+    KanbanCards: ["id", "projetoId", "titulo", "descricao", "coluna", "ordem", "responsavel", "prazo", "entrega", "jiraKey", "jiraStatus", "jiraSyncEm", "autor", "criadoEm", "atualizadoEm"]
   };
   var ss = null;
   var conferidas = /* @__PURE__ */ new Set();
@@ -1301,12 +1424,12 @@ var PIVDEMO = (() => {
     if (!conferidas.has(table)) {
       const chave = "esq:" + table;
       const assinatura = cols.join("|");
-      let cache2 = null;
+      let cache3 = null;
       try {
-        cache2 = CacheService.getScriptCache();
+        cache3 = CacheService.getScriptCache();
       } catch (e) {
       }
-      if (!cache2 || cache2.get(chave) !== assinatura) {
+      if (!cache3 || cache3.get(chave) !== assinatura) {
         const max = sh.getMaxColumns();
         if (max < cols.length) {
           sh.insertColumnsAfter(max, cols.length - max);
@@ -1315,8 +1438,8 @@ var PIVDEMO = (() => {
         const head = sh.getRange(1, 1, 1, cols.length);
         if (head.getValues()[0].join("|") !== assinatura)
           head.setValues([cols]).setFontWeight("bold");
-        if (cache2)
-          cache2.put(chave, assinatura, 21600);
+        if (cache3)
+          cache3.put(chave, assinatura, 21600);
       }
       conferidas.add(table);
     }
@@ -1519,6 +1642,12 @@ var PIVDEMO = (() => {
     const p = requireUsuario();
     if (!p.facilita && !p.admin)
       throw new Error("Apenas facilitadores e administradores podem fazer isso.");
+    return p;
+  }
+  function requireAdmin() {
+    const p = requireUsuario();
+    if (!p.admin)
+      throw new Error("Apenas administradores podem fazer isso.");
     return p;
   }
   function requireTime(timeId, nivel2) {
@@ -2019,6 +2148,54 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
      <p style="margin:0;line-height:1.7;font-size:14px">${p.criterios.map((c) => `<b>${escapeHtml(c.nome)}</b> <span style="color:${COR.muted}">peso ${c.peso}</span>`).join("<br>")}</p>
      <p style="font-size:13px;color:#555;margin:16px 0 0">\u{1F512} As notas ficam sigilosas at\xE9 a cerim\xF4nia de premia\xE7\xE3o.</p>`
     );
+  }
+  function conteudoProximosPassos(p) {
+    const pj = p.projeto;
+    const cor = (c) => /^#[0-9a-f]{6}$/i.test(c) ? c : COR.azul;
+    const entregas = [...p.entregas].sort((a, b) => (a.prazo || "9").localeCompare(b.prazo || "9"));
+    const primeira = entregas.find((e) => e.prazo);
+    const resp = p.membros.find((m) => m.responsavel);
+    const corpo = `
+    <p style="font-size:17px;margin:0 0 10px">Ol\xE1, <b>${escapeHtml(p.nome)}</b>! \u{1F44B}</p>
+    <p style="margin:0;line-height:1.6;color:#333">As ideias sa\xEDram do Acervo e v\xE3o virar <b>entregas reais</b>! Voc\xEA faz parte do projeto
+      <b>${escapeHtml(pj.nome)}</b>, que junta ${p.origem.length > 1 ? "times com o mesmo objetivo" : "o seu time"} para gerar valor para o cliente. \u{1F680}</p>
+
+    ${blocoMensagem((p.mensagem || "").trim(), p.remetente)}
+
+    ${secao("\u{1F3AF}", "Objetivo")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:${COR.fundo};border-left:4px solid ${COR.roxo};border-radius:8px;padding:16px 18px">
+      <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${COR.roxo};font-weight:bold">Projeto #${escapeHtml(pj.numero)}</div>
+      <div style="font-size:19px;font-weight:bold;margin:6px 0 4px;color:${COR.texto};line-height:1.3">${escapeHtml(pj.nome)}</div>
+      ${pj.objetivo ? `<div style="color:#444;margin-top:8px">${textoRico(pj.objetivo)}</div>` : ""}
+      ${p.origem.length ? `<div style="margin-top:12px;font-size:13px;color:${COR.muted};line-height:1.7">${p.origem.map((t) => `<span style="color:${cor(t.cor)}">\u25CF</span> <b style="color:${COR.texto}">Time ${escapeHtml(t.nome)}</b> \xB7 ${escapeHtml(t.desafio)}${t.ideia ? ` \xB7 \u{1F4A1} ${escapeHtml(t.ideia)}` : ""}`).join("<br>")}</div>` : ""}
+    </td></tr></table>
+
+    ${secao("\u{1F465}", `Equipe unificada \xB7 ${p.membros.length} pessoas`)}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${p.membros.map((m) => `<tr>
+      <td width="40" style="padding:0 10px 10px 0"><div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:${cor(m.cor)};color:#fff;text-align:center;font-weight:bold;font-size:12px">${escapeHtml(iniciais(m.nome))}</div></td>
+      <td style="padding:0 0 10px;font-size:14px"><b style="color:${COR.texto}">${escapeHtml(m.nome)}</b>${m.departamento ? `<span style="color:${COR.muted};font-size:12px"> \xB7 ${escapeHtml(m.departamento)}</span>` : ""}${m.responsavel ? ` <span style="background:#fff3c4;color:#8a6d1f;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:bold">\u2B50 respons\xE1vel</span>` : ""}</td></tr>`).join("")}</table>
+
+    ${pj.proximosPassos ? `${secao("\u{1F9ED}", "Pr\xF3ximos passos")}<div style="color:#333">${textoRico(pj.proximosPassos)}</div>` : ""}
+
+    ${entregas.length ? `${secao("\u{1F4E6}", "Primeiras entregas")}
+    ${primeira ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr><td style="background:linear-gradient(120deg,#103C9B,#3d0a91 60%,#6a11b8);background-color:#103C9B;border-radius:12px;padding:16px 20px;color:#ffffff">
+      <div style="font-size:12px;opacity:.85;letter-spacing:1px;text-transform:uppercase">Deadline da 1\xAA entrega</div>
+      <div style="font-size:22px;font-weight:bold;margin:4px 0 2px">at\xE9 ${(diaPorExtenso(primeira.prazo) || { data: fmtDia(primeira.prazo) }).data}</div>
+      <div style="font-size:14px;opacity:.92">${escapeHtml(primeira.titulo)}</div></td></tr></table>` : ""}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${COR.borda};border-radius:10px;border-collapse:separate;overflow:hidden">
+      ${entregas.map((e, i) => {
+      const s = situacaoPrazo(e.prazo, p.hoje);
+      return `<tr style="background:${i % 2 ? "#ffffff" : COR.fundo}">
+        <td style="padding:11px 14px;font-size:14px"><b>${i + 1}.&nbsp; ${escapeHtml(e.titulo)}</b>${e.responsavel ? `<div style="font-size:12px;color:${COR.muted};margin-top:2px">\u{1F464} ${escapeHtml(e.responsavel)}</div>` : ""}</td>
+        <td align="right" style="padding:11px 14px;white-space:nowrap">${e.prazo ? `<div style="font-size:11px;color:${COR.muted}">at\xE9</div><b style="color:${COR.azul}">${fmtDia(e.prazo)}</b><div style="font-size:11px;color:${s.cor};margin-top:2px">${s.txt}</div>` : `<span style="font-size:12px;color:${COR.muted}">sem data</span>`}</td></tr>`;
+    }).join("")}
+    </table>
+    <p style="font-size:12px;color:${COR.muted};margin:8px 0 0">Cada entrega precisa <b>gerar valor para o cliente</b>. As entregas j\xE1 est\xE3o no Kanban do projeto, cada uma com o seu prazo.</p>` : ""}
+
+    ${botaoCentral(p.link, "Abrir o Kanban do projeto \u2192", `${resp ? `D\xFAvidas? Fale com ${escapeHtml(resp.nome)}. ` : ""}Entre com a sua conta Google <b>@lti.net.br</b>.`)}
+
+    <p style="text-align:center;font-size:15px;color:${COR.escuro};font-weight:bold;margin:22px 0 0">Juntos, viramos o jogo. \u{1F499}</p>`;
+    return { assunto: `\u{1F680} Pr\xF3ximos passos: ${pj.nome}${primeira ? ` \xB7 1\xAA entrega at\xE9 ${fmtDia(primeira.prazo).slice(0, 5)}` : ""}`, corpo };
   }
   function mailConvitePivotando(email, c) {
     send(email, c.assunto, c.corpo);
@@ -2933,6 +3110,737 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     };
   }
 
+  // src/server/jira.ts
+  var P = {
+    SITE: "JIRA_SITE",
+    EMAIL: "JIRA_EMAIL",
+    TOKEN: "JIRA_TOKEN",
+    PROJETO: "JIRA_PROJETO",
+    TIPO: "JIRA_TIPO",
+    QUADRO: "JIRA_QUADRO",
+    TODO: "JIRA_STATUS_TODO"
+  };
+  var PADRAO = { site: "https:\/\/sisgr.atlassian.net", projeto: "SISGRCLOUD", tipo: "10017", quadro: "6", todo: "10025" };
+  function jiraConfig() {
+    return {
+      site: (prop(P.SITE) || PADRAO.site).replace(/\/+$/, ""),
+      email: prop(P.EMAIL),
+      token: prop(P.TOKEN),
+      projeto: prop(P.PROJETO) || PADRAO.projeto,
+      tipo: prop(P.TIPO) || PADRAO.tipo,
+      quadro: prop(P.QUADRO) || PADRAO.quadro,
+      todo: prop(P.TODO) || PADRAO.todo
+    };
+  }
+  function jiraAtivo() {
+    const c = jiraConfig();
+    return !!(c.site && c.email && c.token);
+  }
+  var jiraLink = (key) => key ? `${jiraConfig().site}/browse/${key}` : "";
+  function resumoErro(corpo) {
+    try {
+      const j = JSON.parse(corpo);
+      const msgs = [...j.errorMessages || [], ...Object.entries(j.errors || {}).map(([k, v]) => `${k}: ${v}`)];
+      if (msgs.length)
+        return msgs.join("; ").slice(0, 300);
+    } catch (e) {
+    }
+    return String(corpo || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+  }
+  function chamar(metodo, caminho, corpo) {
+    const c = jiraConfig();
+    if (!jiraAtivo())
+      throw new Error("O Jira ainda n\xE3o foi configurado. Pe\xE7a a um administrador (Projetos \u2192 \u2699\uFE0F Jira).");
+    const opcoes = {
+      method: metodo,
+      muteHttpExceptions: true,
+      headers: { Authorization: "Basic " + Utilities.base64Encode(`${c.email}:${c.token}`), Accept: "application/json" }
+    };
+    if (corpo) {
+      opcoes.contentType = "application/json";
+      opcoes.payload = JSON.stringify(corpo);
+    }
+    const r = UrlFetchApp.fetch(c.site + caminho, opcoes);
+    const code = r.getResponseCode();
+    const texto = r.getContentText();
+    if (code === 401)
+      throw new Error("O Jira recusou o acesso (401): confira o e-mail e o token de API.");
+    if (code >= 300)
+      throw new Error(`Jira respondeu ${code}: ${resumoErro(texto)}`);
+    return texto ? JSON.parse(texto) : {};
+  }
+  function mapaColunas() {
+    const cache3 = CacheService.getScriptCache();
+    const c = jiraConfig();
+    const chave = `jira:mapa:${c.quadro}:${c.todo}`;
+    const guardado = cache3.get(chave);
+    if (guardado)
+      return JSON.parse(guardado);
+    const mapa = {};
+    const categorias = {};
+    for (const s of chamar("get", "/rest/api/2/status") || [])
+      categorias[s.id] = { cat: s.statusCategory?.key || "", nome: s.name };
+    for (const [id, s] of Object.entries(categorias)) {
+      mapa[id] = { coluna: s.cat === "done" ? "feito" : s.cat === "new" ? "afazer" : "fazendo", nome: s.nome };
+    }
+    try {
+      const cols = chamar("get", `/rest/agile/1.0/board/${c.quadro}/configuration`).columnConfig?.columns || [];
+      const iTodo = cols.findIndex((col) => col.statuses.some((s) => s.id === c.todo));
+      cols.forEach((col, i) => col.statuses.forEach((s) => {
+        const done = categorias[s.id]?.cat === "done";
+        mapa[s.id] = { coluna: done ? "feito" : iTodo >= 0 && i <= iTodo ? "afazer" : "fazendo", nome: col.name };
+      }));
+    } catch (e) {
+    }
+    try {
+      cache3.put(chave, JSON.stringify(mapa), 21600);
+    } catch (e) {
+    }
+    return mapa;
+  }
+  function colunaDoStatus(status) {
+    const m = mapaColunas()[status.id];
+    if (m)
+      return m;
+    const cat = status.statusCategory?.key;
+    return { coluna: cat === "done" ? "feito" : cat === "new" ? "afazer" : "fazendo", nome: status.name };
+  }
+  var contas = /* @__PURE__ */ new Map();
+  function contaJira(email) {
+    if (!email)
+      return "";
+    if (contas.has(email))
+      return contas.get(email);
+    let id = "";
+    try {
+      const achados = chamar("get", `/rest/api/2/user/search?query=${encodeURIComponent(email)}`) || [];
+      const u = achados.find((x) => String(x.emailAddress || "").toLowerCase() === email) || (achados.length === 1 ? achados[0] : null);
+      id = u?.accountId || "";
+    } catch (e) {
+    }
+    contas.set(email, id);
+    return id;
+  }
+  function criarIssue(card, ctx) {
+    const c = jiraConfig();
+    const descricao = [
+      card.descricao,
+      `Projeto Pivotando #${ctx.projetoNumero}: ${ctx.projetoNome}`,
+      ctx.objetivo ? `Objetivo: ${ctx.objetivo}` : "",
+      card.entrega === "1" ? "Entrega combinada com o time no e-mail de pr\xF3ximos passos." : "",
+      ctx.link
+    ].filter(Boolean).join("\n\n");
+    const base = {
+      project: { key: c.projeto },
+      issuetype: { id: c.tipo },
+      summary: card.titulo.slice(0, 250),
+      description: descricao,
+      labels: ["pivotando"]
+    };
+    if (card.prazo)
+      base.duedate = card.prazo;
+    const extra = {};
+    const relator = contaJira(ctx.quem);
+    if (relator)
+      extra.reporter = { id: relator };
+    const resp = contaJira(card.responsavel);
+    if (resp)
+      extra.assignee = { id: resp };
+    let issue;
+    const avisos = [];
+    try {
+      issue = chamar("post", "/rest/api/2/issue", { fields: { ...base, ...extra } });
+    } catch (e) {
+      if (!Object.keys(extra).length)
+        throw e;
+      issue = chamar("post", "/rest/api/2/issue", { fields: base });
+      avisos.push("sem relator/respons\xE1vel");
+    }
+    const key = String(issue.key);
+    let status = { coluna: "afazer", nome: "To Do" };
+    try {
+      const trans = chamar("get", `/rest/api/2/issue/${key}/transitions`).transitions || [];
+      const t = trans.find((x) => String(x.to?.id) === c.todo);
+      if (t) {
+        chamar("post", `/rest/api/2/issue/${key}/transitions`, { transition: { id: t.id } });
+        status = colunaDoStatus(t.to);
+      } else {
+        avisos.push("ficou na coluna inicial do Jira (sem caminho para o To Do)");
+        const atual = chamar("get", `/rest/api/2/issue/${key}?fields=status`).fields?.status;
+        if (atual)
+          status = colunaDoStatus(atual);
+      }
+    } catch (e) {
+      avisos.push("n\xE3o foi poss\xEDvel mover para o To Do");
+    }
+    return {
+      patch: { jiraKey: key, jiraStatus: status.nome, coluna: status.coluna, jiraSyncEm: nowIso(), atualizadoEm: nowIso() },
+      aviso: avisos.length ? `${key}: ${avisos.join(", ")}` : ""
+    };
+  }
+  function jiraEnviar(cards, ctx) {
+    const out = { enviados: [], falhas: [], avisos: [] };
+    for (const card of cards.filter((x) => !x.jiraKey).slice(0, 20)) {
+      try {
+        const r = criarIssue(card, ctx);
+        update("KanbanCards", card.id, r.patch);
+        out.enviados.push(r.patch.jiraKey);
+        if (r.aviso)
+          out.avisos.push(r.aviso);
+      } catch (e) {
+        out.falhas.push(`${card.titulo}: ${String(e.message || e).replace(/^Error:\s*/, "")}`);
+      }
+    }
+    return out;
+  }
+  function jiraSincronizar(cards) {
+    const comJira = cards.filter((x) => x.jiraKey);
+    let mudou = 0;
+    for (let i = 0; i < comJira.length; i += 50) {
+      const lote = comJira.slice(i, i + 50);
+      const jql = `key in (${lote.map((x) => x.jiraKey).join(",")})`;
+      const r = chamar("get", `/rest/api/3/search/jql?jql=${encodeURIComponent(jql)}&fields=status,summary,duedate&maxResults=100`);
+      const porKey = new Map((r.issues || []).map((x) => [String(x.key), x]));
+      for (const card of lote) {
+        const issue = porKey.get(card.jiraKey);
+        const patch = issue ? (() => {
+          const s = colunaDoStatus(issue.fields.status);
+          return { coluna: s.coluna, jiraStatus: s.nome, titulo: txt(issue.fields.summary, 250) || card.titulo, prazo: issue.fields.duedate || "" };
+        })() : { jiraStatus: "N\xE3o encontrada no Jira" };
+        const diferente = Object.entries(patch).some(([k, v]) => card[k] !== v);
+        update("KanbanCards", card.id, { ...patch, jiraSyncEm: nowIso(), ...diferente ? { atualizadoEm: nowIso() } : {} });
+        if (diferente)
+          mudou++;
+      }
+    }
+    return mudou;
+  }
+  function api_jiraConfig() {
+    requireAdmin();
+    const c = jiraConfig();
+    return { site: c.site, email: c.email, projeto: c.projeto, tipo: c.tipo, quadro: c.quadro, todo: c.todo, temToken: !!c.token };
+  }
+  function api_jiraConfigSalvar(dados) {
+    requireAdmin();
+    const site = txt(dados.site, 200).replace(/\/+$/, "");
+    if (site && !/^https:\/\/[\w.-]+\.atlassian\.net$/.test(site))
+      throw new Error("Use o endere\xE7o do Jira Cloud, ex.: https:\/\/empresa.atlassian.net");
+    const v = {
+      [P.SITE]: site,
+      [P.EMAIL]: txt(dados.email, 200).toLowerCase(),
+      [P.PROJETO]: txt(dados.projeto, 30).toUpperCase(),
+      [P.TIPO]: txt(dados.tipo, 20),
+      [P.QUADRO]: txt(dados.quadro, 20),
+      [P.TODO]: txt(dados.todo, 20)
+    };
+    if (txt(dados.token, 400))
+      v[P.TOKEN] = txt(dados.token, 400);
+    setProps(v);
+    try {
+      CacheService.getScriptCache().remove(`jira:mapa:${v[P.QUADRO] || PADRAO.quadro}:${v[P.TODO] || PADRAO.todo}`);
+    } catch (e) {
+    }
+    return api_jiraConfig();
+  }
+  function api_jiraTestar() {
+    requireAdmin();
+    const c = jiraConfig();
+    const eu = chamar("get", "/rest/api/2/myself");
+    const proj = chamar("get", `/rest/api/2/project/${encodeURIComponent(c.projeto)}`);
+    const tipo = (proj.issueTypes || []).find((t) => String(t.id) === c.tipo);
+    let quadro = "";
+    try {
+      quadro = chamar("get", `/rest/agile/1.0/board/${c.quadro}`).name || "";
+    } catch (e) {
+      quadro = "";
+    }
+    return { conta: eu.displayName || eu.emailAddress || "", projeto: `${proj.key} \xB7 ${proj.name}`, tipo: tipo ? tipo.name : "", quadro };
+  }
+
+  // src/server/projetos.ts
+  var COLUNAS = ["afazer", "fazendo", "feito"];
+  var cache = () => CacheService.getScriptCache();
+  var linkProjeto = (id) => `${APP_PUBLICO}#/projeto/${id}`;
+  function requireProjeto(id, nivel2) {
+    const p = requireUsuario();
+    const projeto = mustGet("Projetos", id, "Projeto");
+    const membro = where("ProjetoMembros", (m) => m.projetoId === id && m.email === p.email).length > 0;
+    if (p.facilita)
+      return { p, projeto, membro };
+    if (nivel2 === "gerir")
+      throw new Error("Apenas facilitadores podem fazer isso.");
+    if (membro || nivel2 === "ver" && p.admin)
+      return { p, projeto, membro };
+    throw new Error("Voc\xEA n\xE3o faz parte deste projeto.");
+  }
+  function versaoAtual(pj) {
+    return cache().get("pv:" + pj.id) || pj.versao || "1";
+  }
+  function novaVersao(id) {
+    const pj = mustGet("Projetos", id, "Projeto");
+    const v = String((Number(versaoAtual(pj)) || 0) + 1);
+    update("Projetos", id, { versao: v });
+    cache().put("pv:" + id, v, 21600);
+  }
+  var cardsDo = (id) => where("KanbanCards", (c) => c.projetoId === id).sort((a, b) => Number(a.ordem) - Number(b.ordem) || a.criadoEm.localeCompare(b.criadoEm));
+  function origemDo(pj) {
+    const desafios = new Map(all("Desafios").map((d) => [d.id, d]));
+    return lista(pj.times).map((tid) => {
+      const t = all("Times").find((x) => x.id === tid);
+      if (!t)
+        return null;
+      const d = desafios.get(t.desafioId);
+      const micro = t.microproblemaId ? all("GutItens").find((g) => g.id === t.microproblemaId) : null;
+      const ideia = where("Ideias", (i) => i.timeId === t.id).sort((a, b) => Number(a.ordem) - Number(b.ordem))[0];
+      return {
+        id: t.id,
+        nome: t.nome,
+        cor: t.cor,
+        desafio: d ? { id: d.id, numero: d.numero, titulo: d.titulo } : null,
+        microproblema: micro?.texto || "",
+        ideia: ideia?.titulo || ""
+      };
+    }).filter((x) => !!x);
+  }
+  function resumo(pj) {
+    const cards = cardsDo(pj.id);
+    const entregas = cards.filter((c) => c.entrega === "1" && c.coluna !== "feito" && c.prazo).sort((a, b) => a.prazo.localeCompare(b.prazo));
+    const cores = new Map(all("Times").map((t) => [t.id, t]));
+    return {
+      id: pj.id,
+      numero: pj.numero,
+      nome: pj.nome,
+      objetivo: pj.objetivo,
+      status: pj.status,
+      criadoEm: pj.criadoEm,
+      iniciadoEm: pj.iniciadoEm,
+      concluidoEm: pj.concluidoEm,
+      membros: where("ProjetoMembros", (m) => m.projetoId === pj.id).length,
+      times: lista(pj.times).map((id) => cores.get(id)).filter(Boolean).map((t) => ({ nome: t.nome, cor: t.cor })),
+      cards: { total: cards.length, feito: cards.filter((c) => c.coluna === "feito").length },
+      proximaEntrega: entregas[0] ? { titulo: entregas[0].titulo, prazo: entregas[0].prazo } : null
+    };
+  }
+  function estado(id, erroJira = "") {
+    const { p, projeto: pj, membro } = requireProjeto(id, "ver");
+    const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
+    const nome = (e) => usuarios.get(e)?.nome || e;
+    const origem = origemDo(pj);
+    const corTime = new Map(origem.map((t) => [t.id, t]));
+    const ro = pj.status === "concluido";
+    return {
+      versao: versaoAtual(pj),
+      eu: { email: p.email, nome: p.nome, membro, gerir: p.facilita, editar: !ro && (p.facilita || membro) },
+      projeto: {
+        id: pj.id,
+        numero: pj.numero,
+        nome: pj.nome,
+        objetivo: pj.objetivo,
+        status: pj.status,
+        responsavel: pj.responsavel,
+        proximosPassos: pj.proximosPassos,
+        criadoEm: pj.criadoEm,
+        iniciadoEm: pj.iniciadoEm,
+        concluidoEm: pj.concluidoEm
+      },
+      origem,
+      membros: where("ProjetoMembros", (m) => m.projetoId === id).map((m) => {
+        const t = corTime.get(m.timeId);
+        return { email: m.email, nome: nome(m.email), departamento: usuarios.get(m.email)?.departamento || "", timeId: m.timeId, timeNome: t?.nome || "", cor: t?.cor || "", avisoEm: m.avisoEm };
+      }).sort((a, b) => (a.timeNome || "~").localeCompare(b.timeNome || "~") || a.nome.localeCompare(b.nome)),
+      cards: cardsDo(id).map((c) => ({
+        id: c.id,
+        titulo: c.titulo,
+        descricao: c.descricao,
+        coluna: COLUNAS.includes(c.coluna) ? c.coluna : "afazer",
+        responsavel: c.responsavel,
+        responsavelNome: c.responsavel ? nome(c.responsavel) : "",
+        prazo: c.prazo,
+        entrega: c.entrega === "1",
+        jiraKey: c.jiraKey,
+        jiraStatus: c.jiraStatus,
+        jiraUrl: jiraLink(c.jiraKey),
+        jiraSyncEm: c.jiraSyncEm,
+        autorNome: nome(c.autor)
+      })),
+      jira: { ativo: jiraAtivo(), projeto: jiraConfig().projeto, erro: erroJira }
+    };
+  }
+  function api_projetos() {
+    const p = requireUsuario();
+    const meus = new Set(where("ProjetoMembros", (m) => m.email === p.email).map((m) => m.projetoId));
+    return all("Projetos").filter((pj) => acompanhaTudo(p) || meus.has(pj.id)).sort((a, b) => Number(b.numero) - Number(a.numero)).map((pj) => ({ ...resumo(pj), meu: meus.has(pj.id) }));
+  }
+  function projetosPorTime() {
+    const m = /* @__PURE__ */ new Map();
+    for (const pj of all("Projetos"))
+      for (const t of lista(pj.times))
+        m.set(t, [...m.get(t) || [], { id: pj.id, nome: pj.nome }]);
+    return m;
+  }
+  function api_projetoCriar(dados) {
+    const p = requireFacilitador();
+    return withLock(() => {
+      const nome = txt(dados.nome, 120);
+      if (!nome)
+        throw new Error("D\xEA um nome ao projeto.");
+      const ids = [...new Set((dados.timeIds || []).map(String))];
+      if (!ids.length)
+        throw new Error("Escolha ao menos um time.");
+      const times = ids.map((id2) => mustGet("Times", id2, "Time"));
+      for (const t of times) {
+        const d = mustGet("Desafios", t.desafioId, "Desafio");
+        if (d.status !== "apresentacao" && d.status !== "encerrado")
+          throw new Error(`O Time ${t.nome} ainda est\xE1 com o desafio em andamento.`);
+      }
+      const id = uuid();
+      const numero = String(Math.max(0, ...all("Projetos").map((x) => Number(x.numero) || 0)) + 1);
+      insert("Projetos", [{
+        id,
+        numero,
+        nome,
+        objetivo: txt(dados.objetivo, 2e3),
+        times: ids.join(","),
+        responsavel: "",
+        status: "montagem",
+        proximosPassos: "",
+        jiraProjeto: "",
+        criadoPor: p.email,
+        criadoEm: nowIso(),
+        iniciadoEm: "",
+        concluidoEm: "",
+        versao: "1"
+      }]);
+      const vistos = /* @__PURE__ */ new Set();
+      const membros = [];
+      for (const t of times) {
+        for (const x of where("Participacoes", (pp) => pp.timeId === t.id)) {
+          if (vistos.has(x.email))
+            continue;
+          vistos.add(x.email);
+          membros.push({ id: uuid(), projetoId: id, email: x.email, timeId: t.id, avisoEm: "" });
+        }
+      }
+      insert("ProjetoMembros", membros);
+      audit(p.email, "projeto_criado", "", "", { projetoId: id, nome, times: ids.length, membros: membros.length });
+      return { id };
+    });
+  }
+  function api_projeto(id) {
+    const { projeto } = requireProjeto(id, "ver");
+    let erro = "";
+    if (jiraAtivo() && projeto.status !== "concluido" && !cache().get("js:" + id)) {
+      const cards = cardsDo(id).filter((c) => c.jiraKey);
+      if (cards.length) {
+        try {
+          withLock(() => {
+            if (jiraSincronizar(cardsDo(id)) > 0)
+              novaVersao(id);
+          });
+        } catch (e) {
+          erro = String(e.message || e);
+        }
+      }
+      cache().put("js:" + id, "1", 300);
+    }
+    return estado(id, erro);
+  }
+  function api_projetoPoll(id, versao) {
+    const { projeto } = requireProjeto(id, "ver");
+    return versaoAtual(projeto) !== String(versao) ? { mudou: true, estado: estado(id) } : { mudou: false };
+  }
+  function api_projetoSalvar(id, dados) {
+    const { p, projeto: pj } = requireProjeto(id, "gerir");
+    return withLock(() => {
+      const patch = {};
+      if (dados.nome !== void 0) {
+        patch.nome = txt(dados.nome, 120);
+        if (!patch.nome)
+          throw new Error("D\xEA um nome ao projeto.");
+      }
+      if (dados.objetivo !== void 0)
+        patch.objetivo = txt(dados.objetivo, 2e3);
+      if (dados.proximosPassos !== void 0)
+        patch.proximosPassos = txt(dados.proximosPassos, 4e3);
+      if (dados.membros) {
+        const quer = [...new Set(dados.membros.map((e) => String(e).toLowerCase()))];
+        for (const e of quer)
+          if (!usuarioPorEmail(e))
+            throw new Error(`${e} n\xE3o est\xE1 cadastrado no Pivotando.`);
+        const atuais = where("ProjetoMembros", (m) => m.projetoId === id);
+        remove("ProjetoMembros", (m) => m.projetoId === id && !quer.includes(m.email));
+        const novos = quer.filter((e) => !atuais.some((m) => m.email === e));
+        const origem = lista(pj.times);
+        insert("ProjetoMembros", novos.map((e) => ({
+          id: uuid(),
+          projetoId: id,
+          email: e,
+          avisoEm: "",
+          timeId: where("Participacoes", (x) => x.email === e && origem.includes(x.timeId))[0]?.timeId || ""
+        })));
+      }
+      const membros = where("ProjetoMembros", (m) => m.projetoId === id).map((m) => m.email);
+      if (dados.responsavel !== void 0) {
+        const r = String(dados.responsavel || "").toLowerCase();
+        if (r && !membros.includes(r))
+          throw new Error("O respons\xE1vel precisa fazer parte da equipe.");
+        patch.responsavel = r;
+      } else if (pj.responsavel && !membros.includes(pj.responsavel)) {
+        patch.responsavel = "";
+      }
+      if (dados.entregas) {
+        const agora = nowIso();
+        const atuais = cardsDo(id).filter((c) => c.entrega === "1");
+        const mantidos = /* @__PURE__ */ new Set();
+        let ordem = cardsDo(id).length;
+        for (const e of dados.entregas) {
+          const titulo = txt(e.titulo, 250);
+          if (!titulo)
+            continue;
+          const prazo = /^\d{4}-\d{2}-\d{2}$/.test(e.prazo || "") && !isNaN(Date.parse(e.prazo)) ? e.prazo : "";
+          const resp = membros.includes(String(e.responsavel || "")) ? String(e.responsavel) : "";
+          const existente = e.id ? atuais.find((c) => c.id === e.id) : null;
+          if (existente) {
+            mantidos.add(existente.id);
+            if (!existente.jiraKey)
+              update("KanbanCards", existente.id, { titulo, prazo, responsavel: resp, atualizadoEm: agora });
+          } else {
+            insert("KanbanCards", [{
+              id: uuid(),
+              projetoId: id,
+              titulo,
+              descricao: "",
+              coluna: "afazer",
+              ordem: String(ordem++),
+              responsavel: resp,
+              prazo,
+              entrega: "1",
+              jiraKey: "",
+              jiraStatus: "",
+              jiraSyncEm: "",
+              autor: p.email,
+              criadoEm: agora,
+              atualizadoEm: agora
+            }]);
+          }
+        }
+        for (const c of atuais.filter((x) => !mantidos.has(x.id))) {
+          if (c.jiraKey)
+            update("KanbanCards", c.id, { entrega: "", atualizadoEm: agora });
+          else
+            remove("KanbanCards", (x) => x.id === c.id);
+        }
+      }
+      if (Object.keys(patch).length)
+        update("Projetos", id, patch);
+      novaVersao(id);
+      audit(p.email, "projeto_salvo", "", "", { projetoId: id });
+      return estado(id);
+    });
+  }
+  function api_projetoStatus(id, status) {
+    const { p } = requireProjeto(id, "gerir");
+    if (!["ativo", "concluido"].includes(status))
+      throw new Error("Situa\xE7\xE3o inv\xE1lida.");
+    return withLock(() => {
+      update("Projetos", id, status === "concluido" ? { status, concluidoEm: nowIso() } : { status, concluidoEm: "" });
+      novaVersao(id);
+      audit(p.email, "projeto_status", "", "", { projetoId: id, status });
+      return estado(id);
+    });
+  }
+  function api_projetoExcluir(id) {
+    const { p, projeto } = requireProjeto(id, "gerir");
+    if (projeto.status !== "montagem")
+      throw new Error("S\xF3 d\xE1 para excluir um projeto antes de enviar os pr\xF3ximos passos. Depois, conclua o projeto.");
+    return withLock(() => {
+      remove("KanbanCards", (c) => c.projetoId === id);
+      remove("ProjetoMembros", (m) => m.projetoId === id);
+      remove("Projetos", (x) => x.id === id);
+      audit(p.email, "projeto_excluido", "", "", { projetoId: id, nome: projeto.nome });
+      return { ok: true };
+    });
+  }
+  function emailDe(pj, email, mensagem, remetente) {
+    const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
+    const nome = (e) => usuarios.get(e)?.nome || e;
+    const origem = origemDo(pj);
+    const corTime = new Map(origem.map((t) => [t.id, t.cor]));
+    const membros = where("ProjetoMembros", (m) => m.projetoId === pj.id);
+    return conteudoProximosPassos({
+      nome: nome(email).split(" ")[0],
+      projeto: pj,
+      origem: origem.map((t) => ({ nome: t.nome, cor: t.cor, desafio: t.desafio ? `Desafio #${t.desafio.numero}` : "", ideia: t.ideia })),
+      membros: membros.map((m) => ({ nome: nome(m.email), departamento: usuarios.get(m.email)?.departamento || "", cor: corTime.get(m.timeId) || "", responsavel: m.email === pj.responsavel })).sort((a, b) => Number(b.responsavel) - Number(a.responsavel) || a.nome.localeCompare(b.nome)),
+      entregas: cardsDo(pj.id).filter((c) => c.entrega === "1").map((c) => ({ titulo: c.titulo, prazo: c.prazo, responsavel: c.responsavel ? nome(c.responsavel) : "" })),
+      hoje: hoje(),
+      mensagem: txt(mensagem, 1500),
+      remetente,
+      link: linkProjeto(pj.id)
+    });
+  }
+  function validarEnvio(pj) {
+    const membros = where("ProjetoMembros", (m) => m.projetoId === pj.id);
+    if (!membros.length)
+      throw new Error("Inclua as pessoas da equipe antes de enviar.");
+    if (!cardsDo(pj.id).some((c) => c.entrega === "1" && c.prazo))
+      throw new Error("Cadastre ao menos uma entrega com data (o deadline) antes de enviar.");
+    return membros;
+  }
+  function api_projetoAvisoPrevia(id, mensagem) {
+    const { p, projeto: pj } = requireProjeto(id, "gerir");
+    const membros = validarEnvio(pj);
+    const c = emailDe(pj, membros[0].email, mensagem, p.nome);
+    return {
+      assunto: c.assunto,
+      html: previaEmail(c),
+      total: membros.length,
+      pendentes: membros.filter((m) => !m.avisoEm).length,
+      exemplo: usuarioPorEmail(membros[0].email)?.nome || membros[0].email
+    };
+  }
+  function api_projetoAvisoEnviar(id, mensagem, apenasPendentes) {
+    const { p } = requireProjeto(id, "gerir");
+    return withLock(() => {
+      const pj = mustGet("Projetos", id, "Projeto");
+      if (pj.status === "concluido")
+        throw new Error("Este projeto j\xE1 foi conclu\xEDdo.");
+      const alvo = validarEnvio(pj).filter((m) => !apenasPendentes || !m.avisoEm);
+      if (!alvo.length)
+        throw new Error("Todos da equipe j\xE1 receberam o e-mail.");
+      let enviados = 0;
+      const falhas = [];
+      for (const m of alvo) {
+        try {
+          mailConvitePivotando(m.email, emailDe(pj, m.email, mensagem, p.nome));
+          update("ProjetoMembros", m.id, { avisoEm: nowIso() });
+          enviados++;
+        } catch (e) {
+          falhas.push(m.email);
+          audit("sistema", "erro_email", "", "", { projetoId: id, email: m.email, erro: String(e) });
+        }
+      }
+      if (enviados && pj.status === "montagem")
+        update("Projetos", id, { status: "ativo", iniciadoEm: nowIso() });
+      novaVersao(id);
+      audit(p.email, "projeto_aviso_enviado", "", "", { projetoId: id, enviados, falhas: falhas.length });
+      return { enviados, falhas, ...estado(id) };
+    });
+  }
+  function api_kanbanAcao(id, acao, dados) {
+    const { p, projeto: pj } = requireProjeto(id, "editar");
+    if (pj.status === "concluido")
+      throw new Error("Este projeto foi conclu\xEDdo: o Kanban est\xE1 somente leitura.");
+    dados = dados || {};
+    const membros = () => where("ProjetoMembros", (m) => m.projetoId === id).map((m) => m.email);
+    const meu = (cid) => {
+      const c = mustGet("KanbanCards", String(cid || ""), "Cart\xE3o");
+      if (c.projetoId !== id)
+        throw new Error("Cart\xE3o de outro projeto.");
+      return c;
+    };
+    if (acao.startsWith("jira.") && !jiraAtivo())
+      throw new Error("O Jira ainda n\xE3o foi configurado. Pe\xE7a a um administrador (Projetos \u2192 \u2699\uFE0F Jira).");
+    let retorno = {};
+    withLock(() => {
+      const agora = nowIso();
+      switch (acao) {
+        case "card.salvar": {
+          const titulo = txt(dados.titulo, 250);
+          if (!titulo)
+            throw new Error("Escreva o cart\xE3o.");
+          const prazo = /^\d{4}-\d{2}-\d{2}$/.test(dados.prazo || "") && !isNaN(Date.parse(dados.prazo)) ? dados.prazo : "";
+          const resp = membros().includes(String(dados.responsavel || "")) ? String(dados.responsavel) : "";
+          const campos = { titulo, descricao: txt(dados.descricao, 2e3), prazo, responsavel: resp, atualizadoEm: agora };
+          if (dados.id) {
+            const c = meu(dados.id);
+            if (c.jiraKey)
+              throw new Error(`Este cart\xE3o j\xE1 est\xE1 no Jira (${c.jiraKey}): altere por l\xE1.`);
+            update("KanbanCards", c.id, campos);
+          } else {
+            const coluna = COLUNAS.includes(dados.coluna) ? dados.coluna : "afazer";
+            insert("KanbanCards", [{
+              id: uuid(),
+              projetoId: id,
+              coluna,
+              ordem: String(cardsDo(id).length),
+              entrega: "",
+              jiraKey: "",
+              jiraStatus: "",
+              jiraSyncEm: "",
+              autor: p.email,
+              criadoEm: agora,
+              ...campos
+            }]);
+          }
+          break;
+        }
+        case "card.mover": {
+          const cards = new Map(cardsDo(id).map((c) => [c.id, c]));
+          for (const col of COLUNAS) {
+            ((dados.colunas || {})[col] || []).forEach((cid, i) => {
+              const c = cards.get(cid);
+              if (!c)
+                return;
+              const patch = {};
+              if (String(i) !== c.ordem)
+                patch.ordem = String(i);
+              if (!c.jiraKey && c.coluna !== col) {
+                patch.coluna = col;
+                patch.atualizadoEm = agora;
+              }
+              if (Object.keys(patch).length)
+                update("KanbanCards", c.id, patch);
+            });
+          }
+          break;
+        }
+        case "card.remover": {
+          const c = meu(dados.id);
+          if (c.jiraKey && !p.facilita)
+            throw new Error(`Este cart\xE3o j\xE1 est\xE1 no Jira (${c.jiraKey}). Pe\xE7a a um facilitador para tir\xE1-lo do Kanban.`);
+          if (c.entrega === "1" && !p.facilita)
+            throw new Error("Entregas combinadas no e-mail s\xF3 s\xE3o removidas pelo facilitador.");
+          remove("KanbanCards", (x) => x.id === c.id);
+          break;
+        }
+        case "jira.enviar": {
+          const ids = Array.isArray(dados.ids) ? dados.ids.map(String) : null;
+          const alvo = cardsDo(id).filter((c) => !c.jiraKey && (!ids || ids.includes(c.id)));
+          if (!alvo.length)
+            throw new Error("N\xE3o h\xE1 cart\xF5es novos para enviar ao Jira.");
+          retorno = jiraEnviar(alvo, { projetoNumero: pj.numero, projetoNome: pj.nome, objetivo: pj.objetivo, link: linkProjeto(id), quem: p.email });
+          audit(p.email, "jira_enviado", "", "", { projetoId: id, ...retorno });
+          break;
+        }
+        case "jira.sincronizar": {
+          retorno = { mudaram: jiraSincronizar(cardsDo(id)) };
+          cache().put("js:" + id, "1", 300);
+          break;
+        }
+        default:
+          throw new Error("A\xE7\xE3o inv\xE1lida.");
+      }
+      novaVersao(id);
+    });
+    return { ...retorno, ...estado(id) };
+  }
+  function sincronizarJiraDiario() {
+    if (!jiraAtivo())
+      return;
+    for (const pj of where("Projetos", (x) => x.status === "ativo")) {
+      const cards = cardsDo(pj.id);
+      if (!cards.some((c) => c.jiraKey))
+        continue;
+      try {
+        if (jiraSincronizar(cards) > 0)
+          novaVersao(pj.id);
+      } catch (e) {
+        audit("sistema", "erro_jira", "", "", { projetoId: pj.id, erro: String(e) });
+      }
+    }
+  }
+
   // src/server/painel.ts
   function api_boot() {
     const p = perfilOuNulo();
@@ -2982,7 +3890,8 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       const prog = progressoBanca(d).jurados.find((j) => j.email === p.email);
       return { desafio: desafioPublico(d), avaliados: prog?.avaliados || 0, total: prog?.total || 0 };
     }).sort((a, b) => Number(b.desafio.numero) - Number(a.desafio.numero));
-    return { meus, gestao, banca, selos: contagemSelos(selosDe(p.email)) };
+    const projetos = api_projetos().filter((x) => x.meu && x.status !== "concluido");
+    return { meus, gestao, banca, projetos, selos: contagemSelos(selosDe(p.email)) };
   }
   function api_painel(desafioId) {
     requireAcompanhamento();
@@ -2990,7 +3899,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
     const partes = where("Participacoes", (x) => x.desafioId === desafioId);
     const times = where("Times", (t) => t.desafioId === desafioId);
-    const cache2 = CacheService.getScriptCache();
+    const cache3 = CacheService.getScriptCache();
     const nomeTime = new Map(times.map((t) => [t.id, t]));
     const feed = where("Auditoria", (a) => a.desafioId === desafioId && !!a.timeId).sort((a, b) => b.timestamp.localeCompare(a.timestamp)).slice(0, 25).map((a) => {
       let det = {};
@@ -3009,7 +3918,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
         const membros = partes.filter((x) => x.timeId === t.id).map((x) => x.email);
         let on = {};
         try {
-          on = cache2.getAll(membros.map((e) => `on:${t.id}:${e}`));
+          on = cache3.getAll(membros.map((e) => `on:${t.id}:${e}`));
         } catch (e) {
         }
         const micro = t.microproblemaId ? where("GutItens", (r) => r.id === t.microproblemaId)[0] : null;
@@ -3029,6 +3938,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     const gut = all("GutItens");
     const ideias = all("Ideias");
     const csd = all("CsdCards");
+    const projetos = projetosPorTime();
     return all("Desafios").filter((d) => d.status === "encerrado" || d.status === "apresentacao").sort((a, b) => Number(b.numero) - Number(a.numero)).map((d) => {
       const rk = d.resultadoEm ? new Map(rankingDo(d).map((r) => [r.timeId, r])) : null;
       return {
@@ -3042,6 +3952,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
             cor: t.cor,
             posicao: r?.posicao || 0,
             nota: r ? r.nota : null,
+            projetos: projetos.get(t.id) || [],
             microproblema: m ? { texto: m.texto, grau: grau(+m.g, +m.u, +m.t) } : null,
             microproblemas: gut.filter((g) => g.timeId === t.id).length,
             postits: csd.filter((c) => c.timeId === t.id).length,
@@ -3122,6 +4033,11 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
         insert("Lembretes", [{ id: uuid(), timeId: d.id, etapa: chave, enviadoEm: nowIso() }]);
       }
     }
+    try {
+      sincronizarJiraDiario();
+    } catch (err) {
+      audit("sistema", "erro_jira", "", "", { erro: String(err) });
+    }
   }
 
   // src/server/main.ts
@@ -3177,28 +4093,28 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
 
   // src/server/times.ts
   var ONLINE_SEG = 45;
-  var cache = () => CacheService.getScriptCache();
+  var cache2 = () => CacheService.getScriptCache();
   function marcarOnline(timeId, email) {
     try {
-      cache().put(`on:${timeId}:${email}`, "1", ONLINE_SEG);
+      cache2().put(`on:${timeId}:${email}`, "1", ONLINE_SEG);
     } catch (e) {
     }
   }
   function online(timeId, emails) {
     try {
-      const got = cache().getAll(emails.map((e) => `on:${timeId}:${e}`));
+      const got = cache2().getAll(emails.map((e) => `on:${timeId}:${e}`));
       return emails.filter((e) => got[`on:${timeId}:${e}`]);
     } catch (e) {
       return [];
     }
   }
-  function versaoAtual(t) {
-    return cache().get("v:" + t.id) || t.versao || "1";
+  function versaoAtual2(t) {
+    return cache2().get("v:" + t.id) || t.versao || "1";
   }
-  function novaVersao(t) {
-    const v = String((Number(versaoAtual(t)) || 0) + 1);
+  function novaVersao2(t) {
+    const v = String((Number(versaoAtual2(t)) || 0) + 1);
     update("Times", t.id, { versao: v });
-    cache().put("v:" + t.id, v, 21600);
+    cache2().put("v:" + t.id, v, 21600);
     return v;
   }
   function etapas(d, t, p, membro) {
@@ -3216,7 +4132,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     });
     return out;
   }
-  function estado(timeId) {
+  function estado2(timeId) {
     const { p, time: t, desafio: d, membro } = requireTime(timeId, "ver");
     const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
     const nome = (e) => usuarios.get(e)?.nome || e;
@@ -3229,7 +4145,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     const ideias = where("Ideias", (r) => r.timeId === timeId).sort((a, b) => Number(a.ordem) - Number(b.ordem) || a.criadoEm.localeCompare(b.criadoEm));
     const apoios = where("IdeiaApoios", (r) => r.timeId === timeId).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm));
     return {
-      versao: versaoAtual(t),
+      versao: versaoAtual2(t),
       eu: { email: p.email, nome: p.nome, facilita: p.facilita, membro },
       desafio: desafioPublico(d),
       time: { id: t.id, nome: t.nome, cor: t.cor, microproblemaId: t.microproblemaId },
@@ -3282,15 +4198,15 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
   function api_time(timeId) {
     requireTime(timeId, "ver");
     migrarPlanoAntigo(timeId);
-    return estado(timeId);
+    return estado2(timeId);
   }
   function api_timePoll(timeId, versao) {
     const { p, time: t, membro } = requireTime(timeId, "ver");
     if (membro)
       marcarOnline(timeId, p.email);
-    const v = versaoAtual(t);
+    const v = versaoAtual2(t);
     if (v !== String(versao))
-      return { mudou: true, estado: estado(timeId) };
+      return { mudou: true, estado: estado2(timeId) };
     const membros = where("Participacoes", (x) => x.timeId === timeId).map((x) => x.email);
     return { mudou: false, online: online(timeId, membros) };
   }
@@ -3482,9 +4398,9 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
         default:
           throw new Error("A\xE7\xE3o desconhecida.");
       }
-      novaVersao(t);
+      novaVersao2(t);
       audit(p.email, acao, d.id, timeId, detalhe ? { etapa, texto: detalhe.slice(0, 80) } : { etapa });
-      return estado(timeId);
+      return estado2(timeId);
     });
   }
   return __toCommonJS(server_exports);
@@ -3652,8 +4568,37 @@ function semearDemo(S, mock) {
   const d3 = D.desafio;
   S.api_participantesDefinir(d3.id, todos);
 
+  /* ---------- Projeto #1: depois do Acervo, Zênite + Pulsar viram uma equipe só ---------- */
   como(DEMO_FACILITADOR);
-  return { desafio1: d1.id, desafio2: d2.id, desafio3: d3.id, aurora: aur.id, times: [aur, neb, com, orb].map((t) => ({ id: t.id, nome: t.nome, emails: t.emails })),
+  const h1 = S.api_historico().find((x) => x.id === d1.id).times;
+  const zen = h1.find((t) => t.nome === 'Zênite'), pul = h1.find((t) => t.nome === 'Pulsar');
+  const pj = S.api_projetoCriar({ nome: 'PDI no celular, com lembrete do gestor', objetivo: 'Fazer o colaborador atualizar o PDI sem esforço: pelo celular, com lembretes e acompanhamento do gestor.', timeIds: [zen.id, pul.id] });
+  S.api_projetoSalvar(pj.id, { responsavel: E.Elisa });
+  S.api_projetoSalvar(pj.id, {
+    proximosPassos: 'Primeira reunião da equipe na segunda, às 10h\n- Validar o fluxo com 5 gestores\n- Desenhar as telas do celular\n- Medir a adesão antes e depois',
+    entregas: [
+      { titulo: 'Protótipo navegável validado com 5 gestores', prazo: dia(18), responsavel: E.Elisa },
+      { titulo: 'Lembrete automático do PDI em produção para 1 área', prazo: dia(32), responsavel: E.Carla },
+    ],
+  });
+  S.api_projetoAvisoEnviar(pj.id, 'Pessoal, a ideia vencedora vai virar realidade! Contem comigo para destravar o que for preciso. 🚀', true);
+  // Jira simulado (nenhuma issue de verdade é criada)
+  S.api_jiraConfigSalvar({ site: 'https:\/\/exemplo.atlassian.net', email: 'servico@lti.net.br', token: 'demo', projeto: 'SISGRCLOUD', tipo: '10017', quadro: '6', todo: '10025' });
+  const kb = (quem, acao, dados) => { como(quem); const r = S.api_kanbanAcao(pj.id, acao, dados); como(DEMO_FACILITADOR); return r; };
+  [['Entrevistar 5 gestores sobre o PDI atual', E.Ana], ['Levantar a adesão por área no último semestre', E.Bruno], ['Rascunho das telas do celular', E.Lucas], ['Definir o texto do lembrete', E.João]]
+    .forEach(([titulo, responsavel]) => kb(responsavel, 'card.salvar', { titulo, responsavel, prazo: dia(10) }));
+  let st = kb(E.Ana, 'jira.enviar', { ids: S.api_projeto(pj.id).cards.filter((c) => c.entrega).map((c) => c.id) });
+  const k = (t) => st.cards.find((c) => c.titulo.startsWith(t));
+  mock.estado.jira.issues.get(k('Protótipo').jiraKey).status = '10017'; // em Code Review no Jira
+  st = kb(E.Ana, 'jira.sincronizar', {});
+  kb(E.Ana, 'card.mover', { colunas: {
+    afazer: st.cards.filter((c) => c.coluna === 'afazer' && !/^(Entrevistar|Levantar)/.test(c.titulo)).map((c) => c.id),
+    fazendo: [k('Protótipo').id, k('Entrevistar').id],
+    feito: [k('Levantar').id],
+  } });
+
+  como(DEMO_FACILITADOR);
+  return { desafio1: d1.id, projeto1: pj.id, desafio2: d2.id, desafio3: d3.id, aurora: aur.id, times: [aur, neb, com, orb].map((t) => ({ id: t.id, nome: t.nome, emails: t.emails })),
     facilitador: DEMO_FACILITADOR, participante: E.Ana };
 }
 
@@ -3823,6 +4768,9 @@ function __demoIniciarUI() {
     ['fac', () => `/avaliar/${d().desafio1}`, 'Banca avaliadora', 'Cada jurado da banca abre no próprio celular e dá notas de 1 a 5, em 5 critérios com peso (impacto, viabilidade, inovação…), ao pitch de cada time. As notas ficam sigilosas até a cerimônia.'],
     ['fac', () => `/resultado/${d().desafio1}/cerimonia`, 'Cerimônia de premiação', 'No telão, o facilitador revela o ranking: o pódio sobe do 3º ao 1º lugar, com a nota de cada time e os comentários da banca. Depois, o resultado fica guardado no Acervo.'],
     ['fac', '/historico', 'Acervo de ideias', 'Ao encerrar, tudo fica guardado: problemas, microproblemas e ideias de todos os desafios, com busca. E o ciclo recomeça com um novo desafio.'],
+    ['fac', '/historico/selecionar', 'Do Acervo para o projeto', 'Times com o mesmo objetivo (mesmo de desafios diferentes) viram uma equipe só. Marque os times e clique em "Criar projeto".'],
+    ['fac', () => `/projeto/${d().projeto1}/passos`, 'Próximos passos', 'O facilitador define o objetivo, os próximos passos e as primeiras entregas com deadline. O e-mail sai para a equipe com prévia para ajustar.'],
+    ['fac', () => `/projeto/${d().projeto1}/kanban`, 'Kanban com Jira', 'As entregas viram cartões. Com um clique, viram Tarefas no Jira na coluna To Do; depois a coluna segue o quadro do Jira (Code Review, Test… = Fazendo).'],
   ];
   let passo = 0;
   let persona = 'fac';
@@ -4214,7 +5162,7 @@ function rotear(hash) {
   app.appendChild(tela);
   (ROTAS[nome] || ROTAS.inicio)(tela, partes[1], partes[2]);
 }
-const MENU_DE = { time: 'inicio', desafio: 'inicio', painel: 'inicio', apresentar: 'inicio', abertura: 'inicio', avaliar: 'inicio', resultado: 'inicio' };
+const MENU_DE = { time: 'inicio', desafio: 'inicio', painel: 'inicio', apresentar: 'inicio', abertura: 'inicio', avaliar: 'inicio', resultado: 'inicio', projeto: 'projetos' };
 
 function carregando(el, txt = 'Carregando…') {
   el.innerHTML = `<div class="carregando-pag"><div class="roda"></div>${esc(txt)}</div>`;
@@ -4247,7 +5195,7 @@ document.addEventListener('click', (ev) => {
 function montarCabecalho() {
   $('#eu').outerHTML = `<button class="av eu on" id="eu" style="--c:${corDe(ME.nome)}" title="${esc(ME.nome)} · ${esc(ME.email)}" aria-haspopup="menu">${esc(ini(ME.nome))}</button>`;
   $('#eu').onclick = (ev) => { ev.stopPropagation(); menuConta(); };
-  const itens = [['inicio', '/', 'Início'], ['perfil', '/perfil', 'Meu perfil'], ['historico', '/historico', 'Acervo de ideias']];
+  const itens = [['inicio', '/', 'Início'], ['perfil', '/perfil', 'Meu perfil'], ['historico', '/historico', 'Acervo de ideias'], ['projetos', '/projetos', 'Projetos']];
   if (ME.facilita || ME.admin) itens.push(['usuarios', '/usuarios', 'Pessoas']);
   $('#menu').innerHTML = itens.map(([k, h, t]) => `<a data-menu="${k}" data-go="${h}">${t}</a>`).join('');
   const demoBtn = $('#btn-demo');
@@ -5014,6 +5962,7 @@ ROTAS.inicio = async (el) => {
     <div class="secao"><h3>Meus desafios</h3>
       ${ini.meus.length ? `<div class="grade">${ini.meus.map(cardMeu).join('')}</div>`
         : '<div class="card vazio"><div class="ico">🚀</div>Você ainda não participa de nenhum desafio em andamento.<br>Quando for sorteado para um time, o convite chega no seu e-mail.</div>'}</div>
+    ${ini.projetos && ini.projetos.length ? `<div class="secao"><h3>Meus projetos</h3><div class="grade">${ini.projetos.map(cardProjeto).join('')}</div></div>` : ''}
     ${ini.banca && ini.banca.length ? `<div class="secao"><h3>Banca avaliadora</h3><div class="grade">${ini.banca.map(cardBanca).join('')}</div></div>` : ''}
     ${ME.facilita || ME.admin ? `<div class="secao"><h3>${ME.facilita ? 'Gestão de desafios' : 'Todos os desafios'}</h3>
       ${ini.gestao.length ? `<div class="grade">${ini.gestao.map(cardGestao).join('')}</div>`
@@ -5944,13 +6893,39 @@ ROTAS.abertura = async (el, id) => {
 };
 
 /* ============================== ACERVO DE IDEIAS ============================== */
-ROTAS.historico = async (el) => {
+// #/historico/selecionar: o facilitador escolhe os times com o mesmo objetivo para criar um projeto
+ROTAS.historico = async (el, modo) => {
   carregando(el);
   let lista;
   try { lista = await gs('api_historico'); } catch (e) { return el.isConnected && falha(el, e); }
   if (!el.isConnected) return; // o usuário já foi para outra tela
   el.innerHTML = `<div class="cab-pag"><div><h1 class="pag">Acervo de ideias</h1><p class="sub-pag">Problemas enfrentados e ideias propostas pelos times em todos os desafios.</p></div><span class="espaco"></span>
-    <input class="inp" id="busca-h" placeholder="🔎 Buscar problema ou ideia" style="max-width:320px"></div><div id="hist"></div>`;
+    <input class="inp" id="busca-h" placeholder="🔎 Buscar problema ou ideia" style="max-width:320px">
+    ${ME.facilita ? '<button class="btn grad" id="h-sel">🚀 Juntar times em um projeto</button>' : ''}</div>
+    <div id="h-dica"></div><div id="hist"></div><div id="h-barra" class="barra-sel"></div>`;
+  // seleção de times para um projeto novo (só facilitador)
+  const sel = new Set();
+  let selecionando = ME.facilita && modo === 'selecionar';
+  const timesPorId = new Map(lista.flatMap((d) => d.times.map((t) => [t.id, t])));
+  const barra = () => {
+    $('#h-dica').innerHTML = selecionando ? '<div class="kb-aviso ok" style="margin-bottom:14px">🚀 Marque os times que têm o mesmo objetivo (podem ser de desafios diferentes). Eles viram uma equipe só, num projeto com próximos passos e Kanban.</div>' : '';
+    const b = $('#h-barra');
+    b.classList.toggle('on', selecionando);
+    $('#hist').style.paddingBottom = selecionando ? '90px' : '';
+    b.innerHTML = selecionando ? `<b>${sel.size} time(s) selecionado(s)</b><span class="muted small">${[...sel].map((id) => 'Time ' + esc(timesPorId.get(id).nome)).join(' + ')}</span><span style="flex:1"></span>
+      <button class="btn sec peq" id="h-cancelar">Cancelar</button><button class="btn grad" id="h-criar" ${sel.size ? '' : 'disabled'}>Criar projeto →</button>` : '';
+    if (!selecionando) return;
+    $('#h-cancelar').onclick = () => { selecionando = false; sel.clear(); desenhar($('#busca-h').value.trim().toLowerCase()); barra(); };
+    $('#h-criar').onclick = () => modalNovoProjeto([...sel].map((id) => timesPorId.get(id)));
+  };
+  const bSel = $('#h-sel');
+  if (bSel) bSel.onclick = () => { selecionando = !selecionando; if (!selecionando) sel.clear(); desenhar($('#busca-h').value.trim().toLowerCase()); barra(); };
+  $('#hist').onchange = (ev) => {
+    if (!ev.target.matches('[data-sel]')) return;
+    ev.target.checked ? sel.add(ev.target.dataset.sel) : sel.delete(ev.target.dataset.sel);
+    ev.target.closest('.hist-time').classList.toggle('sel', ev.target.checked);
+    barra();
+  };
   const marcar = (txt, q) => {
     const t = esc(txt);
     if (!q) return t;
@@ -5965,13 +6940,15 @@ ROTAS.historico = async (el) => {
         <span class="muted small">${d.encerradoEm ? 'encerrado em ' + fmtDataHora(d.encerradoEm) : ''}</span></div>
       <h3 style="margin:6px 0 4px;font-size:19px">${marcar(d.titulo, q)}</h3>${d.problema ? `<p class="muted" style="margin:0 0 10px">${marcar(resumoTexto(d.problema, 400), q)}</p>` : ''}
       ${d.resultadoEm ? `<a class="btn grad peq" style="margin:4px 0 10px" data-go="/resultado/${esc(d.id)}">🏆 Resultado da banca</a>` : ''}
-      ${d.times.map((t) => `<div class="hist-time"><div><b style="color:${esc(t.cor)}">${t.posicao ? `<span class="hist-pos" title="${t.posicao}º lugar na banca">${['', '🥇', '🥈', '🥉'][t.posicao] || t.posicao + 'º'}</span>` : '●'} Time ${esc(t.nome)}</b>${t.nota != null ? `<span class="hist-nota">${fmtNota(t.nota)} pts</span>` : ''}<div class="small muted">${t.microproblemas} microproblema(s) · ${t.postits} post-it(s)</div>
-          <a class="btn sec peq" style="margin-top:8px" data-go="/apresentar/${esc(t.id)}">🎤 Ver slides</a></div>
+      ${d.times.map((t) => `<div class="hist-time ${sel.has(t.id) ? 'sel' : ''}"><div>${selecionando ? `<label class="hist-check"><input type="checkbox" data-sel="${esc(t.id)}" ${sel.has(t.id) ? 'checked' : ''}> selecionar</label>` : ''}<b style="color:${esc(t.cor)}">${t.posicao ? `<span class="hist-pos" title="${t.posicao}º lugar na banca">${['', '🥇', '🥈', '🥉'][t.posicao] || t.posicao + 'º'}</span>` : '●'} Time ${esc(t.nome)}</b>${t.nota != null ? `<span class="hist-nota">${fmtNota(t.nota)} pts</span>` : ''}<div class="small muted">${t.microproblemas} microproblema(s) · ${t.postits} post-it(s)</div>
+          <a class="btn sec peq" style="margin-top:8px" data-go="/apresentar/${esc(t.id)}">🎤 Ver slides</a>
+          ${(t.projetos || []).map((pj) => `<a class="pj-selo" ${ME.facilita ? `data-go="/projeto/${esc(pj.id)}"` : ''} title="Este time já faz parte de um projeto">🚀 ${esc(pj.nome)}</a>`).join('')}</div>
         <div>${t.microproblema ? `<div style="margin-bottom:8px"><span class="small muted">👑 Microproblema</span><div><b>${marcar(t.microproblema.texto, q)}</b> <span class="small muted">(grau ${t.microproblema.grau})</span></div></div>` : ''}
           <div class="hist-ideias">${t.ideias.map((i, k) => `<div>${['🥇', '🥈', '🥉'][k] || '•'} <b>${marcar(i.titulo, q)}</b>${i.descricao ? ` <span class="muted">— ${marcar(i.descricao, q)}</span>` : ''}</div>`).join('') || '<span class="muted small">Sem ideias registradas.</span>'}</div></div></div>`).join('')}
     </div>`).join('') || `<div class="card vazio"><div class="ico">📚</div>${q ? 'Nada encontrado.' : 'O acervo começa a ser preenchido quando o primeiro desafio chega à apresentação.'}</div>`;
   };
   desenhar('');
+  barra();
   $('#busca-h').oninput = (ev) => desenhar(ev.target.value.trim().toLowerCase());
 };
 </script>
@@ -6564,6 +7541,458 @@ function faixaSelos(c) {
   return `<a class="card faixa-selos" data-go="/perfil"><b>🏅 Seus selos</b>
     <span class="fs-itens">${ORDEM_SELOS.filter((k) => c[k]).map((k) => `<span title="${SELO[k].nome}">${seloSvg(k, '', 26)}×${c[k]}</span>`).join('')}</span>
     <span class="fs-ver">Ver meu perfil →</span></a>`;
+}
+</script>
+
+<script>
+/* ============================== PROJETOS (depois do Acervo) ============================== */
+// Times com o mesmo objetivo viram um projeto: equipe unificada, e-mail de próximos passos com as
+// primeiras entregas (deadline) e um Kanban simples que conversa com o Jira.
+const STATUS_PJ = { montagem: ['Em montagem', 'rascunho'], ativo: ['Em andamento', 'em_andamento'], concluido: ['Concluído', 'encerrado'] };
+const statusPj = (s) => `<span class="status st-${(STATUS_PJ[s] || ['', 'rascunho'])[1]}">${esc((STATUS_PJ[s] || [s])[0])}</span>`;
+const COLS_KB = [
+  ['afazer', 'A fazer', 'o que vem pela frente', '#3b4fd8'],
+  ['fazendo', 'Fazendo', 'em andamento, revisão ou teste', '#f59e0b'],
+  ['feito', 'Feito', 'pronto para release ou concluído', '#1b8a4a'],
+];
+const hojeIso = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const diasAte = (d) => Math.round((Date.parse(d) - Date.parse(hojeIso())) / 86400000);
+/** Selo de prazo: vencido em vermelho, perto em laranja. */
+function seloPrazo(prazo, feito) {
+  if (!prazo) return '';
+  const n = diasAte(prazo);
+  const cls = feito ? 'ok' : n < 0 ? 'venc' : n <= 3 ? 'perto' : '';
+  const txt = feito ? fmtDia(prazo).slice(0, 5) : n < 0 ? `venceu ${fmtDia(prazo).slice(0, 5)}` : n === 0 ? 'vence hoje' : n === 1 ? 'amanhã' : `até ${fmtDia(prazo).slice(0, 5)}`;
+  return `<span class="kb-prazo ${cls}" title="Prazo: ${fmtDia(prazo)}">📅 ${txt}</span>`;
+}
+
+/** Cartão de projeto (lista e início). */
+function cardProjeto(pj) {
+  const pct = pj.cards.total ? Math.round((100 * pj.cards.feito) / pj.cards.total) : 0;
+  return `<div class="card dcard pj-card" style="--tc:${pj.times.length === 1 ? esc(pj.times[0].cor) : 'linear-gradient(90deg,' + pj.times.map((t) => esc(t.cor)).join(',') + ')'}">
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="num">🚀 Projeto #${esc(pj.numero)}</span>${statusPj(pj.status)}</div>
+    <h3>${esc(pj.nome)}</h3>
+    ${pj.objetivo ? `<div class="muted small">${esc(resumoTexto(pj.objetivo, 140))}</div>` : ''}
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${pj.times.map((t) => `<span class="dep" style="--dc:${esc(t.cor)}">${esc(t.nome)}</span>`).join('')}<span class="muted small">· ${pj.membros} pessoa(s)</span></div>
+    ${pj.cards.total ? `<div><div class="small muted" style="display:flex;justify-content:space-between"><span>Kanban</span><b>${pj.cards.feito}/${pj.cards.total} feito(s)</b></div><div class="bk-barra"><i style="width:${pct}%"></i></div></div>` : ''}
+    ${pj.proximaEntrega ? `<div class="small">📦 Próxima entrega: <b>${esc(pj.proximaEntrega.titulo)}</b> ${seloPrazo(pj.proximaEntrega.prazo, false)}</div>` : ''}
+    <div class="rod"><a class="btn peq" data-go="/projeto/${esc(pj.id)}">Abrir o projeto →</a></div></div>`;
+}
+
+ROTAS.projetos = async (el) => {
+  carregando(el);
+  let lista;
+  try { lista = await gs('api_projetos'); } catch (e) { return el.isConnected && falha(el, e); }
+  if (!el.isConnected) return;
+  const grupo = (titulo, itens) => (itens.length ? `<div class="secao"><h3>${titulo}</h3><div class="grade">${itens.map(cardProjeto).join('')}</div></div>` : '');
+  el.innerHTML = `<div class="cab-pag"><div><h1 class="pag">Projetos</h1><p class="sub-pag">Ideias do Acervo que viraram entregas: equipes unificadas, próximos passos e Kanban.</p></div><span class="espaco"></span>
+      ${ME.admin ? '<button class="btn sec" id="cfg-jira">⚙️ Jira</button>' : ''}
+      ${ME.facilita ? '<button class="btn grad" data-go="/historico/selecionar">🚀 Novo projeto a partir do Acervo</button>' : ''}</div>
+    ${lista.length ? grupo('Em montagem', lista.filter((x) => x.status === 'montagem')) + grupo('Em andamento', lista.filter((x) => x.status === 'ativo')) + grupo('Concluídos', lista.filter((x) => x.status === 'concluido'))
+      : `<div class="card vazio"><div class="ico">🚀</div>${ME.facilita ? 'Nenhum projeto ainda. No Acervo de ideias, escolha os times que têm o mesmo objetivo e crie o primeiro projeto.<br><br><button class="btn grad" data-go="/historico/selecionar">Ir para o Acervo</button>' : 'Você ainda não faz parte de nenhum projeto. Quando a sua ideia virar projeto, o e-mail com os próximos passos chega para você.'}</div>`}`;
+  const cfg = $('#cfg-jira');
+  if (cfg) cfg.onclick = modalJira;
+};
+
+/* ---------- configuração do Jira (Admin) ---------- */
+async function modalJira() {
+  let c;
+  try { c = await gs('api_jiraConfig'); } catch (e) { return toast(e, true); }
+  const m = modal(`<h2>⚙️ Integração com o Jira</h2>
+    <p class="muted" style="margin:0 0 6px">Os cartões do Kanban viram issues no Jira e entram na coluna <b>To Do</b>. Depois, quem manda na coluna é o Jira: o Pivotando sincroniza sozinho.</p>
+    <div class="cols2">
+      <div><label class="campo">Endereço do Jira</label><input type="text" id="j-site" value="${esc(c.site)}" placeholder="https:\/\/empresa.atlassian.net"></div>
+      <div><label class="campo">E-mail da conta <small>(conta de serviço)</small></label><input type="text" id="j-email" value="${esc(c.email)}"></div>
+    </div>
+    <label class="campo">Token de API <small>${c.temToken ? '(já guardado; deixe vazio para manter)' : '(crie em id.atlassian.com → Segurança → Tokens de API)'}</small></label>
+    <input id="j-token" type="password" autocomplete="off" placeholder="${c.temToken ? '•••••••• guardado' : 'cole o token aqui'}">
+    <div class="pj-cols4">
+      <div><label class="campo">Projeto</label><input type="text" id="j-projeto" value="${esc(c.projeto)}"></div>
+      <div><label class="campo">Tipo <small>(id)</small></label><input type="text" id="j-tipo" value="${esc(c.tipo)}"></div>
+      <div><label class="campo">Quadro <small>(id)</small></label><input type="text" id="j-quadro" value="${esc(c.quadro)}"></div>
+      <div><label class="campo">Status To Do <small>(id)</small></label><input type="text" id="j-todo" value="${esc(c.todo)}"></div>
+    </div>
+    <p class="small muted">Padrão: projeto SISGRCLOUD, tipo Tarefa (10017), quadro Sprint Geral (6), status Tarefas pendentes (10025). O token fica só no servidor e nunca volta para a tela.</p>
+    <div id="j-teste" class="small"></div>
+    <div class="acoes-form"><button class="btn sec" id="j-cancelar">Fechar</button><button class="btn sec" id="j-testar" ${c.temToken ? '' : 'disabled'}>🔌 Testar conexão</button><button class="btn" id="j-salvar">Salvar</button></div>`, 720);
+  const ler = () => Object.fromEntries(['site', 'email', 'token', 'projeto', 'tipo', 'quadro', 'todo'].map((k) => [k, $('#j-' + k, m.el).value.trim()]));
+  $('#j-cancelar', m.el).onclick = m.fechar;
+  $('#j-salvar', m.el).onclick = async (ev) => {
+    c = await acao(ev.target, () => gs('api_jiraConfigSalvar', ler()));
+    $('#j-token', m.el).value = '';
+    $('#j-token', m.el).placeholder = c.temToken ? '•••••••• guardado' : 'cole o token aqui';
+    $('#j-testar', m.el).disabled = !c.temToken;
+    toast('✅ Configuração do Jira salva');
+  };
+  $('#j-testar', m.el).onclick = async (ev) => {
+    const caixa = $('#j-teste', m.el);
+    try {
+      const r = await acao(ev.target, () => gs('api_jiraTestar'));
+      caixa.innerHTML = `<div class="kb-aviso ok">✅ Conectado como <b>${esc(r.conta)}</b> · ${esc(r.projeto)} · tipo ${esc(r.tipo || '⚠️ não encontrado')} · quadro ${esc(r.quadro || '⚠️ sem acesso')}</div>`;
+    } catch (e) {
+      caixa.innerHTML = `<div class="kb-aviso">⚠️ ${esc(msgErro(e))}</div>`;
+    }
+  };
+}
+
+/* ---------- criar projeto (chamado pelo Acervo) ---------- */
+function modalNovoProjeto(times) {
+  const ideia = times.map((t) => t.ideias[0] && t.ideias[0].titulo).find(Boolean) || '';
+  const objetivo = times.map((t) => (t.microproblema ? `- ${t.microproblema.texto}` : '')).filter(Boolean).join('\n');
+  const m = modal(`<h2>🚀 Novo projeto</h2>
+    <p class="muted" style="margin:0 0 8px">Junta ${times.length === 1 ? 'o time' : `os ${times.length} times`} numa equipe só. Os times continuam no Acervo do jeito que estão.</p>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${times.map((t) => `<span class="dep" style="--dc:${esc(t.cor)}">Time ${esc(t.nome)}</span>`).join('')}</div>
+    <label class="campo">Nome do projeto</label><input type="text" id="np-nome" maxlength="120" value="${esc(ideia)}" placeholder="Ex.: PDI no celular">
+    <label class="campo">Objetivo <small>(o que queremos resolver para o cliente)</small></label><textarea id="np-obj" rows="4" maxlength="2000">${esc(objetivo)}</textarea>
+    <div class="acoes-form"><button class="btn sec" id="np-cancelar">Cancelar</button><button class="btn grad" id="np-criar">Criar projeto →</button></div>`, 620);
+  $('#np-cancelar', m.el).onclick = m.fechar;
+  $('#np-nome', m.el).focus();
+  $('#np-criar', m.el).onclick = async (ev) => {
+    const r = await acao(ev.target, () => gs('api_projetoCriar', { nome: $('#np-nome', m.el).value, objetivo: $('#np-obj', m.el).value, timeIds: times.map((t) => t.id) }));
+    m.fechar();
+    confete();
+    go('/projeto/' + r.id + '/equipe');
+  };
+}
+
+/* ============================== UM PROJETO ============================== */
+let PJ = null;
+const ABAS_PJ = [['equipe', '👥 Equipe'], ['passos', '🧭 Próximos passos'], ['kanban', '📋 Kanban']];
+
+ROTAS.projeto = async (el, id, aba) => {
+  carregando(el, 'Abrindo o projeto…');
+  let s;
+  try { s = await gs('api_projeto', id); } catch (e) { return el.isConnected && falha(el, e); }
+  if (!el.isConnected) return;
+  PJ = { id, s, el, aba: ABAS_PJ.some(([k]) => k === aba) ? aba : s.projeto.status === 'montagem' && s.eu.gerir ? 'equipe' : 'kanban', pend: 0, timers: [] };
+  desenharProjeto();
+  if (s.jira.erro) toast('Jira: ' + s.jira.erro, true);
+  PJ.timers.push(setInterval(pollProjeto, 6000));
+  aoSair(() => { PJ.timers.forEach(clearInterval); PJ = null; });
+};
+
+async function pollProjeto() {
+  if (!PJ || document.hidden || PJ.pend) return;
+  const id = PJ.id;
+  try {
+    const r = await gs('api_projetoPoll', id, PJ.s.versao);
+    if (!PJ || PJ.id !== id || PJ.pend || !r.mudou) return;
+    PJ.s = r.estado;
+    // não atrapalha quem está digitando nos formulários
+    const a = document.activeElement;
+    if (a && PJ.el.contains(a) && a.matches('input, textarea, select')) return;
+    if (PJ.aba === 'kanban') desenharAbaPj();
+  } catch (e) { /* rede instável: tenta de novo */ }
+}
+
+/** Chamada ao servidor que devolve o estado do projeto. */
+async function pjChamar(btn, fn) {
+  PJ.pend++;
+  try {
+    const r = await acao(btn, fn);
+    if (PJ && r && r.projeto) PJ.s = r;
+    return r;
+  } finally { if (PJ) PJ.pend--; }
+}
+
+function desenharProjeto() {
+  const { s } = PJ;
+  const p = s.projeto;
+  PJ.el.innerHTML = `<button class="voltar" data-go="/projetos">← Projetos</button>
+    <div class="card hero pj-hero">
+      <div><div class="kicker">Projeto #${esc(p.numero)} · ${s.origem.map((t) => t.desafio ? 'Desafio #' + esc(t.desafio.numero) : '').filter((x, i, a) => x && a.indexOf(x) === i).join(' + ')}</div>
+        <h1>${esc(p.nome)}</h1>
+        ${p.objetivo ? `<div class="problema">${esc(resumoTexto(p.objetivo, 320))}</div>` : ''}
+        <div class="pj-origem">${s.origem.map((t) => `<span class="pj-time" style="--dc:${esc(t.cor)}"><i></i>Time ${esc(t.nome)}${t.ideia ? ` · 💡 ${esc(t.ideia)}` : ''}</span>`).join('')}</div></div>
+      <div class="hero-dir">${statusPj(p.status)}
+        ${s.eu.gerir ? `<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
+          ${p.status === 'montagem' ? '<button class="btn sec peq" id="pj-excluir">🗑️ Excluir</button>' : ''}
+          ${p.status === 'ativo' ? '<button class="btn sec peq" id="pj-concluir">✅ Concluir projeto</button>' : ''}
+          ${p.status === 'concluido' ? '<button class="btn sec peq" id="pj-reabrir">↩️ Reabrir</button>' : ''}</div>` : ''}</div>
+    </div>
+    <div class="passos" style="margin-top:18px">${ABAS_PJ.map(([k, t], i) => `<div class="passo ${PJ.aba === k ? 'on' : ''}" data-aba="${k}"><b>${i + 1}</b>${t}</div>`).join('')}</div>
+    <div id="pj-aba"></div>`;
+  $('.passos', PJ.el).onclick = (ev) => {
+    const a = ev.target.closest('[data-aba]');
+    if (!a || a.dataset.aba === PJ.aba) return;
+    PJ.aba = a.dataset.aba;
+    $$('.passo', PJ.el).forEach((x) => x.classList.toggle('on', x.dataset.aba === PJ.aba));
+    desenharAbaPj();
+  };
+  const st = (alvo, titulo, texto) => async (ev) => {
+    if (!(await dialogo({ titulo, texto, ok: 'Confirmar' }))) return;
+    await pjChamar(ev.target, () => gs('api_projetoStatus', PJ.id, alvo));
+    if (alvo === 'concluido') confete();
+    desenharProjeto();
+  };
+  const b1 = $('#pj-concluir'); if (b1) b1.onclick = st('concluido', 'Concluir o projeto?', 'O Kanban fica somente leitura. Dá para reabrir depois.');
+  const b2 = $('#pj-reabrir'); if (b2) b2.onclick = st('ativo', 'Reabrir o projeto?', 'A equipe volta a mexer no Kanban.');
+  const b3 = $('#pj-excluir');
+  if (b3) b3.onclick = async () => {
+    if (!(await dialogo({ titulo: 'Excluir o projeto?', texto: 'Ninguém recebeu os próximos passos ainda. Os times continuam no Acervo.', ok: 'Excluir', perigo: true }))) return;
+    await acao(b3, () => gs('api_projetoExcluir', PJ.id));
+    toast('🗑️ Projeto excluído');
+    go('/projetos');
+  };
+  desenharAbaPj();
+}
+
+function desenharAbaPj() {
+  const el = $('#pj-aba', PJ.el);
+  if (!el) return;
+  ({ equipe: abaEquipe, passos: abaPassos, kanban: abaKanban })[PJ.aba](el);
+}
+
+/* ---------- aba Equipe ---------- */
+function abaEquipe(el) {
+  const { s } = PJ;
+  const ger = s.eu.gerir && s.projeto.status !== 'concluido';
+  const grupos = [...s.origem.map((t) => ({ id: t.id, nome: 'Time ' + t.nome, cor: t.cor, sub: t.desafio ? `Desafio #${t.desafio.numero} · ${t.desafio.titulo}` : '' })), { id: '', nome: 'Incluídos à mão', cor: 'var(--muted)', sub: '' }];
+  el.innerHTML = `<div class="card">
+      <div class="inst-head" style="margin-bottom:6px"><h2 style="margin:0">Equipe unificada</h2><span class="chip">${s.membros.length} pessoa(s)</span><span class="espaco" style="flex:1"></span>
+        ${ger ? '<button class="btn sec peq" id="eq-add">+ Incluir pessoa</button>' : ''}</div>
+      <p class="muted small" style="margin:0 0 10px">${ger ? 'Quem estava nos times escolhidos já entrou. Tire quem não vai seguir, inclua outras pessoas e marque ⭐ o responsável pelo projeto.' : 'Pessoas que tocam este projeto.'}</p>
+      <div class="pj-grupos">${grupos.map((g) => {
+        const ms = s.membros.filter((m) => (m.timeId || '') === g.id);
+        if (!ms.length) return '';
+        return `<div class="pj-grupo" style="--tc:${esc(g.cor)}"><div class="pj-grupo-h"><b>${esc(g.nome)}</b>${g.sub ? `<span class="small muted">${esc(g.sub)}</span>` : ''}</div>
+          ${ms.map((m) => `<div class="pj-membro ${m.email === s.projeto.responsavel ? 'resp' : ''}">${av(m.nome)}<div style="flex:1;min-width:0"><b>${esc(m.nome)}</b>${m.email === s.projeto.responsavel ? ' <span class="pj-resp">⭐ responsável</span>' : ''}
+              <div class="small muted">${esc(m.departamento || m.email)}${m.avisoEm ? ' · 📧 recebeu ' + fmtDataHora(m.avisoEm) : ''}</div></div>
+            ${ger ? `<button class="btn sec peq" data-resp="${esc(m.email)}" title="Marcar como responsável">⭐</button><button class="icon-btn" data-tirar="${esc(m.email)}" title="Tirar da equipe">×</button>` : ''}</div>`).join('')}</div>`;
+      }).join('')}</div>
+    </div>
+    ${ger ? `<div class="acoes-form"><button class="btn grad" data-ir="passos">Próximo: próximos passos e entregas →</button></div>` : ''}`;
+  const salvar = (dados, btn) => pjChamar(btn, () => gs('api_projetoSalvar', PJ.id, dados)).then(() => abaEquipe(el));
+  el.onclick = async (ev) => {
+    const ir = ev.target.closest('[data-ir]');
+    if (ir) return $(`.passo[data-aba="${ir.dataset.ir}"]`, PJ.el).click();
+    const r = ev.target.closest('[data-resp]');
+    if (r) return salvar({ responsavel: r.dataset.resp === s.projeto.responsavel ? '' : r.dataset.resp }, r);
+    const t = ev.target.closest('[data-tirar]');
+    if (t) {
+      const m = s.membros.find((x) => x.email === t.dataset.tirar);
+      if (!(await dialogo({ titulo: 'Tirar da equipe?', texto: `${m.nome} deixa de ver o projeto e não recebe mais e-mails dele.`, ok: 'Tirar', perigo: true }))) return;
+      return salvar({ membros: s.membros.map((x) => x.email).filter((e) => e !== m.email) }, t);
+    }
+  };
+  const add = $('#eq-add', el);
+  if (add) add.onclick = async () => {
+    const us = await acao(add, () => gs('api_usuarios'));
+    const fora = us.filter((u) => u.ativo && !s.membros.some((m) => m.email === u.email));
+    const m = modal(`<h2>Incluir pessoas</h2><input class="inp" id="add-busca" placeholder="🔎 Buscar por nome ou área">
+      <div id="add-lista" style="max-height:50vh;overflow:auto;margin-top:10px"></div>
+      <div class="acoes-form"><button class="btn sec" id="add-cancelar">Cancelar</button><button class="btn" id="add-ok">Incluir</button></div>`, 560);
+    const marcados = new Set();
+    const lista = (q) => {
+      $('#add-lista', m.el).innerHTML = fora.filter((u) => !q || (u.nome + ' ' + u.departamento).toLowerCase().includes(q))
+        .map((u) => `<label class="sel-pessoa ${marcados.has(u.email) ? 'on' : ''}"><input type="checkbox" value="${esc(u.email)}" ${marcados.has(u.email) ? 'checked' : ''}>${av(u.nome)}<div><b>${esc(u.nome)}</b><div class="small muted">${esc(u.departamento || u.email)}</div></div></label>`).join('')
+        || '<p class="muted small">Ninguém encontrado.</p>';
+    };
+    lista('');
+    $('#add-busca', m.el).oninput = (ev) => lista(ev.target.value.trim().toLowerCase());
+    $('#add-lista', m.el).onchange = (ev) => { ev.target.checked ? marcados.add(ev.target.value) : marcados.delete(ev.target.value); ev.target.closest('.sel-pessoa').classList.toggle('on', ev.target.checked); };
+    $('#add-cancelar', m.el).onclick = m.fechar;
+    $('#add-ok', m.el).onclick = async (ev) => {
+      if (!marcados.size) return m.fechar();
+      await salvar({ membros: [...s.membros.map((x) => x.email), ...marcados] }, ev.target);
+      m.fechar();
+      toast(`✅ ${marcados.size} pessoa(s) incluída(s)`);
+    };
+  };
+}
+
+/* ---------- aba Próximos passos (e-mail com prévia) ---------- */
+function abaPassos(el) {
+  const { s } = PJ;
+  const p = s.projeto;
+  const ger = s.eu.gerir && p.status !== 'concluido';
+  const entregas = s.cards.filter((c) => c.entrega);
+  const opcoesResp = (sel) => `<option value="">— sem responsável —</option>${s.membros.map((m) => `<option value="${esc(m.email)}" ${m.email === sel ? 'selected' : ''}>${esc(m.nome)}</option>`).join('')}`;
+  const linhaEntrega = (e) => `<div class="pj-entrega" data-id="${esc(e.id || '')}">
+      <span class="pj-ent-n"></span>
+      <div class="pj-ent-campos">
+        <input type="text" class="inp e-titulo" maxlength="250" value="${esc(e.titulo || '')}" placeholder="Ex.: Protótipo validado com 3 clientes" ${e.jiraKey ? 'disabled title="Já está no Jira: o título vem de lá"' : ''}>
+        <div class="pj-ent-linha">
+          <label class="small muted">até <input class="inp e-prazo" type="date" value="${esc(e.prazo || '')}" ${e.jiraKey ? 'disabled title="Já está no Jira: o prazo vem de lá"' : ''}></label>
+          <select class="inp e-resp" title="Responsável pela entrega">${opcoesResp(e.responsavel)}</select>
+          ${e.jiraKey ? `<span class="kb-jira-chip" title="No Jira: ${esc(e.jiraStatus)}">${esc(e.jiraKey)} · ${esc(e.jiraStatus)}</span>` : ''}
+        </div></div>
+      <button type="button" class="icon-btn e-tirar" title="Tirar da lista">×</button></div>`;
+  if (!ger) {
+    el.innerHTML = `<div class="cols2">
+      <div class="card"><h3 style="margin-top:0">🎯 Objetivo</h3>${p.objetivo ? textoRico(p.objetivo) : '<p class="muted">—</p>'}
+        <h3>🧭 Próximos passos</h3>${p.proximosPassos ? textoRico(p.proximosPassos) : '<p class="muted">O facilitador ainda vai definir.</p>'}</div>
+      <div class="card"><h3 style="margin-top:0">📦 Primeiras entregas</h3>
+        ${entregas.length ? entregas.map((e, i) => `<div class="pj-ent-ro"><b>${i + 1}. ${esc(e.titulo)}</b> ${seloPrazo(e.prazo, e.coluna === 'feito')}${e.responsavelNome ? `<div class="small muted">👤 ${esc(e.responsavelNome)}</div>` : ''}</div>`).join('') : '<p class="muted">Ainda sem entregas.</p>'}</div></div>`;
+    return;
+  }
+  const enviados = s.membros.filter((m) => m.avisoEm).length;
+  el.innerHTML = `<div class="cols2" style="align-items:start">
+    <div class="card">
+      <label class="campo" style="margin-top:0">Nome do projeto</label><input type="text" id="pp-nome" maxlength="120" value="${esc(p.nome)}">
+      <label class="campo">Objetivo</label><textarea id="pp-obj" rows="3" maxlength="2000">${esc(p.objetivo)}</textarea>
+      <label class="campo">Próximos passos <small>(linhas com "-" viram lista no e-mail)</small></label>
+      <textarea id="pp-passos" rows="7" maxlength="4000" placeholder="Ex.:&#10;Primeira reunião da equipe na segunda, 10h&#10;- Validar a ideia com 3 clientes&#10;- Montar o protótipo&#10;- Apresentar para a diretoria">${esc(p.proximosPassos)}</textarea>
+    </div>
+    <div class="card">
+      <div class="inst-head" style="margin-bottom:4px"><h3 style="margin:0">📦 Primeiras entregas</h3><span class="chip">deadline</span></div>
+      <p class="muted small" style="margin:0 0 10px">O que a equipe entrega primeiro e já gera valor para o cliente, cada uma com a data limite. Elas vão no e-mail e entram no Kanban como cartões.</p>
+      <div id="pp-entregas">${(entregas.length ? entregas : [{}]).map(linhaEntrega).join('')}</div>
+      <button class="btn sec peq" id="pp-mais" style="margin-top:8px">+ Entrega</button>
+    </div></div>
+    <div class="acoes-form" style="align-items:center">
+      <span class="muted small" style="margin-right:auto">${enviados ? `📧 ${enviados} de ${s.membros.length} pessoa(s) já receberam os próximos passos.` : 'Ninguém recebeu os próximos passos ainda.'}</span>
+      <button class="btn sec" id="pp-salvar">Salvar</button>
+      <button class="btn grad" id="pp-email">📧 ${enviados ? 'Reenviar' : 'Enviar'} e-mail de próximos passos</button></div>`;
+  const box = $('#pp-entregas', el);
+  const numerar = () => $$('.pj-ent-n', box).forEach((n, i) => (n.textContent = i + 1));
+  numerar();
+  $('#pp-mais', el).onclick = () => { box.insertAdjacentHTML('beforeend', linhaEntrega({})); numerar(); $$('.e-titulo', box).pop().focus(); };
+  box.onclick = (ev) => { const b = ev.target.closest('.e-tirar'); if (b) { b.closest('.pj-entrega').remove(); numerar(); } };
+  const ler = () => ({
+    nome: $('#pp-nome', el).value, objetivo: $('#pp-obj', el).value, proximosPassos: $('#pp-passos', el).value,
+    entregas: $$('.pj-entrega', box).map((l) => ({ id: l.dataset.id, titulo: $('.e-titulo', l).value, prazo: $('.e-prazo', l).value, responsavel: $('.e-resp', l).value }))
+      .filter((e) => e.titulo.trim()),
+  });
+  const salvar = async (btn) => {
+    const dados = ler();
+    if (dados.entregas.some((e) => !e.prazo) && !(await dialogo({ titulo: 'Entrega sem data', texto: 'Há entrega sem deadline. Salvar assim mesmo?', ok: 'Salvar' }))) return false;
+    await pjChamar(btn, () => gs('api_projetoSalvar', PJ.id, dados));
+    return true;
+  };
+  $('#pp-salvar', el).onclick = async (ev) => {
+    if (await salvar(ev.target)) { toast('✅ Próximos passos salvos'); desenharProjeto(); }
+  };
+  $('#pp-email', el).onclick = async (ev) => {
+    if (!(await salvar(ev.target))) return;
+    abaPassos(el);
+    const n = PJ.s.membros.length;
+    const pend = PJ.s.membros.filter((m) => !m.avisoEm).length;
+    modalEmail({
+      titulo: '📧 Próximos passos para a equipe',
+      exemploMsg: 'Ex.: Pessoal, a ideia de vocês vai virar realidade! Contem comigo para destravar o que for preciso. 🚀',
+      pend, total: n, todos: 'Toda a equipe',
+      previa: (msg) => gs('api_projetoAvisoPrevia', PJ.id, msg),
+      enviar: (msg, soPend) => gs('api_projetoAvisoEnviar', PJ.id, msg, soPend),
+      feito: (r) => conquista('🚀', 'Próximos passos enviados!', `${r.enviados} pessoa(s) receberam o e-mail${r.falhas.length ? ` · ${r.falhas.length} falha(s)` : ''}`),
+      aplicar: (r) => { if (!PJ) return; PJ.s = r; PJ.aba = 'kanban'; desenharProjeto(); },
+    });
+  };
+}
+
+/* ---------- aba Kanban ---------- */
+function abaKanban(el) {
+  const { s } = PJ;
+  const ed = s.eu.editar;
+  const novos = s.cards.filter((c) => !c.jiraKey).length;
+  const nome = (e) => (s.membros.find((m) => m.email === e) || { nome: e }).nome;
+  const cartao = (c) => `<div class="nota kb-card ${c.jiraKey ? 'no-jira' : ''} ${c.excluindo ? 'excluindo' : ''}" data-id="${esc(c.id)}" ${c.jiraKey ? 'data-jira="1"' : ''} style="--nc:var(--kb-${c.coluna});--rot:${rot()}">
+      ${c.entrega ? '<span class="kb-entrega" title="Entrega combinada no e-mail de próximos passos">📦 Entrega</span>' : ''}
+      <div class="kb-tit">${esc(c.titulo)}</div>
+      ${c.descricao ? `<div class="kb-desc">${esc(resumoTexto(c.descricao, 120))}</div>` : ''}
+      <div class="kb-rod">${seloPrazo(c.prazo, c.coluna === 'feito')}
+        ${c.jiraKey ? `<a class="kb-jira-chip" href="${esc(c.jiraUrl)}" target="_blank" rel="noopener" title="Abrir no Jira">${esc(c.jiraKey)} · ${esc(c.jiraStatus)}</a>` : ''}
+        <span style="flex:1"></span>${c.responsavel ? av(c.responsavelNome, 'mini') : ''}</div></div>`;
+  el.innerHTML = `
+    <div class="kb-barra-jira">
+      ${s.jira.ativo
+        ? `<span class="kb-jira-logo">◆ Jira</span><span class="muted small">Projeto <b>${esc(s.jira.projeto)}</b> · os cartões enviados entram em <b>To Do</b> e passam a seguir o quadro do Jira.</span><span style="flex:1"></span>
+           ${ed ? `<button class="btn sec peq" id="kb-sync">↻ Sincronizar</button><button class="btn peq" id="kb-enviar" ${novos ? '' : 'disabled'}>Enviar ${novos} cartão(ões) novo(s) ao Jira</button>` : ''}`
+        : `<span class="kb-jira-logo off">◆ Jira</span><span class="muted small">Integração não configurada.${ME.admin ? ' <a href="#" id="kb-cfg" style="color:var(--azul);font-weight:600">Configurar agora</a>' : ' Peça a um administrador.'}</span>`}
+    </div>
+    <div class="csd kanban">${COLS_KB.map(([k, t, sub, cor]) => {
+      const cards = s.cards.filter((c) => c.coluna === k);
+      return `<div class="coluna" style="--cc:${cor}"><div class="coluna-head"><h3>${t}<span>${cards.length}</span></h3><p>${sub}</p></div>
+        <div class="notas" data-col="${k}">${cards.map(cartao).join('')}</div>
+        ${ed && k !== 'feito' ? `<form class="add-nota" data-col="${k}"><input maxlength="250" placeholder="+ Novo cartão"></form>` : ''}</div>`;
+    }).join('')}</div>
+    <p class="small muted" style="margin-top:10px">${ed ? 'Arraste os cartões entre as colunas. Clique num cartão para ver e editar. Cartões que já estão no Jira mudam de coluna pelo Jira.' : s.projeto.status === 'concluido' ? 'Projeto concluído: o Kanban está somente leitura.' : ''}</p>`;
+
+  const enviar = (acaoK, dados, btn) => pjChamar(btn, () => gs('api_kanbanAcao', PJ.id, acaoK, dados)).then((r) => { if (PJ && PJ.aba === 'kanban') abaKanban(el); return r; });
+  if (ed) {
+    const mover = () => {
+      const colunas = {};
+      COLS_KB.forEach(([k]) => (colunas[k] = $$(`.notas[data-col="${k}"] .kb-card`, el).map((n) => n.dataset.id)));
+      for (const [k, ids] of Object.entries(colunas)) ids.forEach((id) => { const c = s.cards.find((x) => x.id === id); if (c && !c.jiraKey) c.coluna = k; });
+      enviar('card.mover', { colunas }).catch(() => {});
+    };
+    $$('.notas', el).forEach((n) => Sortable.create(n, {
+      group: 'kanban', animation: 200, ghostClass: 'sortable-ghost', onEnd: mover,
+      // cartão do Jira só muda de ordem: a coluna vem do Jira
+      onMove: (ev) => !(ev.dragged.dataset.jira && ev.to !== ev.from),
+    }));
+    $$('.add-nota', el).forEach((f) => (f.onsubmit = (ev) => {
+      ev.preventDefault();
+      const i = f.querySelector('input');
+      const titulo = i.value.trim();
+      if (!titulo) return;
+      i.value = '';
+      $(`.notas[data-col="${f.dataset.col}"]`, el).insertAdjacentHTML('beforeend', cartao({ id: '', coluna: f.dataset.col, titulo }).replace('class="nota kb-card', 'class="nota kb-card salvando'));
+      enviar('card.salvar', { titulo, coluna: f.dataset.col }).then(() => { const x = $(`.add-nota[data-col="${f.dataset.col}"] input`, el); if (x) x.focus(); }).catch(() => abaKanban(el));
+    }));
+  }
+  $('.kanban', el).onclick = (ev) => {
+    if (ev.target.closest('a')) return; // link do Jira
+    const n = ev.target.closest('.kb-card');
+    const c = n && n.dataset.id && s.cards.find((x) => x.id === n.dataset.id);
+    if (c) modalCartao(c, el, enviar);
+  };
+  const sync = $('#kb-sync', el);
+  if (sync) sync.onclick = async () => {
+    const r = await enviar('jira.sincronizar', {}, sync);
+    toast(r.mudaram ? `↻ ${r.mudaram} cartão(ões) atualizado(s) pelo Jira` : '↻ Tudo em dia com o Jira');
+  };
+  const env = $('#kb-enviar', el);
+  if (env) env.onclick = async () => {
+    if (!(await dialogo({ titulo: `Enviar ${novos} cartão(ões) ao Jira?`, texto: `Cada cartão vira uma Tarefa no ${s.jira.projeto}, na coluna To Do. Depois, a coluna passa a seguir o Jira.`, ok: 'Enviar' }))) return;
+    avisoJira(await enviar('jira.enviar', {}, env));
+  };
+  const cfg = $('#kb-cfg', el);
+  if (cfg) cfg.onclick = (ev) => { ev.preventDefault(); modalJira(); };
+}
+
+function avisoJira(r) {
+  if (r.enviados.length) conquista('◆', `${r.enviados.length} issue(s) no Jira`, r.enviados.join(', ') + (r.avisos.length ? ' · ' + r.avisos.join('; ') : ''));
+  if (r.falhas.length) toast(`⚠️ ${r.falhas.length} cartão(ões) não foram: ${r.falhas.join(' | ')}`, true);
+}
+
+function modalCartao(c, el, enviar) {
+  const { s } = PJ;
+  const ed = s.eu.editar && !c.jiraKey;
+  const opc = `<option value="">— sem responsável —</option>${s.membros.map((m) => `<option value="${esc(m.email)}" ${m.email === c.responsavel ? 'selected' : ''}>${esc(m.nome)}</option>`).join('')}`;
+  const podeTirar = s.eu.editar && (s.eu.gerir || (!c.jiraKey && !c.entrega));
+  const m = modal(`<h2>${c.entrega ? '📦 Entrega' : '📋 Cartão'} ${c.jiraKey ? `<a class="kb-jira-chip" href="${esc(c.jiraUrl)}" target="_blank" rel="noopener">${esc(c.jiraKey)} · ${esc(c.jiraStatus)} ↗</a>` : ''}</h2>
+    ${c.jiraKey ? '<p class="muted small" style="margin:0 0 6px">Este cartão já está no Jira: título, prazo e coluna vêm de lá. Para mudar, abra no Jira.</p>' : ''}
+    <label class="campo">Título</label><input type="text" id="kc-tit" maxlength="250" value="${esc(c.titulo)}" ${ed ? '' : 'disabled'}>
+    <label class="campo">Descrição</label><textarea id="kc-desc" rows="4" maxlength="2000" ${ed ? '' : 'disabled'}>${esc(c.descricao || '')}</textarea>
+    <div class="cols2"><div><label class="campo">Prazo</label><input id="kc-prazo" type="date" value="${esc(c.prazo || '')}" ${ed ? '' : 'disabled'}></div>
+      <div><label class="campo">Responsável</label><select id="kc-resp" ${ed ? '' : 'disabled'}>${opc}</select></div></div>
+    <p class="small muted">Criado por ${esc(c.autorNome)}${c.jiraSyncEm ? ' · sincronizado com o Jira ' + fmtDataHora(c.jiraSyncEm) : ''}</p>
+    <div class="acoes-form">
+      ${podeTirar ? '<button class="btn sec" id="kc-tirar" style="margin-right:auto">🗑️ Tirar do Kanban</button>' : ''}
+      <button class="btn sec" id="kc-fechar">Fechar</button>
+      ${ed && s.jira.ativo ? '<button class="btn sec" id="kc-jira">◆ Enviar ao Jira</button>' : ''}
+      ${ed ? '<button class="btn" id="kc-salvar">Salvar</button>' : ''}</div>`, 600);
+  const ler = () => ({ id: c.id, titulo: $('#kc-tit', m.el).value, descricao: $('#kc-desc', m.el).value, prazo: $('#kc-prazo', m.el).value, responsavel: $('#kc-resp', m.el).value });
+  $('#kc-fechar', m.el).onclick = m.fechar;
+  const sv = $('#kc-salvar', m.el);
+  if (sv) sv.onclick = async () => { await enviar('card.salvar', ler(), sv); m.fechar(); };
+  const jr = $('#kc-jira', m.el);
+  if (jr) jr.onclick = async () => {
+    await enviar('card.salvar', ler(), jr);
+    const r = await enviar('jira.enviar', { ids: [c.id] }, jr);
+    m.fechar();
+    avisoJira(r);
+  };
+  const tr = $('#kc-tirar', m.el);
+  if (tr) tr.onclick = async () => {
+    if (!(await dialogo({ titulo: 'Tirar do Kanban?', texto: c.jiraKey ? `A issue ${c.jiraKey} continua no Jira; só sai do Pivotando.` : c.titulo, ok: 'Tirar', perigo: true }))) return;
+    m.fechar();
+    c.excluindo = true;
+    const n = $(`.kb-card[data-id="${c.id}"]`, el);
+    if (n) n.classList.add('excluindo');
+    enviar('card.remover', { id: c.id }).then(() => toast('🗑️ Cartão tirado do Kanban')).catch(() => abaKanban(el));
+  };
 }
 </script>
 
