@@ -1262,6 +1262,8 @@ var PIVDEMO = (() => {
     api_boot: () => api_boot,
     api_cobrancaEnviar: () => api_cobrancaEnviar,
     api_cobrancaPrevia: () => api_cobrancaPrevia,
+    api_compartilharEnviar: () => api_compartilharEnviar,
+    api_compartilharPrevia: () => api_compartilharPrevia,
     api_conviteBancaEnviar: () => api_conviteBancaEnviar,
     api_conviteBancaPrevia: () => api_conviteBancaPrevia,
     api_conviteEnviar: () => api_conviteEnviar,
@@ -1379,7 +1381,8 @@ var PIVDEMO = (() => {
     ],
     // convidadoEm: quando recebeu o convite para o desafio (antes do sorteio)
     // avisoTimeEm: quando recebeu o aviso do seu time (com o link da sala)
-    Participacoes: ["id", "desafioId", "email", "timeId", "convidadoEm", "avisoTimeEm"],
+    // linkedinEm: quando recebeu o e-mail para compartilhar o resultado no LinkedIn
+    Participacoes: ["id", "desafioId", "email", "timeId", "convidadoEm", "avisoTimeEm", "linkedinEm"],
     // concluidas / reabertas: etapas separadas por vírgula
     Times: ["id", "desafioId", "nome", "cor", "microproblemaId", "concluidas", "reabertas", "versao"],
     GutItens: ["id", "timeId", "texto", "g", "u", "t", "autor", "criadoEm", "atualizadoEm"],
@@ -2205,6 +2208,89 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
   function assuntoProximosPassos(nome, prazo) {
     return `\u{1F680} Pr\xF3ximos passos: ${nome}${prazo ? ` \xB7 1\xAA entrega at\xE9 ${fmtDia(prazo).slice(0, 5)}` : ""}`;
   }
+  var CONQUISTA = {
+    ouro: { nome: "1\xBA lugar", emoji: "\u{1F947}", fundo: "linear-gradient(120deg,#b97c06,#f5c542)", cor: "#b97c06" },
+    prata: { nome: "2\xBA lugar", emoji: "\u{1F948}", fundo: "linear-gradient(120deg,#5d6880,#a9b4c6)", cor: "#5d6880" },
+    bronze: { nome: "3\xBA lugar", emoji: "\u{1F949}", fundo: "linear-gradient(120deg,#83451a,#d98a4a)", cor: "#83451a" },
+    participacao: { nome: "Participa\xE7\xE3o", emoji: "\u{1F396}\uFE0F", fundo: "linear-gradient(120deg,#6a11b8,#0164C8)", cor: COR.roxo }
+  };
+  var nota1 = (n) => String(Math.round(n * 10) / 10).replace(".", ",");
+  function textoPostLinkedIn(tipo, numero, time) {
+    if (tipo === "participacao") {
+      return `\u{1F396}\uFE0F Participei do Desafio #${numero} do Pivotando, o programa de inova\xE7\xE3o colaborativa da @LTI, com o Time ${time}!
+
+Pessoas de \xE1reas diferentes, m\xE9todos de inova\xE7\xE3o na pr\xE1tica e um pitch para a banca no final. Aprendizado e conex\xF5es que levo comigo.
+
+#Inova\xE7\xE3o #LTI #Pivotando`;
+    }
+    const s = CONQUISTA[tipo];
+    return `${s.emoji} Meu time, o Time ${time}, conquistou o ${s.nome} no Desafio #${numero} do Pivotando, o programa de inova\xE7\xE3o colaborativa da @LTI!
+
+Foram dias de troca entre \xE1reas diferentes at\xE9 o pitch para a banca. Gratid\xE3o ao time pela parceria!
+
+#Inova\xE7\xE3o #LTI #Pivotando`;
+  }
+  function aberturaCompartilhar(numero) {
+    return `O Desafio #${numero} do Pivotando chegou ao fim e o resultado da banca j\xE1 saiu! \u{1F3C6} Agora \xE9 hora de **mostrar para o mundo** o que voc\xEAs constru\xEDram: publique a sua conquista no LinkedIn e **marque a LTI**. Leva 2 minutos e o passo a passo est\xE1 logo abaixo.`;
+  }
+  function assuntoCompartilhar(numero) {
+    return `\u{1F4E3} Desafio #${numero}: compartilhe a sua conquista no LinkedIn e marque a LTI`;
+  }
+  function conteudoCompartilhar(p) {
+    const s = CONQUISTA[p.tipo];
+    const arquivo = `pivotando-selo-desafio-${p.numero}.png`;
+    const destaque = p.tipo === "participacao" ? `Selo de <b>Participa\xE7\xE3o</b> no Desafio #${escapeHtml(p.numero)}` : `<b>${s.nome}</b> no Desafio #${escapeHtml(p.numero)}${p.nota != null ? ` \xB7 nota <b>${nota1(p.nota)}</b>` : ""}`;
+    const passos = [
+      ["Abra o seu selo no Pivotando", "Clique no bot\xE3o azul abaixo. O seu selo abre pronto, com a imagem e o texto do post."],
+      ["Clique em \u201CPostar no LinkedIn\u201D", `A imagem \xE9 baixada (<b>${escapeHtml(arquivo)}</b>, na pasta Downloads), o texto \xE9 copiado e o LinkedIn abre com a publica\xE7\xE3o come\xE7ada.`],
+      ["Anexe a imagem", "Na publica\xE7\xE3o, clique no \xEDcone de <b>m\xEDdia \u{1F5BC}\uFE0F</b> e escolha o arquivo do selo. Post com imagem aparece muito mais no feed."],
+      ["Marque a LTI", 'O texto j\xE1 tem <b>@LTI</b>, mas o LinkedIn s\xF3 marca quando voc\xEA escolhe na lista: apague o <b>@LTI</b>, digite <b>@LTI</b> de novo e clique na <b>p\xE1gina oficial da LTI</b> (confira o logo). Deu certo quando o nome fica <b style="color:#0a66c2">azul</b>.'],
+      ["Marque o seu time", p.colegas.length ? `Do mesmo jeito, digite <b>@</b> e o nome de cada colega do Time ${escapeHtml(p.time)}: ${escapeHtml(listaNatural(p.colegas))}. Quem \xE9 marcado ajuda a espalhar o post.` : "Digite <b>@</b> e o nome de cada colega do time. Quem \xE9 marcado ajuda a espalhar o post."],
+      ["Publique! \u{1F680}", "Se quiser, conte com as suas palavras o que voc\xEA aprendeu. Depois, curta e comente os posts dos colegas."]
+    ];
+    const corpo = `
+    <p style="font-size:17px;margin:0 0 10px">Ol\xE1, <b>${escapeHtml(p.nome)}</b>! \u{1F44B}</p>
+    <p data-txt="abertura" style="margin:0;line-height:1.6;color:#333">${negrito((p.abertura || "").trim() || aberturaCompartilhar(p.numero))}</p>
+
+    ${blocoMensagem((p.mensagem || "").trim(), p.remetente)}
+
+    ${secao("\u{1F3C5}", "A sua conquista")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:${s.fundo};background-color:${s.cor};border-radius:12px;padding:18px 20px;color:#ffffff">
+      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+        <td style="font-size:44px;line-height:1;padding-right:16px">${s.emoji}</td>
+        <td><div style="font-size:19px">${destaque}</div>
+          <div style="font-size:14px;opacity:.92;margin-top:4px">Time ${escapeHtml(p.time)} \xB7 o selo j\xE1 est\xE1 no seu perfil do Pivotando</div></td></tr></table>
+    </td></tr></table>
+    ${p.podio.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border:1px solid ${COR.borda};border-radius:10px">
+      ${p.podio.map((x, i) => `<tr><td style="padding:9px 14px;font-size:14px;${i ? `border-top:1px solid ${COR.borda}` : ""}">${["", "\u{1F947}", "\u{1F948}", "\u{1F949}"][x.posicao] || x.posicao + "\xBA"} <b>${escapeHtml(listaNatural(x.times.map((t) => "Time " + t)))}</b>${x.times.length > 1 ? ` <span style="color:${COR.muted};font-size:12px">(empate)</span>` : ""}</td>
+        <td align="right" style="padding:9px 14px;font-size:14px;color:${COR.azul};font-weight:bold;${i ? `border-top:1px solid ${COR.borda}` : ""}">${nota1(x.nota)}</td></tr>`).join("")}</table>` : ""}
+
+    ${secao("\u{1F4E3}", "Como compartilhar no LinkedIn")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">${passos.map(([t, x], i) => `<tr>
+      <td valign="top" width="40" style="padding:0 12px 14px 0"><div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:#0a66c2;color:#fff;text-align:center;font-weight:bold;font-size:14px">${i + 1}</div></td>
+      <td valign="top" style="padding:4px 0 14px"><b style="color:${COR.texto}">${t}</b><div style="color:#555;line-height:1.5;margin-top:2px">${x}</div></td></tr>`).join("")}</table>
+
+    ${botaoCentral(p.link, "\u{1F4E3} Abrir o meu selo e compartilhar \u2192", "Entre com a sua conta Google <b>@lti.net.br</b>. Funciona melhor no computador.")}
+
+    ${secao("\u270D\uFE0F", "Texto sugerido")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:${COR.fundo};border:1px solid ${COR.borda};border-left:4px solid #0a66c2;border-radius:8px;padding:14px 16px">
+      <div style="white-space:pre-wrap;line-height:1.55;color:#333;font-size:14px">${escapeHtml(textoPostLinkedIn(p.tipo, p.numero, p.time))}</div></td></tr></table>
+    <p style="font-size:12px;color:${COR.muted};margin:8px 0 0">\xC9 o mesmo texto que o Pivotando copia para voc\xEA. Fique \xE0 vontade para personalizar: conte o que aprendeu e agrade\xE7a o time.</p>
+
+    ${secao("\u{1F512}", "Antes de publicar")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
+      <td valign="top" width="50%" style="background:#ecfdf3;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:#14532d">
+        <b>\u2705 Pode publicar</b><br>O programa Pivotando, o n\xBA do desafio, o seu time, a coloca\xE7\xE3o, o selo e o que voc\xEA aprendeu.</td>
+      <td width="10"></td>
+      <td valign="top" width="50%" style="background:#fef2f2;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6;color:#7f1d1d">
+        <b>\u{1F6AB} Fica dentro da LTI</b><br>O problema do desafio, as ideias, prints das telas, nomes e dados de clientes.</td></tr></table>
+
+    ${/^https:/.test(p.linkedinLti) ? `<p style="text-align:center;font-size:13px;color:${COR.muted};margin:22px 0 0">Ainda n\xE3o segue a LTI no LinkedIn?
+      <a href="${escapeHtml(p.linkedinLti)}" style="color:#0a66c2;font-weight:bold">Seguir a p\xE1gina da LTI \u2192</a></p>` : ""}
+
+    <p style="text-align:center;font-size:15px;color:${COR.escuro};font-weight:bold;margin:22px 0 0">Obrigado por fazer parte. Juntos, viramos o jogo. \u{1F499}</p>`;
+    return { assunto: (p.assunto || "").trim() || assuntoCompartilhar(p.numero), corpo };
+  }
   function negrito(s) {
     return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\r?\n/g, "<br>");
   }
@@ -2851,6 +2937,8 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       // o progresso de cada jurado é só para o facilitador; os demais veem o total
       progresso: p.facilita ? prog : { jurados: [], feitas: prog.feitas, esperadas: prog.esperadas },
       banca: juradosDo(desafioId).map((b) => ({ email: b.email, nome: nome(b.email), convidadoEm: b.convidadoEm || "" })),
+      // e-mail "compartilhe no LinkedIn" (facilitador, depois da revelação): quantos com time e quantos já receberam
+      compartilhar: p.facilita && revelado ? { total: partes.filter((x) => x.timeId).length, enviados: partes.filter((x) => x.timeId && x.linkedinEm).length } : null,
       // pessoas que podem entrar na banca (tela do facilitador)
       usuarios: p.facilita ? all("Usuarios").filter((u) => u.ativo === "1").map((u) => ({ email: u.email, nome: u.nome, departamento: u.departamento, funcao: u.funcao, bancaPadrao: u.bancaPadrao === "1", timeId: partes.find((x) => x.email === u.email)?.timeId || "" })).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")) : [],
       resultado: revelado ? rankingDo(d).map((r) => ({
@@ -3119,6 +3207,97 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       contagem: contagemSelos(selos),
       trajetoria
     };
+  }
+  var PROP_LINKEDIN = "LINKEDIN_LTI";
+  var linkPerfil = (desafioId) => `${APP_PUBLICO}#/perfil/${desafioId}`;
+  function lerTextosCompartilhar(t) {
+    const linkedin = t && t.linkedin !== void 0 ? txt(t.linkedin, 300).trim() : prop(PROP_LINKEDIN);
+    if (linkedin && !/^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(linkedin))
+      throw new Error("A p\xE1gina da LTI precisa ser um endere\xE7o do LinkedIn (https:\/\/www.linkedin.com/company/...).");
+    return { assunto: txt(t?.assunto, 250), abertura: txt(t?.abertura, 2e3), linkedin };
+  }
+  function alvoCompartilhar(d) {
+    if (!d.resultadoEm)
+      throw new Error("Revele o resultado da banca antes de pedir para compartilhar.");
+    const pos = new Map(rankingDo(d).filter((r) => r.jurados).map((r) => [r.timeId, r.posicao]));
+    const partes = where("Participacoes", (x) => x.desafioId === d.id && !!x.timeId).sort((a, b) => (pos.get(a.timeId) || 99) - (pos.get(b.timeId) || 99));
+    if (!partes.length)
+      throw new Error("Nenhum participante em time neste desafio.");
+    return partes;
+  }
+  function emailCompartilhar(d, email, mensagem, remetente, t) {
+    const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
+    const nome = (e) => usuarios.get(e)?.nome || e;
+    const times = new Map(where("Times", (x) => x.desafioId === d.id).map((x) => [x.id, x]));
+    const partes = where("Participacoes", (x) => x.desafioId === d.id && !!x.timeId);
+    const eu = partes.find((x) => x.email === email);
+    const time = eu ? times.get(eu.timeId) : void 0;
+    const rk = rankingDo(d).filter((r) => r.jurados);
+    const meu = rk.find((r) => r.timeId === eu?.timeId);
+    const podio = [1, 2, 3].map((posicao) => {
+      const rs = rk.filter((r) => r.posicao === posicao);
+      return { posicao, times: rs.map((r) => times.get(r.timeId)?.nome || "?"), nota: rs[0]?.nota || 0 };
+    }).filter((x) => x.times.length);
+    return conteudoCompartilhar({
+      nome: nome(email).split(" ")[0],
+      numero: d.numero,
+      tipo: meu && POR_POSICAO[meu.posicao] || "participacao",
+      time: time?.nome || "",
+      timeCor: time?.cor || "",
+      nota: meu ? meu.nota : null,
+      colegas: partes.filter((x) => x.timeId === eu?.timeId && x.email !== email).map((x) => nome(x.email)),
+      podio,
+      mensagem: txt(mensagem, 1500),
+      remetente,
+      link: linkPerfil(d.id),
+      linkedinLti: t.linkedin,
+      assunto: t.assunto,
+      abertura: t.abertura
+    });
+  }
+  function api_compartilharPrevia(desafioId, mensagem, textos) {
+    const p = requireFacilitador();
+    const d = mustGet("Desafios", desafioId, "Desafio");
+    const partes = alvoCompartilhar(d);
+    const c = emailCompartilhar(d, partes[0].email, mensagem, p.nome, lerTextosCompartilhar(textos));
+    return {
+      assunto: c.assunto,
+      html: previaEmail(c),
+      total: partes.length,
+      pendentes: partes.filter((x) => !x.linkedinEm).length,
+      exemplo: usuarioPorEmail(partes[0].email)?.nome || partes[0].email,
+      padrao: { assunto: assuntoCompartilhar(d.numero), abertura: aberturaCompartilhar(d.numero), linkedin: prop(PROP_LINKEDIN) }
+    };
+  }
+  function api_compartilharEnviar(desafioId, mensagem, apenasPendentes, textos) {
+    const p = requireFacilitador();
+    return withLock(() => {
+      const d = mustGet("Desafios", desafioId, "Desafio");
+      const alvo = alvoCompartilhar(d).filter((x) => !apenasPendentes || !x.linkedinEm);
+      if (!alvo.length)
+        throw new Error("Todos os participantes j\xE1 receberam o e-mail.");
+      const t = lerTextosCompartilhar(textos);
+      if (t.linkedin !== prop(PROP_LINKEDIN))
+        setProps({ [PROP_LINKEDIN]: t.linkedin });
+      let enviados = 0;
+      const falhas = [];
+      for (const x of alvo) {
+        try {
+          mailConvitePivotando(x.email, emailCompartilhar(d, x.email, mensagem, p.nome, t));
+          update("Participacoes", x.id, { linkedinEm: nowIso() });
+          enviados++;
+        } catch (e) {
+          falhas.push(x.email);
+          audit("sistema", "erro_email", d.id, "", { email: x.email, erro: String(e) });
+        }
+      }
+      audit(p.email, "compartilhar_enviado", d.id, "", { enviados, falhas: falhas.length });
+      return { enviados, falhas, ...resumoCompartilhar(d.id) };
+    });
+  }
+  function resumoCompartilhar(desafioId) {
+    const partes = where("Participacoes", (x) => x.desafioId === desafioId && !!x.timeId);
+    return { total: partes.length, pendentes: partes.filter((x) => !x.linkedinEm).length };
   }
 
   // src/server/jira.ts
@@ -7405,7 +7584,9 @@ ROTAS.resultado = async (el, id, modo) => {
       <span><b>Você conquistou o selo ${SELO[meuSelo].nome}${meuSelo === 'participacao' ? '' : ' ' + SELO[meuSelo].emoji}</b><span class="small muted" style="display:block">Ele já está no seu perfil, pronto para compartilhar.</span></span>
       <span class="fs-ver">Ver meu perfil →</span></a>` : '';
     $('#detalhe').innerHTML = `${avisoSelo}<div class="card" style="margin-top:18px"><div class="bk-cab"><h3>📊 Notas da banca</h3>
-        <button class="btn sec peq" id="pr-rever">▶ Rever cerimônia</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${b.compartilhar ? `<button class="btn grad peq" id="pr-linkedin" title="E-mail aos participantes com o passo a passo para postar o resultado no LinkedIn marcando a LTI">📣 E-mail: compartilhar no LinkedIn</button>` : ''}
+        <button class="btn sec peq" id="pr-rever">▶ Rever cerimônia</button></div></div>
+      ${b.compartilhar && b.compartilhar.enviados ? `<p class="small muted" style="margin:6px 0 0;text-align:right">📧 ${b.compartilhar.enviados} de ${b.compartilhar.total} participante(s) já receberam o convite para compartilhar.</p>` : ''}
       <div style="overflow:auto"><table class="tabela res-tab"><thead><tr><th></th><th>Time</th>${crit.map((c) => `<th title="${esc(c.descricao)}">${esc(c.nome)}<div class="small" style="font-weight:600;text-transform:none">peso ${c.peso}</div></th>`).join('')}<th>Nota</th></tr></thead>
         <tbody>${rk.map((r) => { const t = timeDe(r); return `<tr><td class="pos">${r.jurados ? MEDALHA[r.posicao] || r.posicao + 'º' : '—'}</td><td><b style="color:${esc(t.cor)}">● Time ${esc(t.nome)}</b><div class="small muted">${r.jurados} jurado(s)</div></td>
           ${crit.map((c) => `<td><span class="media-crit" style="--p:${(r.porCriterio[c.id] || 0) * 20}%">${r.jurados ? (r.porCriterio[c.id] || 0).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : '—'}</span></td>`).join('')}
@@ -7413,6 +7594,21 @@ ROTAS.resultado = async (el, id, modo) => {
       <p class="small muted">Médias de 1 a 5 por critério; nota final de 0 a 100, ponderada pelos pesos. Empate: vence quem foi melhor no critério de maior peso.</p></div>
       ${rk.some((r) => r.comentarios.length) ? `<div class="card" style="margin-top:16px"><h3 style="margin-top:0">💬 O que a banca disse</h3><div class="res-coments">${rk.filter((r) => r.comentarios.length).map((r) => { const t = timeDe(r); return `<div class="res-com" style="--tc:${esc(t.cor)}"><b>Time ${esc(t.nome)}</b>${r.comentarios.map((c) => `<p>“${esc(c.texto)}”<small>— ${esc(c.jurado)}</small></p>`).join('')}</div>`; }).join('')}</div></div>` : ''}`;
     $('#pr-rever').onclick = () => { parar = false; scrollTo(0, 0); cerimonia(); };
+    const lk = $('#pr-linkedin');
+    if (lk) lk.onclick = () => modalEmail({
+      titulo: '📣 Compartilhar o resultado no LinkedIn',
+      exemploMsg: 'Ex.: Que orgulho de cada time! Vamos mostrar para o mercado como a LTI inova. Contem a experiência de vocês e marquem a LTI. 💙',
+      pend: b.compartilhar.total - b.compartilhar.enviados, total: b.compartilhar.total, todos: 'Todos os participantes',
+      campos: [
+        { k: 'assunto', rotulo: 'Assunto', max: 250 },
+        { k: 'abertura', rotulo: 'Texto de abertura', dica: 'vem depois do "Olá, nome!"; **texto** fica em negrito', linhas: 4, max: 2000 },
+        { k: 'linkedin', rotulo: 'Página da LTI no LinkedIn', dica: 'opcional: vira o link "Seguir a página da LTI"; fica guardada para os próximos desafios', max: 300 },
+      ],
+      previa: (msg, t) => gs('api_compartilharPrevia', id, msg, t),
+      enviar: (msg, soPend, t) => gs('api_compartilharEnviar', id, msg, soPend, t),
+      feito: (r) => conquista('📣', 'Convite para compartilhar enviado!', `${r.enviados} pessoa(s) receberam o passo a passo${r.falhas.length ? ` · ${r.falhas.length} falha(s)` : ''}`),
+      aplicar: (r) => { b.compartilhar = { total: r.total, enviados: r.total - r.pendentes }; final(true); },
+    });
   }
 
   // /resultado/<id>/cerimonia: já abre tocando a cerimônia (para o telão e a demonstração)
@@ -7512,14 +7708,15 @@ async function cartaoSelo(selo, nome) {
   return c;
 }
 
+/** O mesmo texto vai no e-mail "compartilhe no LinkedIn" (mail.ts textoPostLinkedIn). */
 function textoLinkedIn(selo) {
   const n = selo.numero, time = selo.timeNome;
   if (selo.tipo === 'participacao') {
-    return `🎖️ Participei do Desafio #${n} do Pivotando, o programa de inovação colaborativa da LTI, com o Time ${time}!\n\n`
+    return `🎖️ Participei do Desafio #${n} do Pivotando, o programa de inovação colaborativa da @LTI, com o Time ${time}!\n\n`
       + 'Pessoas de áreas diferentes, métodos de inovação na prática e um pitch para a banca no final. Aprendizado e conexões que levo comigo.\n\n#Inovação #LTI #Pivotando';
   }
   const s = SELO[selo.tipo];
-  return `${s.emoji} Meu time, o Time ${time}, conquistou o ${s.nome} no Desafio #${n} do Pivotando, o programa de inovação colaborativa da LTI!\n\n`
+  return `${s.emoji} Meu time, o Time ${time}, conquistou o ${s.nome} no Desafio #${n} do Pivotando, o programa de inovação colaborativa da @LTI!\n\n`
     + 'Foram dias de troca entre áreas diferentes até o pitch para a banca. Gratidão ao time pela parceria!\n\n#Inovação #LTI #Pivotando';
 }
 
@@ -7537,6 +7734,7 @@ async function compartilharSelo(selo, nome) {
     <div class="sel-prev" id="sel-prev"><div class="carregando-pag"><div class="roda"></div>Gerando imagem…</div></div>
     <label class="campo">Texto sugerido (pode editar)</label>
     <textarea class="inp" id="sel-txt" rows="6" style="width:100%;resize:vertical">${esc(textoLinkedIn(selo))}</textarea>
+    <p class="small" style="margin:6px 0 0;line-height:1.5">🏷️ <b>Para marcar a LTI:</b> no LinkedIn, apague o <b>@LTI</b> do texto, digite <b>@LTI</b> de novo e escolha a página oficial da LTI na lista. Deu certo quando o nome fica <b style="color:#0a66c2">azul</b>. Marque também os colegas do time.</p>
     <p class="small muted" style="margin:6px 0 0">🔒 A imagem e o texto mostram só o nº do desafio, o time e a colocação. Nada do problema ou das ideias sai do Pivotando.</p>
     <div class="acoes-form" style="flex-wrap:wrap">
       <button class="btn sec" data-f="fechar">Fechar</button>
@@ -7570,7 +7768,7 @@ async function compartilharSelo(selo, nome) {
   };
 }
 
-ROTAS.perfil = async (el) => {
+ROTAS.perfil = async (el, abrirDesafio) => {
   carregando(el);
   let p;
   try { p = await gs('api_perfil'); } catch (e) { return el.isConnected && falha(el, e); }
@@ -7610,6 +7808,9 @@ ROTAS.perfil = async (el) => {
       ${p.trajetoria.length ? p.trajetoria.map(linha).join('')
         : '<div class="card vazio"><div class="ico">🚀</div>Você ainda não participou de nenhum desafio.<br>Quando for sorteado para um time, ele aparece aqui — e o selo chega no encerramento.</div>'}</div>`;
   $$('[data-comp]', el).forEach((b) => (b.onclick = () => compartilharSelo(p.selos.find((s) => s.desafioId === b.dataset.comp), p.eu.nome)));
+  // /perfil/<desafio> (link do e-mail "compartilhe no LinkedIn"): já abre o selo daquele desafio
+  const doLink = abrirDesafio && p.selos.find((s) => s.desafioId === abrirDesafio);
+  if (doLink) compartilharSelo(doLink, p.eu.nome);
 };
 
 /** Faixa curta de selos (tela inicial). */
