@@ -866,6 +866,7 @@ button.av.eu:hover { transform:scale(1.06); box-shadow:0 0 0 3px color-mix(in sr
 .podio { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; align-items:end; max-width:860px; margin:10px auto 0; }
 .degrau { display:flex; flex-direction:column; align-items:center; gap:10px; }
 .degrau .quem { text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; min-height:120px; justify-content:flex-end; }
+.degrau .quens { display:flex; justify-content:center; gap:14px; width:100%; }
 .degrau .quem .med { font-size:44px; line-height:1; }
 .degrau.d1 .quem .med { font-size:60px; filter:drop-shadow(0 6px 20px rgba(245,158,11,.7)); }
 .degrau .quem b { font-size:clamp(15px,1.8vw,22px); }
@@ -1808,8 +1809,10 @@ var PIVDEMO = (() => {
     };
     r.sort(cmp);
     r.forEach((x, i) => {
-      if (x.jurados)
-        x.posicao = i > 0 && r[i - 1].jurados && cmp(r[i - 1], x) === 0 ? r[i - 1].posicao : i + 1;
+      if (!x.jurados)
+        return;
+      const ant = r[i - 1];
+      x.posicao = !ant ? 1 : ant.nota === x.nota ? ant.posicao : ant.posicao + 1;
     });
     return r;
   }
@@ -7334,18 +7337,19 @@ ROTAS.resultado = async (el, id, modo) => {
     };
   };
 
-  const degrau = (r, lugar, vazio) => {
-    if (!r) return `<div class="degrau d${lugar} vazio"><div class="bloco"><span>${lugar}º</span></div></div>`;
-    const t = timeDe(r);
-    return `<div class="degrau d${lugar} ${vazio ? 'oculto' : ''}" data-l="${lugar}" style="--tc:${esc(t.cor)}">
-      <div class="quem"><div class="med">${MEDALHA[r.posicao] || r.posicao + 'º'}</div><b>Time ${esc(t.nome)}</b>
-        <div class="avs">${t.membros.slice(0, 6).map((n) => av(n, 'mini')).join('')}</div>${t.ideia ? `<small>💡 ${esc(t.ideia.titulo)}</small>` : ''}</div>
-      <div class="bloco"><span class="pts" data-pts="${r.nota}">${vazio ? '' : fmtNota(r.nota)}</span><span class="lug">${r.posicao}º</span></div></div>`;
+  // cada degrau recebe todos os times daquela posição (empate divide o degrau)
+  const degrau = (rs, lugar, vazio) => {
+    if (!rs.length) return `<div class="degrau d${lugar} vazio"><div class="bloco"><span>${lugar}º</span></div></div>`;
+    const r = rs[0];
+    return `<div class="degrau d${lugar} ${vazio ? 'oculto' : ''}" data-l="${lugar}" style="--tc:${esc(timeDe(r).cor)}">
+      <div class="quens">${rs.map((x) => { const t = timeDe(x); return `<div class="quem"><div class="med">${MEDALHA[x.posicao] || x.posicao + 'º'}</div><b>Time ${esc(t.nome)}</b>
+        <div class="avs">${t.membros.slice(0, 6).map((n) => av(n, 'mini')).join('')}</div>${t.ideia ? `<small>💡 ${esc(t.ideia.titulo)}</small>` : ''}</div>`; }).join('')}</div>
+      <div class="bloco"><span class="pts" data-pts="${r.nota}">${vazio ? '' : fmtNota(r.nota)}</span><span class="lug">${r.posicao}º${rs.length > 1 ? ' · empate' : ''}</span></div></div>`;
   };
-  // pódio só com quem recebeu nota; os demais (e quem ficou sem nota) vêm depois
-  const topo = (rk) => rk.filter((r) => r.jurados).slice(0, 3);
-  const resto = (rk) => rk.filter((r) => r.jurados).slice(3).concat(rk.filter((r) => !r.jurados));
-  const podio = (rk, oculto) => { const t = topo(rk); return `<div class="podio">${degrau(t[1], 2, oculto)}${degrau(t[0], 1, oculto)}${degrau(t[2], 3, oculto)}</div>`; };
+  // pódio: quem recebeu nota e ficou entre o 1º e o 3º (com empate, mais de um time no mesmo degrau); os demais vêm depois
+  const comNota = (rk) => rk.filter((r) => r.jurados);
+  const resto = (rk) => comNota(rk).filter((r) => r.posicao > 3).concat(rk.filter((r) => !r.jurados));
+  const podio = (rk, oculto) => { const n = (l) => comNota(rk).filter((r) => r.posicao === l); return `<div class="podio">${degrau(n(2), 2, oculto)}${degrau(n(1), 1, oculto)}${degrau(n(3), 3, oculto)}</div>`; };
   const demais = (rk, oculto) => resto(rk).length ? `<div class="res-demais">${resto(rk).map((r) => {
     const t = timeDe(r);
     return `<div class="res-linha ${oculto ? 'oculto' : ''}" style="--tc:${esc(t.cor)}"><span class="pos">${r.jurados ? r.posicao + 'º' : '—'}</span><b>Time ${esc(t.nome)}</b><span class="pts">${r.jurados ? fmtNota(r.nota) : 'sem notas'}</span></div>`;
@@ -7380,9 +7384,10 @@ ROTAS.resultado = async (el, id, modo) => {
       if (pts) contar(pts);
       if (lugar === 1) {
         confete();
-        const t = timeDe(rk[0]);
-        conquista('🏆', `Time ${t.nome} campeão!`, `Nota ${fmtNota(rk[0].nota)} da banca`);
-        await anunciar(`🏆 Time ${esc(t.nome)}!`, 1500);
+        const nomes = rk.filter((r) => r.jurados && r.posicao === 1).map((r) => 'Time ' + timeDe(r).nome);
+        const juntos = nomes.length > 1 ? nomes.slice(0, -1).join(', ') + ' e ' + nomes[nomes.length - 1] : nomes[0];
+        conquista('🏆', `${juntos} ${nomes.length > 1 ? 'campeões' : 'campeão'}!`, `Nota ${fmtNota(rk[0].nota)} da banca`);
+        await anunciar(`🏆 ${esc(juntos)}!`, 1500);
       } else await espera(1300);
     }
     if (!parar) final(true);
