@@ -2157,8 +2157,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     const resp = p.membros.find((m) => m.responsavel);
     const corpo = `
     <p style="font-size:17px;margin:0 0 10px">Ol\xE1, <b>${escapeHtml(p.nome)}</b>! \u{1F44B}</p>
-    <p style="margin:0;line-height:1.6;color:#333">As ideias sa\xEDram do Acervo e v\xE3o virar <b>entregas reais</b>! Voc\xEA faz parte do projeto
-      <b>${escapeHtml(pj.nome)}</b>, que junta ${p.origem.length > 1 ? "times com o mesmo objetivo" : "o seu time"} para gerar valor para o cliente. \u{1F680}</p>
+    <p style="margin:0;line-height:1.6;color:#333">${negrito((p.abertura || "").trim() || aberturaProximosPassos(pj.nome, p.origem.length))}</p>
 
     ${blocoMensagem((p.mensagem || "").trim(), p.remetente)}
 
@@ -2195,7 +2194,16 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     ${botaoCentral(p.link, "Abrir o Kanban do projeto \u2192", `${resp ? `D\xFAvidas? Fale com ${escapeHtml(resp.nome)}. ` : ""}Entre com a sua conta Google <b>@lti.net.br</b>.`)}
 
     <p style="text-align:center;font-size:15px;color:${COR.escuro};font-weight:bold;margin:22px 0 0">Juntos, viramos o jogo. \u{1F499}</p>`;
-    return { assunto: `\u{1F680} Pr\xF3ximos passos: ${pj.nome}${primeira ? ` \xB7 1\xAA entrega at\xE9 ${fmtDia(primeira.prazo).slice(0, 5)}` : ""}`, corpo };
+    return { assunto: (p.assunto || "").trim() || assuntoProximosPassos(pj.nome, primeira?.prazo || ""), corpo };
+  }
+  function aberturaProximosPassos(nome, times) {
+    return `As ideias sa\xEDram do Acervo e v\xE3o virar **entregas reais**! Voc\xEA faz parte do projeto **${nome}**, que junta ${times > 1 ? "times com o mesmo objetivo" : "o seu time"} para gerar valor para o cliente. \u{1F680}`;
+  }
+  function assuntoProximosPassos(nome, prazo) {
+    return `\u{1F680} Pr\xF3ximos passos: ${nome}${prazo ? ` \xB7 1\xAA entrega at\xE9 ${fmtDia(prazo).slice(0, 5)}` : ""}`;
+  }
+  function negrito(s) {
+    return escapeHtml(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\r?\n/g, "<br>");
   }
   function mailConvitePivotando(email, c) {
     send(email, c.assunto, c.corpo);
@@ -3661,22 +3669,34 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       return { ok: true };
     });
   }
-  function emailDe(pj, email, mensagem, remetente) {
+  function lerTextos(t) {
+    return {
+      assunto: txt(t?.assunto, 250),
+      abertura: txt(t?.abertura, 2e3),
+      proximosPassos: t && t.proximosPassos !== void 0 ? txt(t.proximosPassos, 4e3) : void 0
+    };
+  }
+  function emailDe(pj, email, mensagem, remetente, textos) {
+    const t = lerTextos(textos);
+    if (t.proximosPassos !== void 0)
+      pj = { ...pj, proximosPassos: t.proximosPassos };
     const usuarios = new Map(all("Usuarios").map((u) => [u.email, u]));
     const nome = (e) => usuarios.get(e)?.nome || e;
     const origem = origemDo(pj);
-    const corTime = new Map(origem.map((t) => [t.id, t.cor]));
+    const corTime = new Map(origem.map((t2) => [t2.id, t2.cor]));
     const membros = where("ProjetoMembros", (m) => m.projetoId === pj.id);
     return conteudoProximosPassos({
       nome: nome(email).split(" ")[0],
       projeto: pj,
-      origem: origem.map((t) => ({ nome: t.nome, cor: t.cor, desafio: t.desafio ? `Desafio #${t.desafio.numero}` : "", ideia: t.ideia })),
+      origem: origem.map((t2) => ({ nome: t2.nome, cor: t2.cor, desafio: t2.desafio ? `Desafio #${t2.desafio.numero}` : "", ideia: t2.ideia })),
       membros: membros.map((m) => ({ nome: nome(m.email), departamento: usuarios.get(m.email)?.departamento || "", cor: corTime.get(m.timeId) || "", responsavel: m.email === pj.responsavel })).sort((a, b) => Number(b.responsavel) - Number(a.responsavel) || a.nome.localeCompare(b.nome)),
       entregas: cardsDo(pj.id).filter((c) => c.entrega === "1").map((c) => ({ titulo: c.titulo, prazo: c.prazo, responsavel: c.responsavel ? nome(c.responsavel) : "" })),
       hoje: hoje(),
       mensagem: txt(mensagem, 1500),
       remetente,
-      link: linkProjeto(pj.id)
+      link: linkProjeto(pj.id),
+      assunto: t.assunto,
+      abertura: t.abertura
     });
   }
   function validarEnvio(pj) {
@@ -3687,19 +3707,25 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       throw new Error("Cadastre ao menos uma entrega com data (o deadline) antes de enviar.");
     return membros;
   }
-  function api_projetoAvisoPrevia(id, mensagem) {
+  function api_projetoAvisoPrevia(id, mensagem, textos) {
     const { p, projeto: pj } = requireProjeto(id, "gerir");
     const membros = validarEnvio(pj);
-    const c = emailDe(pj, membros[0].email, mensagem, p.nome);
+    const c = emailDe(pj, membros[0].email, mensagem, p.nome, textos);
+    const primeira = cardsDo(pj.id).filter((x) => x.entrega === "1" && x.prazo).sort((a, b) => a.prazo.localeCompare(b.prazo))[0];
     return {
       assunto: c.assunto,
       html: previaEmail(c),
       total: membros.length,
       pendentes: membros.filter((m) => !m.avisoEm).length,
-      exemplo: usuarioPorEmail(membros[0].email)?.nome || membros[0].email
+      exemplo: usuarioPorEmail(membros[0].email)?.nome || membros[0].email,
+      // textos padrão, para preencher os campos editáveis da prévia
+      padrao: {
+        assunto: assuntoProximosPassos(pj.nome, primeira?.prazo || ""),
+        abertura: aberturaProximosPassos(pj.nome, origemDo(pj).length)
+      }
     };
   }
-  function api_projetoAvisoEnviar(id, mensagem, apenasPendentes) {
+  function api_projetoAvisoEnviar(id, mensagem, apenasPendentes, textos) {
     const { p } = requireProjeto(id, "gerir");
     return withLock(() => {
       const pj = mustGet("Projetos", id, "Projeto");
@@ -3708,11 +3734,16 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       const alvo = validarEnvio(pj).filter((m) => !apenasPendentes || !m.avisoEm);
       if (!alvo.length)
         throw new Error("Todos da equipe j\xE1 receberam o e-mail.");
+      const t = lerTextos(textos);
+      if (t.proximosPassos !== void 0 && t.proximosPassos !== pj.proximosPassos) {
+        update("Projetos", id, { proximosPassos: t.proximosPassos });
+        pj.proximosPassos = t.proximosPassos;
+      }
       let enviados = 0;
       const falhas = [];
       for (const m of alvo) {
         try {
-          mailConvitePivotando(m.email, emailDe(pj, m.email, mensagem, p.nome));
+          mailConvitePivotando(m.email, emailDe(pj, m.email, mensagem, p.nome, textos));
           update("ProjetoMembros", m.id, { avisoEm: nowIso() });
           enviados++;
         } catch (e) {
@@ -6217,9 +6248,14 @@ function abrirIniciar() {
  */
 async function modalEmail(o) {
   const { pend, total } = o;
+  // o.campos (opcional): textos do e-mail que dá para ajustar aqui; vazios são preenchidos com o padrão da prévia (r.padrao)
+  const campos = o.campos || [];
   const m = modal(`<h2>${o.titulo}</h2>
     <div class="convite-grid">
       <div>
+        ${campos.map((c) => `<label class="campo">${esc(c.rotulo)}${c.dica ? ` <small>(${esc(c.dica)})</small>` : ''}</label>
+        ${c.linhas ? `<textarea data-campo="${c.k}" rows="${c.linhas}" maxlength="${c.max || 2000}">${esc(c.valor || '')}</textarea>`
+          : `<input type="text" data-campo="${c.k}" maxlength="${c.max || 250}" value="${esc(c.valor || '')}">`}`).join('')}
         <label class="campo">Mensagem pessoal <small>(opcional, aparece em destaque no e-mail)</small></label>
         <textarea id="cv-msg" rows="5" maxlength="1500" placeholder="${esc(o.exemploMsg)}"></textarea>
         ${o.semEscolha ? `<p class="small muted" style="margin-top:12px">${esc(o.nota || '')}</p>` : `<label class="campo">Enviar para</label>
@@ -6227,7 +6263,7 @@ async function modalEmail(o) {
           <div><b>Quem ainda não recebeu</b><div class="small muted">${pend} pessoa(s)</div></div></label>
         <label class="sel-pessoa ${pend ? '' : 'on'}" style="cursor:pointer"><input type="radio" name="cv-quem" value="todos" ${pend ? '' : 'checked'}>
           <div><b>${esc(o.todos || 'Todos os participantes')}</b><div class="small muted">${total} pessoa(s) · reenvia a quem já recebeu</div></div></label>`}
-        <p class="small muted" style="margin-top:12px">Assunto: <b id="cv-assunto">…</b></p>
+        <p class="small muted" style="margin-top:12px${campos.some((c) => c.k === 'assunto') ? ';display:none' : ''}">Assunto: <b id="cv-assunto">…</b></p>
         <div id="cv-extra"></div>
       </div>
       <div><div class="small muted" style="margin:14px 0 6px">Prévia <span id="cv-exemplo"></span></div>
@@ -6235,6 +6271,7 @@ async function modalEmail(o) {
     </div>
     <div class="acoes-form"><button class="btn sec" id="cv-cancelar">Cancelar</button><button class="btn grad" id="cv-enviar">Enviar</button></div>`, 1280);
   const msg = $('#cv-msg', m.el);
+  const textos = () => Object.fromEntries($$('[data-campo]', m.el).map((x) => [x.dataset.campo, x.value]));
   const quem = () => (o.semEscolha ? 'todos' : $('input[name="cv-quem"]:checked', m.el).value);
   const rotuloBotao = () => {
     const n = quem() === 'pend' ? pend : total;
@@ -6246,8 +6283,10 @@ async function modalEmail(o) {
   const atualizar = async () => {
     const meu = ++pedido;
     try {
-      const r = await o.previa(msg.value);
+      const r = await o.previa(msg.value, textos());
       if (meu !== pedido || !m.el.isConnected) return;
+      // campos ainda vazios recebem o texto padrão, para ajustar a partir dele
+      $$('[data-campo]', m.el).forEach((x) => { if (!x.value && r.padrao && r.padrao[x.dataset.campo]) x.value = r.padrao[x.dataset.campo]; });
       $('#cv-previa', m.el).srcdoc = r.html;
       $('#cv-assunto', m.el).textContent = r.assunto;
       $('#cv-exemplo', m.el).textContent = `· como ${r.exemplo} vai receber`;
@@ -6262,11 +6301,13 @@ async function modalEmail(o) {
     }
   };
   let espera;
-  msg.oninput = () => { clearTimeout(espera); espera = setTimeout(atualizar, 600); };
+  const digitou = () => { clearTimeout(espera); espera = setTimeout(atualizar, 600); };
+  msg.oninput = digitou;
+  $$('[data-campo]', m.el).forEach((x) => (x.oninput = digitou));
   m.el.onchange = (ev) => { if (ev.target.name === 'cv-quem') { rotuloBotao(); if (o.extra && ultima) $('#cv-extra', m.el).innerHTML = o.extra(ultima, quem()); } };
   $('#cv-cancelar', m.el).onclick = m.fechar;
   $('#cv-enviar', m.el).onclick = async (ev) => {
-    const r = await acao(ev.target, () => o.enviar(msg.value, quem() === 'pend'));
+    const r = await acao(ev.target, () => o.enviar(msg.value, quem() === 'pend', textos()));
     m.fechar();
     confete();
     o.feito(r);
@@ -7843,7 +7884,7 @@ function abaPassos(el) {
     <div class="acoes-form" style="align-items:center">
       <span class="muted small" style="margin-right:auto">${enviados ? `📧 ${enviados} de ${s.membros.length} pessoa(s) já receberam os próximos passos.` : 'Ninguém recebeu os próximos passos ainda.'}</span>
       <button class="btn sec" id="pp-salvar">Salvar</button>
-      <button class="btn grad" id="pp-email">📧 ${enviados ? 'Reenviar' : 'Enviar'} e-mail de próximos passos</button></div>`;
+      <button class="btn grad" id="pp-email">👁️ Prévia do e-mail</button></div>`;
   const box = $('#pp-entregas', el);
   const numerar = () => $$('.pj-ent-n', box).forEach((n, i) => (n.textContent = i + 1));
   numerar();
@@ -7872,8 +7913,13 @@ function abaPassos(el) {
       titulo: '📧 Próximos passos para a equipe',
       exemploMsg: 'Ex.: Pessoal, a ideia de vocês vai virar realidade! Contem comigo para destravar o que for preciso. 🚀',
       pend, total: n, todos: 'Toda a equipe',
-      previa: (msg) => gs('api_projetoAvisoPrevia', PJ.id, msg),
-      enviar: (msg, soPend) => gs('api_projetoAvisoEnviar', PJ.id, msg, soPend),
+      campos: [
+        { k: 'assunto', rotulo: 'Assunto', max: 250 },
+        { k: 'abertura', rotulo: 'Texto de abertura', dica: 'vem depois do "Olá, nome!"; **texto** fica em negrito', linhas: 4, max: 2000 },
+        { k: 'proximosPassos', rotulo: 'Próximos passos', dica: 'linhas com "-" viram lista; ao enviar, fica salvo no projeto', linhas: 6, max: 4000, valor: PJ.s.projeto.proximosPassos },
+      ],
+      previa: (msg, t) => gs('api_projetoAvisoPrevia', PJ.id, msg, t),
+      enviar: (msg, soPend, t) => gs('api_projetoAvisoEnviar', PJ.id, msg, soPend, t),
       feito: (r) => conquista('🚀', 'Próximos passos enviados!', `${r.enviados} pessoa(s) receberam o e-mail${r.falhas.length ? ` · ${r.falhas.length} falha(s)` : ''}`),
       aplicar: (r) => { if (!PJ) return; PJ.s = r; PJ.aba = 'kanban'; desenharProjeto(); },
     });
