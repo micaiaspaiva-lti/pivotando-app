@@ -1264,6 +1264,7 @@ var PIVDEMO = (() => {
     api_cobrancaPrevia: () => api_cobrancaPrevia,
     api_compartilharEnviar: () => api_compartilharEnviar,
     api_compartilharPrevia: () => api_compartilharPrevia,
+    api_compartilharTeste: () => api_compartilharTeste,
     api_conviteBancaEnviar: () => api_conviteBancaEnviar,
     api_conviteBancaPrevia: () => api_conviteBancaPrevia,
     api_conviteEnviar: () => api_conviteEnviar,
@@ -2241,7 +2242,7 @@ Foram dias de troca entre \xE1reas diferentes at\xE9 o pitch para a banca. Grati
     const arquivo = `pivotando-selo-desafio-${p.numero}.png`;
     const destaque = p.tipo === "participacao" ? `Selo de <b>Participa\xE7\xE3o</b> no Desafio #${escapeHtml(p.numero)}` : `<b>${s.nome}</b> no Desafio #${escapeHtml(p.numero)}${p.nota != null ? ` \xB7 nota <b>${nota1(p.nota)}</b>` : ""}`;
     const passos = [
-      ["Abra o seu selo no Pivotando", "Clique no bot\xE3o azul abaixo. O seu selo abre pronto, com a imagem e o texto do post."],
+      ["Abra o seu selo no Pivotando", "Clique no bot\xE3o azul abaixo: o seu selo abre pronto, com a imagem e o texto do post. Ou, no Pivotando, entre no menu <b>Meu perfil</b> (\xE9 l\xE1 que ficam as suas medalhas) e, no Desafio #" + escapeHtml(p.numero) + ", clique em <b>\u{1F4E3} Compartilhar</b>."],
       ["Clique em \u201CPostar no LinkedIn\u201D", `A imagem \xE9 baixada (<b>${escapeHtml(arquivo)}</b>, na pasta Downloads), o texto \xE9 copiado e o LinkedIn abre com a publica\xE7\xE3o come\xE7ada.`],
       ["Anexe a imagem", "Na publica\xE7\xE3o, clique no \xEDcone de <b>m\xEDdia \u{1F5BC}\uFE0F</b> e escolha o arquivo do selo. Post com imagem aparece muito mais no feed."],
       ["Marque a LTI", 'O texto j\xE1 tem <b>@LTI</b>, mas o LinkedIn s\xF3 marca quando voc\xEA escolhe na lista: apague o <b>@LTI</b>, digite <b>@LTI</b> de novo e clique na <b>p\xE1gina oficial da LTI</b> (confira o logo). Deu certo quando o nome fica <b style="color:#0a66c2">azul</b>.'],
@@ -2259,7 +2260,7 @@ Foram dias de troca entre \xE1reas diferentes at\xE9 o pitch para a banca. Grati
       <table role="presentation" cellpadding="0" cellspacing="0"><tr>
         <td style="font-size:44px;line-height:1;padding-right:16px">${s.emoji}</td>
         <td><div style="font-size:19px">${destaque}</div>
-          <div style="font-size:14px;opacity:.92;margin-top:4px">Time ${escapeHtml(p.time)} \xB7 o selo j\xE1 est\xE1 no seu perfil do Pivotando</div></td></tr></table>
+          <div style="font-size:14px;opacity:.92;margin-top:4px">Time ${escapeHtml(p.time)} \xB7 a medalha j\xE1 est\xE1 no menu <b>Meu perfil</b> do Pivotando</div></td></tr></table>
     </td></tr></table>
     ${p.podio.length ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:12px 0 0;border:1px solid ${COR.borda};border-radius:10px">
       ${p.podio.map((x, i) => `<tr><td style="padding:9px 14px;font-size:14px;${i ? `border-top:1px solid ${COR.borda}` : ""}">${["", "\u{1F947}", "\u{1F948}", "\u{1F949}"][x.posicao] || x.posicao + "\xBA"} <b>${escapeHtml(listaNatural(x.times.map((t) => "Time " + t)))}</b>${x.times.length > 1 ? ` <span style="color:${COR.muted};font-size:12px">(empate)</span>` : ""}</td>
@@ -3294,6 +3295,23 @@ Foram dias de troca entre \xE1reas diferentes at\xE9 o pitch para a banca. Grati
       audit(p.email, "compartilhar_enviado", d.id, "", { enviados, falhas: falhas.length });
       return { enviados, falhas, ...resumoCompartilhar(d.id) };
     });
+  }
+  function api_compartilharTeste(desafioId, mensagem, textos, emails) {
+    const p = requireFacilitador();
+    const d = mustGet("Desafios", desafioId, "Desafio");
+    const para = [...new Set((emails || []).map((e) => txt(e, 200).trim().toLowerCase()).filter(Boolean))];
+    if (!para.length)
+      throw new Error("Digite pelo menos um e-mail para o teste.");
+    if (para.length > 10)
+      throw new Error("O teste vai para no m\xE1ximo 10 e-mails.");
+    const ruins = para.filter((e) => !isEmail(e));
+    if (ruins.length)
+      throw new Error(`E-mail inv\xE1lido: ${ruins.join(", ")}`);
+    const c = emailCompartilhar(d, alvoCompartilhar(d)[0].email, mensagem, p.nome, lerTextosCompartilhar(textos));
+    for (const e of para)
+      mailConvitePivotando(e, { ...c, assunto: "[TESTE] " + c.assunto });
+    audit(p.email, "compartilhar_teste", d.id, "", { para });
+    return { enviados: para };
   }
   function resumoCompartilhar(desafioId) {
     const partes = where("Participacoes", (x) => x.desafioId === desafioId && !!x.timeId);
@@ -6466,6 +6484,9 @@ async function modalEmail(o) {
           <div><b>${esc(o.todos || 'Todos os participantes')}</b><div class="small muted">${total} pessoa(s) · reenvia a quem já recebeu</div></div></label>`}
         <p class="small muted" style="margin-top:12px${campos.some((c) => c.k === 'assunto') ? ';display:none' : ''}">Assunto: <b id="cv-assunto">…</b></p>
         <div id="cv-extra"></div>
+        ${o.teste ? `<label class="campo">Enviar teste para <small>(separe os e-mails por vírgula; vai com [TESTE] no assunto e não conta como enviado)</small></label>
+        <div style="display:flex;gap:8px"><input type="text" id="cv-teste-para" maxlength="500" placeholder="ex.: voce@lti.net.br, outra@lti.net.br" style="flex:1">
+          <button class="btn sec" id="cv-teste">🧪 Enviar teste</button></div>` : ''}
       </div>
       <div><div class="small muted" style="margin:14px 0 6px">Prévia <span id="cv-exemplo"></span></div>
         <iframe id="cv-previa" class="convite-previa" title="Prévia do e-mail" sandbox="allow-same-origin"></iframe></div>
@@ -6519,6 +6540,12 @@ async function modalEmail(o) {
   $$('[data-campo]', m.el).forEach((x) => (x.oninput = digitou));
   m.el.onchange = (ev) => { if (ev.target.name === 'cv-quem') { rotuloBotao(); if (o.extra && ultima) $('#cv-extra', m.el).innerHTML = o.extra(ultima, quem()); } };
   $('#cv-cancelar', m.el).onclick = m.fechar;
+  if (o.teste) $('#cv-teste', m.el).onclick = async (ev) => {
+    const para = $('#cv-teste-para', m.el).value.split(/[,;\s]+/).map((x) => x.trim()).filter(Boolean);
+    if (!para.length) { toast('Digite pelo menos um e-mail para o teste'); $('#cv-teste-para', m.el).focus(); return; }
+    const r = await acao(ev.target, () => o.teste(msg.value, textos(), para));
+    toast(`🧪 Teste enviado para ${r.enviados.join(', ')}`);
+  };
   $('#cv-enviar', m.el).onclick = async (ev) => {
     const r = await acao(ev.target, () => o.enviar(msg.value, quem() === 'pend', textos()));
     m.fechar();
@@ -7606,6 +7633,7 @@ ROTAS.resultado = async (el, id, modo) => {
       ],
       previa: (msg, t) => gs('api_compartilharPrevia', id, msg, t),
       enviar: (msg, soPend, t) => gs('api_compartilharEnviar', id, msg, soPend, t),
+      teste: (msg, t, para) => gs('api_compartilharTeste', id, msg, t, para),
       feito: (r) => conquista('📣', 'Convite para compartilhar enviado!', `${r.enviados} pessoa(s) receberam o passo a passo${r.falhas.length ? ` · ${r.falhas.length} falha(s)` : ''}`),
       aplicar: (r) => { b.compartilhar = { total: r.total, enviados: r.total - r.pendentes }; final(true); },
     });
