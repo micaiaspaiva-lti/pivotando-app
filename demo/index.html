@@ -1883,7 +1883,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     if (!mensagem)
       return "";
     return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0 0"><tr><td style="background:#fff8e6;border-left:4px solid #f59e0b;border-radius:8px;padding:14px 16px">
-      <div style="white-space:pre-wrap;line-height:1.55;color:#3d3420">${escapeHtml(mensagem)}</div>
+      <div data-txt="mensagem" style="white-space:pre-wrap;line-height:1.55;color:#3d3420">${escapeHtml(mensagem)}</div>
       <div style="margin-top:8px;font-size:12px;color:#8a6d1f">\u2014 ${escapeHtml(remetente)}</div></td></tr></table>`;
   }
   function cartaoDesafio(d) {
@@ -2157,7 +2157,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
     const resp = p.membros.find((m) => m.responsavel);
     const corpo = `
     <p style="font-size:17px;margin:0 0 10px">Ol\xE1, <b>${escapeHtml(p.nome)}</b>! \u{1F44B}</p>
-    <p style="margin:0;line-height:1.6;color:#333">${negrito((p.abertura || "").trim() || aberturaProximosPassos(pj.nome, p.origem.length))}</p>
+    <p data-txt="abertura" style="margin:0;line-height:1.6;color:#333">${negrito((p.abertura || "").trim() || aberturaProximosPassos(pj.nome, p.origem.length))}</p>
 
     ${blocoMensagem((p.mensagem || "").trim(), p.remetente)}
 
@@ -2174,7 +2174,7 @@ ${APP_PUBLICO}#/avaliar/${d.id}`),
       <td width="40" style="padding:0 10px 10px 0"><div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:${cor(m.cor)};color:#fff;text-align:center;font-weight:bold;font-size:12px">${escapeHtml(iniciais(m.nome))}</div></td>
       <td style="padding:0 0 10px;font-size:14px"><b style="color:${COR.texto}">${escapeHtml(m.nome)}</b>${m.departamento ? `<span style="color:${COR.muted};font-size:12px"> \xB7 ${escapeHtml(m.departamento)}</span>` : ""}${m.responsavel ? ` <span style="background:#fff3c4;color:#8a6d1f;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:bold">\u2B50 respons\xE1vel</span>` : ""}</td></tr>`).join("")}</table>
 
-    ${pj.proximosPassos ? `${secao("\u{1F9ED}", "Pr\xF3ximos passos")}<div style="color:#333">${textoRico(pj.proximosPassos)}</div>` : ""}
+    ${pj.proximosPassos ? `${secao("\u{1F9ED}", "Pr\xF3ximos passos")}<div data-txt="proximosPassos" style="color:#333">${textoRico(pj.proximosPassos)}</div>` : ""}
 
     ${entregas.length ? `${secao("\u{1F4E6}", "Primeiras entregas")}
     ${primeira ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px"><tr><td style="background:linear-gradient(120deg,#103C9B,#3d0a91 60%,#6a11b8);background-color:#103C9B;border-radius:12px;padding:16px 20px;color:#ffffff">
@@ -6242,6 +6242,25 @@ function abrirIniciar() {
   });
 }
 
+/* Os mesmos formatos do servidor (util.ts textoRico e mail.ts negrito), para a prévia mudar na hora. */
+const EMAIL_TXT = {
+  abertura: (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\r?\n/g, '<br>'),
+  mensagem: (s) => esc(s),
+  proximosPassos: (s) => {
+    const linhas = String(s || '').replace(/\r/g, '').split('\n').map((l) => l.trim());
+    const out = [];
+    linhas.forEach((l, i) => {
+      if (!l) return;
+      const prox = linhas.slice(i + 1).find((x) => x) || '';
+      const item = /^[-•*–]\s+/.exec(l);
+      if (item) out.push(`<div style="padding:2px 0 2px 18px;text-indent:-12px;line-height:1.5">•&nbsp; ${esc(l.slice(item[0].length))}</div>`);
+      else if (l.length <= 40 && !/[.!?;,]$/.test(l) && prox) out.push(`<div style="font-weight:bold;color:#103C9B;margin:${out.length ? 12 : 0}px 0 3px;font-size:14px">${esc(l.replace(/:$/, ''))}</div>`);
+      else out.push(`<div style="margin:0 0 6px;line-height:1.55">${esc(l)}</div>`);
+    });
+    return out.join('');
+  },
+};
+
 /**
  * Modal de e-mail com mensagem pessoal, prévia ao vivo e escolha de quem recebe.
  * Serve ao convite (antes do sorteio), ao aviso dos times e ao início do desafio.
@@ -6267,7 +6286,7 @@ async function modalEmail(o) {
         <div id="cv-extra"></div>
       </div>
       <div><div class="small muted" style="margin:14px 0 6px">Prévia <span id="cv-exemplo"></span></div>
-        <iframe id="cv-previa" class="convite-previa" title="Prévia do e-mail" sandbox></iframe></div>
+        <iframe id="cv-previa" class="convite-previa" title="Prévia do e-mail" sandbox="allow-same-origin"></iframe></div>
     </div>
     <div class="acoes-form"><button class="btn sec" id="cv-cancelar">Cancelar</button><button class="btn grad" id="cv-enviar">Enviar</button></div>`, 1280);
   const msg = $('#cv-msg', m.el);
@@ -6287,7 +6306,10 @@ async function modalEmail(o) {
       if (meu !== pedido || !m.el.isConnected) return;
       // campos ainda vazios recebem o texto padrão, para ajustar a partir dele
       $$('[data-campo]', m.el).forEach((x) => { if (!x.value && r.padrao && r.padrao[x.dataset.campo]) x.value = r.padrao[x.dataset.campo]; });
-      $('#cv-previa', m.el).srcdoc = r.html;
+      const fr = $('#cv-previa', m.el);
+      const rolagem = fr.contentWindow ? fr.contentWindow.scrollY : 0;
+      fr.onload = () => { fr.onload = null; if (rolagem && fr.contentWindow) fr.contentWindow.scrollTo(0, rolagem); };
+      fr.srcdoc = r.html;
       $('#cv-assunto', m.el).textContent = r.assunto;
       $('#cv-exemplo', m.el).textContent = `· como ${r.exemplo} vai receber`;
       if (o.extra) $('#cv-extra', m.el).innerHTML = o.extra(r, quem());
@@ -6301,7 +6323,16 @@ async function modalEmail(o) {
     }
   };
   let espera;
-  const digitou = () => { clearTimeout(espera); espera = setTimeout(atualizar, 600); };
+  // troca na hora o trecho marcado na prévia (se existir); o servidor confirma em seguida
+  const naHora = (k, v) => {
+    const doc = $('#cv-previa', m.el).contentDocument;
+    const alvo = doc && EMAIL_TXT[k] && doc.querySelector(`[data-txt="${k}"]`);
+    if (alvo && v.trim()) alvo.innerHTML = EMAIL_TXT[k](v.trim());
+  };
+  const digitou = (ev) => {
+    if (ev && ev.target) naHora(ev.target.dataset.campo || 'mensagem', ev.target.value);
+    clearTimeout(espera); espera = setTimeout(atualizar, 600);
+  };
   msg.oninput = digitou;
   $$('[data-campo]', m.el).forEach((x) => (x.oninput = digitou));
   m.el.onchange = (ev) => { if (ev.target.name === 'cv-quem') { rotuloBotao(); if (o.extra && ultima) $('#cv-extra', m.el).innerHTML = o.extra(ultima, quem()); } };
